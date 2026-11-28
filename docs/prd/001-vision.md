@@ -34,7 +34,7 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
 - Flat, minimalist, light pastel visuals (tentative). Each world has its own palette; the Jurassic uses a peach dusk palette.
 - Two palette modes: pastel (default) and high-contrast. Palettes are data, switched in settings.
 - No flashing or strobing; no sudden loud sounds.
-- Art and music are made by the author. Agents write code and tooling only.
+- Music and the main art (characters, enemies, bosses, per-world tilesets and backgrounds) are made by the author. Agents write code and tooling, and may make labeled placeholders and filler for approval.
 
 ## Story
 The player invents a time machine (or finds a wormhole) and is sent back in time. It breaks, and they land in a new era at the end of each world, collecting artifacts to power it and get home. World 1 is the Jurassic. The author writes the details (see feature 009).
