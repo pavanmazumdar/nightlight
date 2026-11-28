@@ -77,7 +77,7 @@ Changed from the original CLAUDE.md (updated in this PR):
 - **Level patterns:** how levels teach, escalate and relax (intro, teach a mechanic, twist, breather, finale) is undecided; first the movement prototype must feel good.
 
 ## Engine
-No off-the-shelf game engine is planned. ADR-0001 chose a portable C++ core because the handheld (RP2040/RP2350/ESP32 class) cannot run Unity or Godot. A platformer's needs (tilemap, AABB, entity pools) are small. The shell (ADR-0002) is a thin SDL3 or SpriteKit layer for drawing, audio and input. Revisit only if the handheld is dropped or the core proves too costly to build.
+Decision (author, 2026-11-28): the handheld is a microcontroller board, so the C++ core stays and no off-the-shelf engine is used. No off-the-shelf game engine is planned. ADR-0001 chose a portable C++ core because the handheld (RP2040/RP2350/ESP32 class) cannot run Unity or Godot. A platformer's needs (tilemap, AABB, entity pools) are small. The shell (ADR-0002) is a thin SDL3 or SpriteKit layer for drawing, audio and input. Revisit only if the handheld is dropped or the core proves too costly to build.
 
 ## Features
 See `docs/features/`:
