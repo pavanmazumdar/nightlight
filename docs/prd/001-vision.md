@@ -31,10 +31,10 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
 - iOS: no on-screen buttons. Swipe up jumps, tap attacks, and tap interacts when something is in range. Movement by touching the left side of the screen is the candidate to prototype. Controller support too.
 
 ## Look and sound
-- Minimalist, flat visuals.
-- Two palettes: low-contrast (default) and high-contrast. Palettes are data, switched in settings.
+- Flat, minimalist, light pastel visuals (tentative). Each world has its own palette; the Jurassic uses a peach dusk palette.
+- Two palette modes: pastel (default) and high-contrast. Palettes are data, switched in settings.
 - No flashing or strobing; no sudden loud sounds.
-- Music is composed by the author.
+- Music and the main art (characters, enemies, bosses, per-world tilesets and backgrounds) are made by the author. Agents write code and tooling, and may make labeled placeholders and filler for approval.
 
 ## Story
 The player invents a time machine (or finds a wormhole) and is sent back in time. It breaks, and they land in a new era at the end of each world, collecting artifacts to power it and get home. World 1 is the Jurassic. The author writes the details (see feature 009).
@@ -54,10 +54,10 @@ Multiplayer, online features, accounts, in-app purchases, ads, user-generated le
 ## Open questions
 1. iOS movement scheme (left-side touch to prototype).
 2. Fixed-point or float math in the core.
-3. Art pipeline (vector shapes or pixel tiles) and resolution.
+3. Art pipeline: how Adobe Fresco art is exported and rendered on both platforms (tentative: flat vector style, validated by a handheld spike), and resolution.
 4. Level format and authoring tool.
 5. Music format per platform.
-6. Handheld board choice (RP2040, RP2350 or ESP32).
+6. Handheld board (tentative: RP2350).
 7. Checkpoint density, and the coin minimums per world.
 8. Room transitions: screen-by-screen or scrolling within a room.
 9. Artifact count: one per world hidden in levels 1-4, or one per level.
