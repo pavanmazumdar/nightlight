@@ -12,7 +12,7 @@ This is NOT a vibe-coded project: every change traces to a story, is tested, and
 5. Technical decisions get an ADR in `docs/adr/` (copy `template.md`).
 
 ## Models and cost
-- Sonnet only. Never Opus, in agents, skills, or CI.
+- Sonnet for implementation, planning, and PRD work. Haiku for the `pr-reviewer` agent (cheap, fresh-context review). Never Opus, in agents, skills, or CI.
 - Keep PRs small. Read only the files you need; do not scan the whole repo.
 
 ## Architecture
