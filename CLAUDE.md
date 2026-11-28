@@ -1,6 +1,6 @@
 # Nightlight
 
-A lofi, low-stimulation bedtime game. iOS first, a custom handheld later.
+A calm, night-themed 2D platformer (Dangerous Dave / Mario / Rayman spirit). iOS first, a custom handheld later. See `docs/prd/001-vision.md`.
 Built with an AI-SLDC workflow: humans set direction and review, agents implement.
 This is NOT a vibe-coded project: every change traces to a story, is tested, and is reviewed.
 
@@ -27,8 +27,11 @@ This is NOT a vibe-coded project: every change traces to a story, is tested, and
 - Every story adds or updates tests. A PR with failing CI is not ready.
 
 ## Game design constraints (bedtime play)
-Dim, low-contrast palette; no flashing or strobing; no sudden loud sounds; one-handed play;
-pause and resume anywhere; sessions are short and forgiving.
+Dim, low-contrast default palette with a high-contrast option; no flashing or strobing; no sudden loud sounds;
+pause and resume anywhere; forgiving (no lives, no game over, checkpoints); no ads or monetization.
+Levels target 10-20 minutes and can be exited at any time.
+Input: core takes 4 directions + A/B/X/Y. iOS has no on-screen buttons (max 4 gestures, plus controller support); handheld uses physical buttons.
+Story, characters and narrative come from the author only: never invent story content; brainstorm options only when asked.
 
 ## Repo is public
 Never commit secrets, signing certs, provisioning profiles, `.env`, or API keys. No LICENSE file on purpose (all rights reserved).

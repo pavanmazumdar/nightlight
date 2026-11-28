@@ -44,9 +44,9 @@ Kept:
 - Forgiving: no lives, generous checkpoints, instant respawn.
 - No ads, no monetization, no timers or pressure mechanics.
 
-Changed from the original CLAUDE.md (needs your approval, not edited in this PR):
-- "One-handed play" is dropped as a hard rule. It fits neither a D-pad + 4-button handheld nor a platformer. Replace with: "iOS controls work with one hand where possible; no on-screen buttons".
-- "Sessions are short" becomes "levels target 10-20 minutes and can be exited at any time".
+Changed from the original CLAUDE.md (updated in this PR):
+- "One-handed play" dropped as a hard rule; it fits neither a D-pad + 4-button handheld nor a platformer. iOS has no on-screen buttons instead.
+- "Sessions are short" became "levels target 10-20 minutes and can be exited at any time".
 
 ## Architecture fit (ADR-0001)
 - `core/`: fixed-timestep `update(input)`, deterministic, no heap in the hot loop. Platformer needs: tilemap collision, entities in fixed-size pools, level data loaded from static data.
@@ -71,6 +71,14 @@ Changed from the original CLAUDE.md (needs your approval, not edited in this PR)
 5. Level authoring format and tool.
 6. Music format on the handheld vs iOS.
 
+## Story, art and level design (author-led, to be defined)
+- **Story:** the author decides. No story is written by agents. Brainstorming is welcome on request, and its output is options only until the author picks. Tracked in `docs/features/009-story-art-levels.md`.
+- **Art:** minimalist, flat, night palette; style and pipeline undecided (open question 4).
+- **Level patterns:** how levels teach, escalate and relax (intro, teach a mechanic, twist, breather, finale) is undecided; first the movement prototype must feel good.
+
+## Engine
+No off-the-shelf game engine is planned. ADR-0001 chose a portable C++ core because the handheld (RP2040/RP2350/ESP32 class) cannot run Unity or Godot. A platformer's needs (tilemap, AABB, entity pools) are small. The shell (ADR-0002) is a thin SDL3 or SpriteKit layer for drawing, audio and input. Revisit only if the handheld is dropped or the core proves too costly to build.
+
 ## Features
 See `docs/features/`:
 1. 001-core-skeleton
@@ -81,3 +89,4 @@ See `docs/features/`:
 6. 006-platform-shell
 7. 007-look-and-audio
 8. 008-save-and-pause
+9. 009-story-art-levels
