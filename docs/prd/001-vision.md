@@ -3,18 +3,23 @@
 Status: draft
 
 ## Summary
-Nightlight is a 2D platformer in the spirit of Dangerous Dave, Mario and Rayman: tight controls, collectibles, stompable enemies, fluid movement, minimalist visuals. It is a complete, fun game with no ads, no monetization and no engagement tricks.
+Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit), Mario (stomp, discrete levels), Rayman (fluid movement) and Prince of Persia (traps, puzzles, loose story): tight controls, minimalist visuals. It is a complete, fun game with no ads, no monetization and no engagement tricks.
 
 ## Platforms
 - iOS first.
 - Later, a custom handheld built on a microcontroller board with a D-pad and A/B/X/Y buttons.
 
 ## Game
-- **Levels:** side-scrolling, 10-20 minutes each, chosen from a level select screen. A level can be exited at any time.
-- **Verbs:** run, jump, stomp enemies, collect items, reach the exit. Up to four action inputs in total.
+- **Structure:** worlds of levels (1-1, 1-2, ...). Each world has its own loose story. Each level is a set of connected rooms, 10-20 minutes, and can be exited at any time.
+- **Verbs:** run, jump, attack, collect, reach the exit. Some enemies are stomped, others need the attack, which makes bosses possible. Traps and puzzles are part of the rooms.
+- **Level types, mixed within a world:**
+  - Standard: enemies, traps, puzzles.
+  - Puzzle: no enemies and no danger to lives.
+  - Escape: timed, one per world.
+  - Boss: lives matter most.
+- **Lives:** the player has lives, and losing all of them is game over, so failure has stakes. Rules are an open question.
 - **Stars:** 1 for reaching the exit, 2 for also collecting every item, 3 for also finding the hidden secret.
-- **Failure:** no lives and no game over. A hit respawns the player at the last checkpoint.
-- **Progress:** stars per level persist. The game pauses and resumes anywhere.
+- **Progress:** stars per level and world progress persist. The game pauses and resumes anywhere.
 
 ## Input
 - The core takes 4 directions and buttons A, B, X, Y.
@@ -45,17 +50,19 @@ Multiplayer, online features, accounts, in-app purchases, ads, user-generated le
 ## Open questions
 1. iOS gesture scheme, including how movement works without buttons.
 2. Fixed-point or float math in the core.
-3. The four actions beyond move and jump.
+3. The two further actions beyond move, jump and attack.
 4. Art pipeline (vector shapes or pixel tiles) and resolution.
 5. Level format and authoring tool.
 6. Music format per platform.
 7. Handheld board choice (RP2040, RP2350 or ESP32).
+8. Lives rules: how many, how regained, what game over does.
+9. Room transitions: screen-by-screen or scrolling within a room.
 
 ## Features
 1. [Core skeleton](../features/001-core-skeleton.md)
 2. [Platformer movement](../features/002-platformer-movement.md)
 3. [Levels and goals](../features/003-levels-and-goals.md)
-4. [Enemies and stomp](../features/004-enemies-and-stomp.md)
+4. [Enemies and combat](../features/004-enemies-and-combat.md)
 5. [Input mapping](../features/005-input-mapping.md)
 6. [Platform shell](../features/006-platform-shell.md)
 7. [Look and audio](../features/007-look-and-audio.md)
