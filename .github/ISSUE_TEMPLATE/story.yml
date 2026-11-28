@@ -1,0 +1,21 @@
+name: Story
+description: One PR-sized unit of work
+labels: ["story"]
+body:
+  - type: input
+    id: feature
+    attributes: {label: Parent feature (docs/features/...), placeholder: docs/features/001-core-loop.md}
+  - type: textarea
+    id: description
+    attributes: {label: What and why}
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checklist, each item testable.
+      value: "- [ ] "
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Out of scope / notes}
