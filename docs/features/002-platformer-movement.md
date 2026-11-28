@@ -3,7 +3,7 @@
 PRD: [001-vision](../prd/001-vision.md)
 
 ## Outcome
-Fluid, forgiving player movement on a tilemap: run, jump, gravity, collision.
+Deliberate, responsive movement on a tilemap (Prince of Persia feel with some Mario speed): run, jump, ledge grab, fall damage, collision.
 
 ## Proposed stories (not yet filed as issues)
 1. **Number representation ADR** (fixed-point vs float) for determinism and handheld.

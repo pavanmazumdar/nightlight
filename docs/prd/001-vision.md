@@ -3,29 +3,32 @@
 Status: draft
 
 ## Summary
-Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit), Mario (stomp, discrete levels), Rayman (fluid movement) and Prince of Persia (traps, puzzles, loose story): tight controls, minimalist visuals. It is a complete, fun game with no ads, no monetization and no engagement tricks.
+Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit), Mario (stomp, discrete levels), Rayman and Prince of Persia (traps, puzzles, loose story): tight controls, minimalist visuals. It is a complete, fun game with no ads, no monetization and no engagement tricks.
 
 ## Platforms
 - iOS first.
 - Later, a custom handheld built on a microcontroller board with a D-pad and A/B/X/Y buttons.
 
 ## Game
-- **Structure:** worlds of levels (1-1, 1-2, ...). Each world has its own loose story. Each level is a set of connected rooms, 10-20 minutes, and can be exited at any time.
-- **Verbs:** run, jump, attack, collect, reach the exit. Some enemies are stomped, others need the attack, which makes bosses possible. Traps and puzzles are part of the rooms.
-- **Level types, mixed within a world:**
-  - Standard: enemies, traps, puzzles.
-  - Puzzle: no enemies and no danger to lives.
-  - Escape: timed, one per world.
-  - Boss: lives matter most.
-- **Lives:** 3 by default, each with a damage bar. Enemies and traps take a fraction of the current life. Losing a life respawns the player at the last checkpoint. Extra lives are found in rooms, and the maximum grows with progress.
-- **Game over:** losing every life returns the player to the last checkpoint with lives reset. Items collected since that checkpoint are lost. Levels already beaten up to the checkpoint stay beaten. Boss levels restart the fight, and escape levels reset the timer.
-- **Stars:** 1 for reaching the exit, 2 for also collecting every item, 3 for also finding the hidden secret without a game over.
-- **Progress:** stars per level and world progress persist. The game pauses and resumes anywhere.
+- **Structure:** worlds of 5 levels (1-1 to 1-5), each level a set of connected rooms of about 12 minutes. Each world is a time period with its own loose story and ends with a boss. Levels can be exited at any time.
+- **Verbs:** move, jump, attack, interact, collect. Some enemies are stomped, others need the attack. Traps and puzzles are part of the rooms. No double jump.
+- **Level types in a world:** intro, combat, escape (a pursuer or timer), puzzle (no enemies, no danger to lives) and boss.
+- **Coins:** collected for the rating. There is no shop or currency.
+- **Artifacts:** hidden in each world. Finding one unlocks the boss, and using it powers the time machine to the next world. Artifacts also increase health.
+- **Progression:** the boss is available only with the world's artifact and a minimum number of coins. Beating the boss and powering the machine moves the player to the next world. Extra coins at the end of a world can grant extra lives.
+- **Lives:** 3 by default, each with a damage bar. Enemies and traps take a fraction of the current life. Losing a life respawns the player at the last checkpoint.
+- **Game over:** losing every life returns the player to the last checkpoint with lives reset. Items collected since that checkpoint are lost. Boss levels restart the fight, and escape levels reset the timer.
+- **Stars:** 1 for reaching the exit, 2 for also collecting every coin, 3 for also finding the hidden secret without a game over.
+- **Progress:** stars, coins, artifacts and world progress persist. The game pauses and resumes anywhere.
+
+## Scope
+- First release goal: world 1 (Jurassic), 5 levels.
+- Target: 6 worlds, 30 levels, about 6 hours. Later up to 10 worlds.
 
 ## Input
-- The core takes 4 directions and buttons A, B, X, Y.
+- The core takes 4 directions and buttons A, B, X, Y: jump, attack, interact, and one spare.
 - Handheld: physical controls map directly.
-- iOS: no on-screen buttons. At most four touch gestures map to A/B/X/Y, plus controller support. Scheme to be prototyped.
+- iOS: no on-screen buttons. Swipe up jumps, tap attacks, and tap interacts when something is in range. Movement by touching the left side of the screen is the candidate to prototype. Controller support too.
 
 ## Look and sound
 - Minimalist, flat visuals.
@@ -34,7 +37,7 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
 - Music is composed by the author.
 
 ## Story
-Written by the author. Not yet defined (see feature 009).
+The player invents a time machine (or finds a wormhole) and is sent back in time. It breaks, and they land in a new era at the end of each world, collecting artifacts to power it and get home. World 1 is the Jurassic. The author writes the details (see feature 009).
 
 ## Architecture
 - Custom portable C++20 core with no off-the-shelf engine (ADR-0001). The handheld is a microcontroller, which rules out engines such as Unity and Godot.
@@ -49,23 +52,16 @@ Written by the author. Not yet defined (see feature 009).
 Multiplayer, online features, accounts, in-app purchases, ads, user-generated levels, Android.
 
 ## Open questions
-1. iOS gesture scheme, including how movement works without buttons.
+1. iOS movement scheme (left-side touch to prototype).
 2. Fixed-point or float math in the core.
-3. The two further actions beyond move, jump and attack.
-4. Art pipeline (vector shapes or pixel tiles) and resolution.
-5. Level format and authoring tool.
-6. Music format per platform.
-7. Handheld board choice (RP2040, RP2350 or ESP32).
-8. How the maximum number of lives grows, and checkpoint density.
-9. Room transitions: screen-by-screen or scrolling within a room.
+3. Art pipeline (vector shapes or pixel tiles) and resolution.
+4. Level format and authoring tool.
+5. Music format per platform.
+6. Handheld board choice (RP2040, RP2350 or ESP32).
+7. Checkpoint density, and the coin minimums per world.
+8. Room transitions: screen-by-screen or scrolling within a room.
+9. Artifact count: one per world hidden in levels 1-4, or one per level.
+10. Eras after the Jurassic (author).
 
 ## Features
-1. [Core skeleton](../features/001-core-skeleton.md)
-2. [Platformer movement](../features/002-platformer-movement.md)
-3. [Levels and goals](../features/003-levels-and-goals.md)
-4. [Enemies and combat](../features/004-enemies-and-combat.md)
-5. [Input mapping](../features/005-input-mapping.md)
-6. [Platform shell](../features/006-platform-shell.md)
-7. [Look and audio](../features/007-look-and-audio.md)
-8. [Save and pause](../features/008-save-and-pause.md)
-9. [Story, art and levels](../features/009-story-art-levels.md)
+See `docs/features/` (001 core skeleton through 009 story, art and levels).
