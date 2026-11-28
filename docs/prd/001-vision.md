@@ -17,8 +17,9 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
   - Puzzle: no enemies and no danger to lives.
   - Escape: timed, one per world.
   - Boss: lives matter most.
-- **Lives:** the player has lives, and losing all of them is game over, so failure has stakes. Rules are an open question.
-- **Stars:** 1 for reaching the exit, 2 for also collecting every item, 3 for also finding the hidden secret.
+- **Lives:** 3 by default, each with a damage bar. Enemies and traps take a fraction of the current life. Losing a life respawns the player at the last checkpoint. Extra lives are found in rooms, and the maximum grows with progress.
+- **Game over:** losing every life returns the player to the last checkpoint with lives reset. Items collected since that checkpoint are lost. Levels already beaten up to the checkpoint stay beaten. Boss levels restart the fight, and escape levels reset the timer.
+- **Stars:** 1 for reaching the exit, 2 for also collecting every item, 3 for also finding the hidden secret without a game over.
 - **Progress:** stars per level and world progress persist. The game pauses and resumes anywhere.
 
 ## Input
@@ -55,7 +56,7 @@ Multiplayer, online features, accounts, in-app purchases, ads, user-generated le
 5. Level format and authoring tool.
 6. Music format per platform.
 7. Handheld board choice (RP2040, RP2350 or ESP32).
-8. Lives rules: how many, how regained, what game over does.
+8. How the maximum number of lives grows, and checkpoint density.
 9. Room transitions: screen-by-screen or scrolling within a room.
 
 ## Features
