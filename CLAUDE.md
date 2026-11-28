@@ -28,7 +28,7 @@ This is NOT a vibe-coded project: every change traces to a story, is tested, and
 
 ## Game design constraints
 Low-contrast default palette with a high-contrast option; no flashing or strobing; no sudden loud sounds;
-pause and resume anywhere; forgiving (no lives, no game over, checkpoints); no ads, monetization or engagement tricks.
+pause and resume anywhere; stakes without frustration (lives, checkpoints, some levels with no danger); no ads, monetization or engagement tricks.
 Levels target 10-20 minutes and can be exited at any time.
 Input: core takes 4 directions + A/B/X/Y. iOS has no on-screen buttons (max 4 gestures, plus controller support); handheld uses physical buttons.
 Story, characters and narrative come from the author only: never invent story content; brainstorm options only when asked.
