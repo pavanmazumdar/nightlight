@@ -1,0 +1,26 @@
+#pragma once
+
+#include <cstdint>
+
+namespace nightlight {
+
+// SplitMix64: tiny, fast, fully deterministic across platforms.
+class Rng {
+ public:
+  explicit constexpr Rng(std::uint64_t seed) : state_(seed) {}
+
+  constexpr std::uint64_t next() {
+    state_ += 0x9E3779B97F4A7C15ull;
+    std::uint64_t z = state_;
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+    return z ^ (z >> 31);
+  }
+
+  friend bool operator==(const Rng&, const Rng&) = default;
+
+ private:
+  std::uint64_t state_;
+};
+
+}  // namespace nightlight

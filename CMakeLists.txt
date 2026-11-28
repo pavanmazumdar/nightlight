@@ -8,4 +8,5 @@ else()
   add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 endif()
 enable_testing()
-# Story 001 adds core/ and tests/.
+add_subdirectory(core)
+add_subdirectory(tests)
