@@ -35,6 +35,7 @@ Story, characters and narrative come from the author only: never invent story co
 
 ## Docs and structure
 - Docs state decisions and current facts, not conversation history or what was ruled out. Keep them short and human-readable.
+- No bloat: no speculative code, abstractions, comments or docs that don't earn their place. Prefer fewer words and fewer lines.
 - Keep code organized: one clear responsibility per file and module, small files, folders that mirror the architecture.
 
 ## Repo is public
