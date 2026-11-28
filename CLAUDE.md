@@ -1,0 +1,34 @@
+# Nightlight
+
+A lofi, low-stimulation bedtime game. iOS first, a custom handheld later.
+Built with an AI-SLDC workflow: humans set direction and review, agents implement.
+This is NOT a vibe-coded project: every change traces to a story, is tested, and is reviewed.
+
+## Workflow (the loop)
+1. PRD in `docs/prd/` -> Features in `docs/features/` -> Stories as GitHub Issues (template: `story`).
+2. One story = one branch = one PR. Use the `/work-item <issue#>` skill.
+3. The implementer posts a summary; the separate `pr-reviewer` agent reviews the PR against the story's acceptance criteria.
+4. Human merges. Never push to `main`. Never merge your own PR.
+5. Technical decisions get an ADR in `docs/adr/` (copy `template.md`).
+
+## Models and cost
+- Sonnet only. Never Opus, in agents, skills, or CI.
+- Keep PRs small. Read only the files you need; do not scan the whole repo.
+
+## Architecture
+- `core/`: portable C++20 game logic. NO platform headers (no Apple, SDL, OS calls). Fixed-timestep
+  `update(input)` producing state; deterministic (seeded RNG); no heap allocation in the hot loop.
+- `platform/`: thin shells (iOS, desktop, handheld). Shell choice (SDL3 vs Swift/SpriteKit) is open: see ADR-0002.
+- `tests/`: core tests must run on Linux CI.
+
+## Code rules
+- C++20, warnings as errors, no raw `new`/`delete`, prefer value types and fixed-size containers.
+- Build: `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure`
+- Every story adds or updates tests. A PR with failing CI is not ready.
+
+## Game design constraints (bedtime play)
+Dim, low-contrast palette; no flashing or strobing; no sudden loud sounds; one-handed play;
+pause and resume anywhere; sessions are short and forgiving.
+
+## Repo is public
+Never commit secrets, signing certs, provisioning profiles, `.env`, or API keys. No LICENSE file on purpose (all rights reserved).

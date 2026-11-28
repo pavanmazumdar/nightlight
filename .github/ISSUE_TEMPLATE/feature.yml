@@ -1,0 +1,14 @@
+name: Feature
+description: A slice of a PRD, broken into stories
+labels: ["feature"]
+body:
+  - type: input
+    id: prd
+    attributes: {label: Parent PRD (docs/prd/...)}
+  - type: textarea
+    id: description
+    attributes: {label: Outcome and scope}
+    validations: {required: true}
+  - type: textarea
+    id: stories
+    attributes: {label: Story breakdown, description: One line per story.}
