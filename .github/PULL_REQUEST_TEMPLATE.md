@@ -1,4 +1,4 @@
-Closes #
+Closes #<issue-number>
 
 ## What changed
 

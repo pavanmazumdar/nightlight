@@ -9,6 +9,6 @@ Implement exactly one story. Argument: the GitHub issue number.
 3. Plan briefly (files to touch, tests to add). Keep scope to the story; log extra ideas as new issues instead.
 4. Implement with tests. Follow CLAUDE.md rules.
 5. Run the build and tests from CLAUDE.md. Do not report success unless they pass; report failures plainly.
-6. Commit, push, and (when the user has asked for PRs) open a PR whose body uses the PR template and says `Closes #<n>`.
+6. Commit, push, and open a PR (one story = one PR) whose body uses the PR template and says `Closes #<n>`. Open it as a draft only if the user asks.
 7. Give the user a summary: what changed, how it was verified, acceptance-criteria checklist, open risks.
-8. Hand off review to the `pr-reviewer` agent (a separate context). Do not review your own work.
+8. Hand off review to the `pr-reviewer` agent: invoke it as a subagent (or a separate session) with the PR number, e.g. "use pr-reviewer on PR <n>". Do not review your own work, and do not merge.
