@@ -7,9 +7,7 @@
 
 namespace nightlight {
 
-// Simulation runs at a fixed rate; one update() call is one tick.
-inline constexpr int kTicksPerSecond = 60;
-
+// One update() call is one fixed timestep (tick); the shell drives the rate.
 struct GameState {
   std::uint64_t tick = 0;
   Input input;  // input applied on the most recent tick

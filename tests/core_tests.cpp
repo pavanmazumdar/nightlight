@@ -34,8 +34,13 @@ void same_seed_and_inputs_give_identical_state() {
   CHECK(run(42, 500) == run(42, 500));
 }
 
-void different_seed_gives_different_state() {
-  CHECK(!(run(1, 10) == run(2, 10)));
+void rng_is_seeded_and_deterministic() {
+  Rng a(1), b(1), c(2);
+  for (int i = 0; i < 8; ++i) {
+    const auto v = a.next();
+    CHECK(v == b.next());
+    CHECK(v != c.next());
+  }
 }
 
 void update_advances_one_tick() {
@@ -65,7 +70,7 @@ void different_inputs_give_different_input_state() {
 
 int main() {
   same_seed_and_inputs_give_identical_state();
-  different_seed_gives_different_state();
+  rng_is_seeded_and_deterministic();
   update_advances_one_tick();
   update_records_every_button();
   different_inputs_give_different_input_state();
