@@ -31,7 +31,7 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
 - iOS: no on-screen buttons. Swipe up jumps, tap attacks, and tap interacts when something is in range. Movement by touching the left side of the screen is the candidate to prototype. Controller support too.
 
 ## Look and sound
-- Flat, minimalist, light pastel visuals (tentative). Each world has its own palette; the Jurassic uses a peach dusk palette.
+- Pixel art with a light pastel palette (tentative). Each world has its own palette; the Jurassic uses a peach dusk palette.
 - Two palette modes: pastel (default) and high-contrast. Palettes are data, switched in settings.
 - No flashing or strobing; no sudden loud sounds.
 - Music and the main art (characters, enemies, bosses, per-world tilesets and backgrounds) are made by the author. Agents write code and tooling, and may make labeled placeholders and filler for approval.

@@ -20,18 +20,20 @@ Dark colored outline, flat shading (about 3 tones per color), no gradients. Ligh
 - Source files (Pixaki projects) stay out of the repo (it is public).
 
 ### Sizes
-| Subject | Art | Cell |
-|---|---|---|
-| Hero | 16×24 | 32×32 (room for attack and ledge frames) |
-| Small dino | 16×16 | 16×16 |
-| Raptor | 32×20 | 32×24 |
-| Large dino | 32×32 | 32×32 |
-| T-rex boss | 80×48 | 80×48 |
-| Tile | 16×16 | 16×16 |
-| Small pickups | 8×8 | 8×8 |
-| Background layer | 320×180 | tileable horizontally |
+| Subject | Size |
+|---|---|
+| Hero | 16×24 |
+| Small dino | 16×16 |
+| Raptor | 32×20 |
+| Large dino | 32×32 |
+| T-rex boss | 80×48 |
+| Tile | 16×16 |
+| Small pickups | 8×8 |
+| Background layer | 320×180, tileable horizontally |
 
-The hero's collision box is 12×22 px. It is a core value (`core/player.hpp`), not part of the art.
+Hero frames sit in a 32×32 cell, so attack and ledge poses have room.
+
+The hero's collision box is 12×22 px. It is a core value (set by issue #23), not part of the art.
 
 ## Jurassic checklist
 
