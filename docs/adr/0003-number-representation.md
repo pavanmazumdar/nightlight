@@ -15,7 +15,7 @@ The core must give identical results on iOS, desktop and the handheld (determini
 | Code clarity | Needs a wrapper type, explicit conversions | Plain arithmetic |
 | Replay and tests | Exact equality on state | Equality works only while every platform matches exactly |
 
-Level geometry is small (rooms of 16x16 tiles of 16 px, so 256 px), so range is not a constraint.
+Rooms are 16x16 tiles, so range is not a constraint.
 
 ## Decision
 Proposed: fixed-point, Q16.16 in `int32_t`.
