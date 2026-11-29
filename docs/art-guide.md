@@ -7,8 +7,8 @@ First version: native pixel art, drawn in Pixaki. Vector or raster for later art
 Dark colored outline, flat shading (about 3 tones per color), no gradients. Light pastel palette per world; the Jurassic uses peach dusk. A high-contrast palette is a second mode.
 
 ## Roles
-- **Author:** draws the original of every character, enemy, boss, tileset and background. Their art in `assets/art/original/` always wins over agent art.
-- **Agents (labeled, author approves):** once a character's original exists, derive its other animation frames from it (idle, run, jump, attack, sleep...) in the same style, by script, into `assets/art/ai/`. Also stock and prop art (crates, rocks, bushes, signs, coins, UI icons), recolors, tile edges, parallax filler and placeholders.
+- **Author:** draws the original of every character, enemy, boss, tileset, background, the time machine and artifacts. Their art in `assets/art/original/` always wins over agent art.
+- **Agents (labeled, author approves):** once the author has drawn the original of a character, enemy or boss, derive its other animation frames (idle, run, jump, attack, sleep...) from it, in the same style, by script, into `assets/art/ai/`. Also stock and prop art (crates, rocks, bushes, signs, coins, UI icons), recolors, parallax filler and placeholders.
 
 ## Format
 - Logical screen 320×180, tile 16×16, a room about 20×12 tiles. Pixaki canvas max is 160×160.
