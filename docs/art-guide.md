@@ -33,7 +33,7 @@ Dark colored outline, flat shading (about 3 tones per color), no gradients. Ligh
 
 Hero frames sit in a 32×32 cell, so attack and ledge poses have room.
 
-The hero's collision box is 12×22 px. It is a core value (set by issue #23), not part of the art.
+The hero's collision box is 12×22 px. It is a core value (`core/player.hpp`), not part of the art.
 
 ## Jurassic checklist
 
