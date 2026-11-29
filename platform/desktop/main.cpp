@@ -5,6 +5,7 @@
 
 #include "update.hpp"
 #include "test_room.hpp"
+#include "input_latch.hpp"
 #include "timestep.hpp"
 
 using namespace nightlight;
@@ -21,13 +22,6 @@ constexpr Rgb kBackground{18, 22, 38};
 constexpr Rgb kSolid{52, 62, 92};
 constexpr Rgb kOneWay{86, 98, 134};
 constexpr Rgb kPlayer{196, 178, 120};
-
-// Keys pressed at any point since the last tick, so a tap that lands in a frame with no tick
-// (e.g. 120 Hz display) still reaches the core.
-Input merge(const Input& a, const Input& b) {
-  return {a.up || b.up, a.down || b.down, a.left || b.left, a.right || b.right,
-          a.a || b.a,   a.b || b.b,       a.x || b.x,       a.y || b.y};
-}
 
 Input read_input() {
   const bool* k = SDL_GetKeyboardState(nullptr);
@@ -88,7 +82,7 @@ int main() {
   load_test_room(state);
 
   FixedTimestep timestep(kTickNs, kMaxCatchUpTicks);
-  Input pending;  // everything pressed since the last tick
+  InputLatch latch;
   std::uint64_t last = SDL_GetTicksNS();
   for (bool running = true; running;) {
     for (SDL_Event e; SDL_PollEvent(&e);) {
@@ -99,11 +93,8 @@ int main() {
     const int ticks = timestep.advance(now - last);
     last = now;
     const Input in = read_input();
-    pending = merge(pending, in);
-    for (int i = 0; i < ticks; ++i) {
-      update(state, i == 0 ? pending : in);
-      if (i == 0) pending = {};
-    }
+    latch.observe(in);
+    for (int i = 0; i < ticks; ++i) update(state, i == 0 ? latch.take() : in);
     draw(renderer, state);
     SDL_Delay(1);
   }
