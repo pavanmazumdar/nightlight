@@ -11,6 +11,7 @@ namespace nightlight {
 struct GameState {
   std::uint64_t tick = 0;
   Input input;  // input applied on the most recent tick
+  std::uint64_t input_hash = 0xCBF29CE484222325ull;  // FNV-1a over every input so far
   Rng rng;
 
   explicit constexpr GameState(std::uint64_t seed) : rng(seed) {}
