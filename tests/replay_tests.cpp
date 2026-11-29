@@ -20,7 +20,7 @@ void replays_of_same_seed_and_inputs_are_equal() {
   CHECK(s == replay(42, kLog));
 }
 
-void changing_an_input_changes_the_state() {
+void changing_the_last_input_changes_the_state() {
   auto changed = kLog;
   changed.back().left = true;
   CHECK(!(replay(42, kLog) == replay(42, changed)));
@@ -34,6 +34,6 @@ void changing_the_seed_changes_the_state() {
 
 int main() {
   replays_of_same_seed_and_inputs_are_equal();
-  changing_an_input_changes_the_state();
+  changing_the_last_input_changes_the_state();
   changing_the_seed_changes_the_state();
 }
