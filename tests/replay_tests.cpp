@@ -1,0 +1,39 @@
+#include <array>
+
+#include "check.hpp"
+#include "replay.hpp"
+
+using namespace nightlight;
+
+namespace {
+
+constexpr std::array<Input, 4> kLog = {{
+    {.right = true},
+    {.right = true, .a = true},
+    {.up = true, .b = true, .x = true},
+    {},
+}};
+
+void replays_of_same_seed_and_inputs_are_equal() {
+  const auto s = replay(42, kLog);
+  CHECK(s.tick == kLog.size());
+  CHECK(s == replay(42, kLog));
+}
+
+void changing_an_input_changes_the_state() {
+  auto changed = kLog;
+  changed.back().left = true;
+  CHECK(!(replay(42, kLog) == replay(42, changed)));
+}
+
+void changing_the_seed_changes_the_state() {
+  CHECK(!(replay(1, kLog) == replay(2, kLog)));
+}
+
+}  // namespace
+
+int main() {
+  replays_of_same_seed_and_inputs_are_equal();
+  changing_an_input_changes_the_state();
+  changing_the_seed_changes_the_state();
+}
