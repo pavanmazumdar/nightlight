@@ -1,5 +1,5 @@
 # ADR-0003: Number representation (fixed-point vs float)
-Status: proposed
+Status: accepted
 Date: 2026-11-29
 
 ## Context
@@ -15,17 +15,15 @@ The core must give identical results on iOS, desktop and the handheld (determini
 | Code clarity | Needs a wrapper type, explicit conversions | Plain arithmetic |
 | Replay and tests | Exact equality on state | Equality works only while every platform matches exactly |
 
-Rooms are 16x16 tiles, so range is not a constraint.
+Rooms are 16x16 tiles, so range is not a constraint (Q16.16 spans ±32768 units).
 
 ## Decision
-Proposed: fixed-point, Q16.16 in `int32_t`.
-- Range: -32768 to +32767.99998 pixels. Precision: 1/65536 px.
+Fixed-point, Q16.16 in `int32_t`.
+- Range: -32768 to +32767.99998 units. Precision: 1/65536 unit.
 - Multiply and divide use an `int64_t` intermediate. No floating point in `core/`.
-- A small `Fixed` value type (constexpr, no heap) holds the operations. Shells convert to float only when drawing.
+- A small `Fixed` value type (constexpr, no heap) holds the operations, added as stories need them. Shells convert to float only when drawing.
 
 The RP2350's FPU makes float viable there, but determinism across all three targets is the deciding factor, and fixed-point keeps the RP2040 and C3-class ESP32 options open.
-
-The author accepts or rejects this ADR. If accepted, a separate story implements `Fixed`.
 
 ## Consequences
 - Bit-identical replays across iOS, desktop and handheld, and exact-equality tests.
