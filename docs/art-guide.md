@@ -7,8 +7,8 @@ First version: native pixel art, drawn in Pixaki. Vector or raster for later art
 Dark colored outline, flat shading (about 3 tones per color), no gradients. Light pastel palette per world; the Jurassic uses peach dusk. A high-contrast palette is a second mode.
 
 ## Roles
-- **Author:** hero, enemies, boss, tileset, background, props, pickups, time machine.
-- **AI or tool (labeled, needs approval):** stock and prop art (crates, rocks, bushes, signs, coins, UI icons), recolors, tile edges, parallax filler. AI versions of identity art are placeholders only.
+- **Author:** sets the look; draws what they choose (the hero idle frame and small dino so far). Their art in `assets/art/original/` always wins over agent art.
+- **Agents (labeled, author approves):** may draw the rest in the author's style: hero and enemy frames, tiles, backgrounds, props, pickups, UI. Made by script, kept in `assets/art/ai/`. AI-generated stock and prop art follows the same rule.
 
 ## Format
 - Logical screen 320×180, tile 16×16, a room about 20×12 tiles. Pixaki canvas max is 160×160.

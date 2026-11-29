@@ -32,7 +32,7 @@ pause and resume anywhere; stakes without frustration (lives, checkpoints, some 
 Levels target 10-20 minutes and can be exited at any time.
 Input: core takes 4 directions + A/B/X/Y. iOS has no on-screen buttons (max 4 gestures, plus controller support); handheld uses physical buttons.
 Story, narrative and music come from the author only: never invent story content; brainstorm options only when asked.
-Art: the author draws identity art (characters, enemies, bosses, per-world tilesets and backgrounds). Stock and prop art (crates, rocks, bushes, signs, coins, UI icons) may be AI-generated. Agents may make placeholders and tool-generated filler (recolors, parallax shapes). AI and placeholder art lives in `assets/art/ai/`, always labeled; the author's replaces it from `assets/art/original/` by file name. Nothing ships without author approval.
+Art: the author sets the look (the hero idle frame and small dino are theirs). Agents may draw native pixel art in that style, including hero and enemy frames, tiles and backgrounds, by script (`tools/`). Agent-made and AI-generated art lives in `assets/art/ai/`, always labeled; the author's replaces it from `assets/art/original/` by file name. Nothing ships without author approval.
 
 ## Docs and structure
 - Docs state decisions and current facts, not conversation history or what was ruled out. Keep them short and human-readable.
