@@ -1,2 +1,2 @@
-add_library(core update.cpp collision.cpp)
+add_library(core update.cpp collision.cpp player.cpp)
 target_include_directories(core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

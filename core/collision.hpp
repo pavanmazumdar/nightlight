@@ -8,6 +8,8 @@ namespace nightlight {
 // Axis-aligned box: top-left corner and size. +y is down.
 struct Box {
   Fixed x, y, w, h;
+
+  friend bool operator==(const Box&, const Box&) = default;
 };
 
 // Which sides were blocked during a move.

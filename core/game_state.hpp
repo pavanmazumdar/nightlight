@@ -3,7 +3,10 @@
 #include <cstdint>
 
 #include "input.hpp"
+#include "movement_config.hpp"
+#include "player.hpp"
 #include "rng.hpp"
+#include "tilemap.hpp"
 
 namespace nightlight {
 
@@ -13,6 +16,9 @@ struct GameState {
   Input input;  // input applied on the most recent tick
   std::uint64_t input_hash = 0xCBF29CE484222325ull;  // FNV-1a over every input so far
   Rng rng;
+  MovementConfig movement;
+  TileMap map;
+  Player player;
 
   explicit constexpr GameState(std::uint64_t seed) : rng(seed) {}
 
