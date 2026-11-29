@@ -1,22 +1,39 @@
 # Art guide
 
-Status: draft. Numbers marked (tentative) are fixed by the art pipeline spike (feature 009). Scope: world 1, Jurassic.
+Status: draft. Scope: world 1, Jurassic.
 
 ## Style
-Flat, minimalist shapes. No outlines, gradients or texture. Light pastel palette per world; the Jurassic uses peach dusk. A high-contrast palette is a second mode. See the sample page from the art style session for reference.
+First version: native pixel art, drawn in Pixaki. Vector or raster for later art is open (PRD question 3).
+Dark colored outline, flat shading (about 3 tones per color), no gradients. Light pastel palette per world; the Jurassic uses peach dusk. A high-contrast palette is a second mode.
 
 ## Roles
 - **Author:** hero, enemies, boss, tileset, background, props, pickups, time machine.
 - **AI or tool (labeled, needs approval):** stock and prop art (crates, rocks, bushes, signs, coins, UI icons), recolors, tile edges, parallax filler. AI versions of identity art are placeholders only.
 
-## Format (tentative)
-- Logical screen 320×180, tile 16×16, a room about 20×12 tiles.
-- Paint in Adobe Fresco at 4× (tile 64×64). Export transparent PNG, flat colors only.
+## Format
+- Logical screen 320×180, tile 16×16, a room about 20×12 tiles. Pixaki canvas max is 160×160.
+- Draw at native size and export transparent PNG. Scale only by whole numbers.
 - One PNG per frame, named `world1_<subject>_<state>_<nn>.png`, for example `world1_hero_run_01.png`.
 - Palette: pick colors from one shared swatch per world. Do not use colors outside it, so recoloring works.
 - AI and placeholder art lives in `assets/art/ai/`; the author's lives in `assets/art/original/`. Same file name in `original/` replaces the `ai/` file (`platform/art_lookup.hpp`).
-- Sprite size and anchor point are fixed per subject, so a replacement is a file drop.
-- Source PSD files stay out of the repo (it is public).
+- Sprite size and anchor are fixed per subject, so a replacement is a file drop. The anchor is the bottom center of the cell.
+- Source files (Pixaki projects) stay out of the repo (it is public).
+
+### Sizes
+| Subject | Size |
+|---|---|
+| Hero | 16×24 |
+| Small dino | 16×16 |
+| Raptor | 32×20 |
+| Large dino | 32×32 |
+| T-rex boss | 80×48 |
+| Tile | 16×16 |
+| Small pickups | 8×8 |
+| Background layer | 320×180, tileable horizontally |
+
+Hero frames sit in a 32×32 cell, so attack and ledge poses have room.
+
+The hero's collision box is 12×22 px. It is a core value (set by issue #23), not part of the art.
 
 ## Jurassic checklist
 
@@ -46,7 +63,7 @@ idle 2, walk 4, attack 3, hurt 1, defeat 3. Phases reuse these with a palette ch
 Ground top, ground fill, left and right edges, floating platform (3 pieces), wall, ledge-grab edge, spikes, collapsing floor (2 states), gate (open, closed), switch (off, on), pressure plate, checkpoint (off, on), level exit.
 
 ### Background
-Three parallax layers: far hills, near hills, foreground trees. Each at least 320 px wide and tileable horizontally.
+Three parallax layers: far hills, near hills, foreground trees. Each 180 px tall, at least 320 px wide, tileable horizontally.
 
 ### Pickups and objects
 Coin (4-frame spin), artifact, extra life, time machine (idle, powered).
