@@ -1,0 +1,27 @@
+name: NightlightSpikeIOS
+options:
+  bundleIdPrefix: com.nightlight.spike
+  deploymentTarget:
+    iOS: "16.0"
+
+packages:
+  NightlightSpike:
+    path: ../spike-spritekit
+
+targets:
+  NightlightSpikeIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+      - path: ../spike-spritekit/Sources/NightlightSpike/GameScene.swift
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_FILE: Sources/Info.plist
+    dependencies:
+      - sdk: SpriteKit.framework
+      - sdk: GameController.framework
+      - package: NightlightSpike
+        product: NLCore

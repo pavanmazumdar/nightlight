@@ -11,3 +11,8 @@ enable_testing()
 add_subdirectory(core)
 add_subdirectory(platform)
 add_subdirectory(tests)
+
+option(NIGHTLIGHT_SPIKE_SDL3 "Build the throwaway SDL3 spike (story #16)" OFF)
+if(NIGHTLIGHT_SPIKE_SDL3)
+  add_subdirectory(platform/spike-sdl3)
+endif()

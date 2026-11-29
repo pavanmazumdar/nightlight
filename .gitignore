@@ -74,3 +74,4 @@ xcuserdata/
 DerivedData/
 .DS_Store
 .claude/settings.local.json
+.build/
