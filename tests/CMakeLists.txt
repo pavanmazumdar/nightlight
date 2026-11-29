@@ -1,5 +1,6 @@
-foreach(t core_tests replay_tests collision_tests player_tests)
+foreach(t core_tests replay_tests collision_tests player_tests timestep_tests)
   add_executable(${t} ${t}.cpp)
   target_link_libraries(${t} PRIVATE core)
+  target_include_directories(${t} PRIVATE ${PROJECT_SOURCE_DIR}/platform/desktop)
   add_test(NAME ${t} COMMAND ${t})
 endforeach()

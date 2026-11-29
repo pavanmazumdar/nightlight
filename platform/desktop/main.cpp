@@ -5,13 +5,14 @@
 
 #include "update.hpp"
 #include "test_room.hpp"
+#include "timestep.hpp"
 
 using namespace nightlight;
 
 namespace {
 
 constexpr std::uint64_t kTickNs = 1'000'000'000ull / 60;  // core ticks at 60 Hz
-constexpr std::uint64_t kMaxCatchUpNs = 5 * kTickNs;      // drop time after a stall, not spiral
+constexpr int kMaxCatchUpTicks = 5;
 constexpr int kTilePx = 40;
 
 // Placeholder palette (low contrast, night-themed). Placeholder art, not final.
@@ -54,6 +55,8 @@ void draw(SDL_Renderer* r, const GameState& s) {
   }
   const Box& b = s.player.box;
   fill(r, kPlayer, to_px(b.x), to_px(b.y), to_px(b.w), to_px(b.h));
+  SDL_SetRenderDrawColor(r, kOneWay.r, kOneWay.g, kOneWay.b, 255);
+  SDL_RenderDebugText(r, 8, 8, "PLACEHOLDER ART");
   SDL_RenderPresent(r);
 }
 
@@ -77,21 +80,18 @@ int main() {
   GameState state(1);
   load_test_room(state);
 
-  std::uint64_t last = SDL_GetTicksNS(), acc = 0;
+  FixedTimestep timestep(kTickNs, kMaxCatchUpTicks);
+  std::uint64_t last = SDL_GetTicksNS();
   for (bool running = true; running;) {
     for (SDL_Event e; SDL_PollEvent(&e);) {
       if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.key == SDLK_ESCAPE))
         running = false;
     }
     const std::uint64_t now = SDL_GetTicksNS();
-    acc += now - last;
+    const int ticks = timestep.advance(now - last);
     last = now;
-    if (acc > kMaxCatchUpNs) acc = kMaxCatchUpNs;
-    const Input in = read_input();
-    while (acc >= kTickNs) {
-      update(state, in);
-      acc -= kTickNs;
-    }
+    const Input in = read_input();  // sampled once per frame, applied to each tick this frame
+    for (int i = 0; i < ticks; ++i) update(state, in);
     draw(renderer, state);
     SDL_Delay(1);
   }
