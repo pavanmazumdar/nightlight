@@ -7,7 +7,8 @@
 namespace nightlight {
 
 // Resolves art by file name under `root` (e.g. "assets/art"): original/ wins over ai/.
-// `exists(path)` is supplied by the shell, so this stays free of file system calls.
+// `root` has no trailing slash. `exists(path)` is supplied by the shell, so this stays free of
+// file system calls. Call at load time and cache the result: it allocates.
 template <class Exists>
 std::optional<std::string> resolve_art(std::string_view root, std::string_view name,
                                        Exists exists) {
