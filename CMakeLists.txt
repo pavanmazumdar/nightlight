@@ -10,3 +10,8 @@ endif()
 enable_testing()
 add_subdirectory(core)
 add_subdirectory(tests)
+
+option(NIGHTLIGHT_BUILD_DESKTOP "Build the SDL3 desktop shell (needs SDL3)" OFF)
+if(NIGHTLIGHT_BUILD_DESKTOP)
+  add_subdirectory(platform)
+endif()
