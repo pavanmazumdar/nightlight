@@ -18,6 +18,8 @@ struct TileMap {
     if (x < 0 || y < 0 || x >= kWidth || y >= kHeight) return Tile::Solid;
     return tiles[static_cast<std::size_t>(y * kWidth + x)];
   }
+  friend bool operator==(const TileMap&, const TileMap&) = default;
+
   constexpr void set(int x, int y, Tile t) { tiles[static_cast<std::size_t>(y * kWidth + x)] = t; }
 };
 
