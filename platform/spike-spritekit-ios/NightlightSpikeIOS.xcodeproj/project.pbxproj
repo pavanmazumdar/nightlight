@@ -20,9 +20,10 @@
 		41C113748F6AE13212C1A8A5 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		530A414DBEEE5DB563A64FFE /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
 		7E53A854A8E6F9759F23EDF4 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
-		8318D3833B007A6ECFF8DFFF /* NightlightSpikeIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NightlightSpikeIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8318D3833B007A6ECFF8DFFF /* NightlightSpikeIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NightlightSpikeIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		95FE060BA653D3E96E5C0558 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
 		B4D2C366866A5EBFFD17531E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C0EC8541F517FF0F50543AB5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D40B2C101FCAFC7B55A95582 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
 		DF8FDBA8525C80370E1461D4 /* spike-spritekit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "spike-spritekit"; path = "../spike-spritekit"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -64,6 +65,7 @@
 			children = (
 				B4D2C366866A5EBFFD17531E /* AppDelegate.swift */,
 				530A414DBEEE5DB563A64FFE /* GameViewController.swift */,
+				C0EC8541F517FF0F50543AB5 /* Info.plist */,
 				41C113748F6AE13212C1A8A5 /* SceneDelegate.swift */,
 			);
 			path = Sources;
@@ -126,6 +128,8 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = 45171DA1554EDD83B0AACC5B /* Build configuration list for PBXProject "NightlightSpikeIOS" */;
 			developmentRegion = en;
@@ -169,11 +173,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = C46JHHCSX8;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Configuration_Default_DelegateClassName = "$(PRODUCT_MODULE_NAME).SceneDelegate";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -191,11 +191,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = C46JHHCSX8;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Configuration_Default_DelegateClassName = "$(PRODUCT_MODULE_NAME).SceneDelegate";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
