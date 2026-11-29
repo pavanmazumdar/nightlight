@@ -177,10 +177,10 @@ void player_fits_a_two_tile_gap_but_not_a_one_tile_gap() {
   CHECK(through.player.box.x > Fixed::from_int(6));
 }
 
-void player_box_is_12_by_22_px() {
+void player_box_is_12_by_26_px() {
   const Player p;
   CHECK(p.box.w.raw() == 12 * kOne / 16);
-  CHECK(p.box.h.raw() == 22 * kOne / 16);
+  CHECK(p.box.h.raw() == 26 * kOne / 16);
 }
 
 void default_player_lands_on_the_floor() {
@@ -205,6 +205,6 @@ int main() {
   movement_is_deterministic();
   walls_stop_the_player();
   player_fits_a_two_tile_gap_but_not_a_one_tile_gap();
-  player_box_is_12_by_22_px();
+  player_box_is_12_by_26_px();
   default_player_lands_on_the_floor();
 }
