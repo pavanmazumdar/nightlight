@@ -3,13 +3,11 @@ import UIKit
 import SpriteKit
 
 final class GameViewController: UIViewController {
-    override func loadView() {
-        view = SKView()
-    }
-
     override func viewDidLoad() {
         super.viewDidLoad()
-        let skView = view as! SKView
+        let skView = SKView(frame: view.bounds)
+        skView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(skView)
         let scene = GameScene()
         scene.scaleMode = .aspectFit
         skView.presentScene(scene)
