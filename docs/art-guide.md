@@ -7,14 +7,16 @@ Flat, minimalist shapes. No outlines, gradients or texture. Light pastel palette
 
 ## Roles
 - **Author:** hero, enemies, boss, tileset, background, props, pickups, time machine.
-- **Tool or agent (labeled, needs approval):** recolors, tile edges, parallax filler, UI icons, placeholders.
+- **AI or tool (labeled, needs approval):** stock and prop art (crates, rocks, bushes, signs, coins, UI icons), recolors, tile edges, parallax filler. AI versions of identity art are placeholders only.
 
 ## Format (tentative)
 - Logical screen 320×180, tile 16×16, a room about 20×12 tiles.
 - Paint in Adobe Fresco at 4× (tile 64×64). Export transparent PNG, flat colors only.
 - One PNG per frame, named `world1_<subject>_<state>_<nn>.png`, for example `world1_hero_run_01.png`.
 - Palette: pick colors from one shared swatch per world. Do not use colors outside it, so recoloring works.
-- Art assets live in `assets/art/`. Source PSD files stay out of the repo (it is public).
+- AI and placeholder art lives in `assets/art/ai/`; the author's lives in `assets/art/original/`. Same file name in `original/` replaces the `ai/` file (`platform/art_lookup.hpp`).
+- Sprite size and anchor point are fixed per subject, so a replacement is a file drop.
+- Source PSD files stay out of the repo (it is public).
 
 ## Jurassic checklist
 
