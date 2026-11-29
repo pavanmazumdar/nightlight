@@ -54,7 +54,7 @@ Multiplayer, online features, accounts, in-app purchases, ads, user-generated le
 ## Open questions
 1. iOS movement scheme (left-side touch to prototype).
 2. Decided: fixed-point Q16.16 in the core (ADR-0003).
-3. Art pipeline: how Adobe Fresco art is exported and rendered on both platforms (tentative: flat vector style, validated by a handheld spike), and resolution.
+3. Art pipeline: first version is native pixel art (Pixaki, 16×16 tiles, 320×180 screen; see the art guide). Open: vector or raster for later art, and how it renders on both platforms (handheld spike).
 4. Level format and authoring tool.
 5. Music format per platform.
 6. Handheld board (tentative: RP2350).
