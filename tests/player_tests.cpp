@@ -11,7 +11,7 @@ namespace {
 
 constexpr int kOne = 65536;
 constexpr int kFloorRow = 10;
-constexpr Fixed kStandingY = Fixed::from_raw(kFloorRow * kOne - 90112);  // floor top minus box height
+constexpr Fixed kStandingY = Fixed::from_raw(kFloorRow * kOne) - Player{}.box.h;  // floor top minus box height
 
 // Floor on row 10 for columns [0, floor_end); player standing on it at x = 3.
 GameState standing(int floor_end = TileMap::kWidth) {
@@ -177,6 +177,20 @@ void player_fits_a_two_tile_gap_but_not_a_one_tile_gap() {
   CHECK(through.player.box.x > Fixed::from_int(6));
 }
 
+void player_box_is_12_by_22_px() {
+  const Player p;
+  CHECK(p.box.w.raw() == 12 * kOne / 16);
+  CHECK(p.box.h.raw() == 22 * kOne / 16);
+}
+
+void default_player_lands_on_the_floor() {
+  GameState s(1);
+  for (int x = 0; x < TileMap::kWidth; ++x) s.map.set(x, kFloorRow, Tile::Solid);
+  const auto r = replay(s, repeat({}, 60));
+  CHECK(r.player.on_ground);
+  CHECK(r.player.box.y == kStandingY);
+}
+
 }  // namespace
 
 int main() {
@@ -191,4 +205,6 @@ int main() {
   movement_is_deterministic();
   walls_stop_the_player();
   player_fits_a_two_tile_gap_but_not_a_one_tile_gap();
+  player_box_is_12_by_22_px();
+  default_player_lands_on_the_floor();
 }
