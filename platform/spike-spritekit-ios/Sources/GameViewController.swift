@@ -14,9 +14,7 @@ final class GameViewController: UIViewController {
         guard !scenePresented else { return }
         scenePresented = true
         let skView = view as! SKView
-        skView.showsFPS = true
-        skView.showsNodeCount = true
-        let scene = GameScene(size: CGSize(width: 384, height: 384))
+let scene = GameScene(size: CGSize(width: 384, height: 384))
         scene.scaleMode = .aspectFit
         skView.presentScene(scene)
         skView.ignoresSiblingOrder = true
