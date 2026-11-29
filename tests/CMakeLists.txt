@@ -1,3 +1,5 @@
-add_executable(core_tests core_tests.cpp)
-target_link_libraries(core_tests PRIVATE core)
-add_test(NAME core_tests COMMAND core_tests)
+foreach(t core_tests replay_tests)
+  add_executable(${t} ${t}.cpp)
+  target_link_libraries(${t} PRIVATE core)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()

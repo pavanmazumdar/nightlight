@@ -1,38 +1,9 @@
-#include <array>
-#include <cstdio>
-#include <cstdlib>
-
+#include "check.hpp"
 #include "update.hpp"
 
 using namespace nightlight;
 
-#define CHECK(cond)                                              \
-  do {                                                           \
-    if (!(cond)) {                                               \
-      std::fprintf(stderr, "%s:%d: CHECK failed: %s\n", __FILE__, \
-                   __LINE__, #cond);                             \
-      std::exit(1);                                              \
-    }                                                            \
-  } while (0)
-
 namespace {
-
-constexpr std::array<Input, 4> kLog = {{
-    {.right = true},
-    {.right = true, .a = true},
-    {.up = true, .b = true, .x = true},
-    {},
-}};
-
-GameState run(std::uint64_t seed, int ticks) {
-  GameState s(seed);
-  for (int i = 0; i < ticks; ++i) update(s, kLog[i % kLog.size()]);
-  return s;
-}
-
-void same_seed_and_inputs_give_identical_state() {
-  CHECK(run(42, 500) == run(42, 500));
-}
 
 void rng_is_seeded_and_deterministic() {
   Rng a(1), b(1), c(2);
@@ -69,7 +40,6 @@ void different_inputs_give_different_input_state() {
 }  // namespace
 
 int main() {
-  same_seed_and_inputs_give_identical_state();
   rng_is_seeded_and_deterministic();
   update_advances_one_tick();
   update_records_every_button();
