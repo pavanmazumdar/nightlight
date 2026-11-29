@@ -1,0 +1,364 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2812A1A4572AE759522513A0 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E53A854A8E6F9759F23EDF4 /* GameScene.swift */; };
+		309A06C8DBEDBC920C77EEC6 /* NLCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0D79200425994EFE0ADD9EF0 /* NLCore */; };
+		49313793936DF3B43B6B096A /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530A414DBEEE5DB563A64FFE /* GameViewController.swift */; };
+		5A44CE8CDB36441128672F3F /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D40B2C101FCAFC7B55A95582 /* SpriteKit.framework */; };
+		91FE2B2BD51EC0768DEDEFE9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C113748F6AE13212C1A8A5 /* SceneDelegate.swift */; };
+		A264F6C4C93EBCCE5A74FFC9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D2C366866A5EBFFD17531E /* AppDelegate.swift */; };
+		DC5B48B94ABC2A7FD0917E73 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95FE060BA653D3E96E5C0558 /* GameController.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		41C113748F6AE13212C1A8A5 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		530A414DBEEE5DB563A64FFE /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+		7E53A854A8E6F9759F23EDF4 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		8318D3833B007A6ECFF8DFFF /* NightlightSpikeIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NightlightSpikeIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		95FE060BA653D3E96E5C0558 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
+		B4D2C366866A5EBFFD17531E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C0EC8541F517FF0F50543AB5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D40B2C101FCAFC7B55A95582 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
+		DF8FDBA8525C80370E1461D4 /* spike-spritekit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "spike-spritekit"; path = "../spike-spritekit"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		928D1C881302503295D251CE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A44CE8CDB36441128672F3F /* SpriteKit.framework in Frameworks */,
+				DC5B48B94ABC2A7FD0917E73 /* GameController.framework in Frameworks */,
+				309A06C8DBEDBC920C77EEC6 /* NLCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		176FD79AE6EE8B90E76E3322 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				95FE060BA653D3E96E5C0558 /* GameController.framework */,
+				D40B2C101FCAFC7B55A95582 /* SpriteKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		180C9B42A3119E5C0AB834D7 /* NightlightSpike */ = {
+			isa = PBXGroup;
+			children = (
+				7E53A854A8E6F9759F23EDF4 /* GameScene.swift */,
+			);
+			name = NightlightSpike;
+			path = "../spike-spritekit/Sources/NightlightSpike";
+			sourceTree = "<group>";
+		};
+		1924D729CFAB2D5A6B57D542 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B4D2C366866A5EBFFD17531E /* AppDelegate.swift */,
+				530A414DBEEE5DB563A64FFE /* GameViewController.swift */,
+				C0EC8541F517FF0F50543AB5 /* Info.plist */,
+				41C113748F6AE13212C1A8A5 /* SceneDelegate.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		31D8E673CEBDD4C25BA7C441 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				DF8FDBA8525C80370E1461D4 /* spike-spritekit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		718DC64FA0C4D9DF612CDB09 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8318D3833B007A6ECFF8DFFF /* NightlightSpikeIOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DB90173659DDACBCC6E06542 = {
+			isa = PBXGroup;
+			children = (
+				180C9B42A3119E5C0AB834D7 /* NightlightSpike */,
+				31D8E673CEBDD4C25BA7C441 /* Packages */,
+				1924D729CFAB2D5A6B57D542 /* Sources */,
+				176FD79AE6EE8B90E76E3322 /* Frameworks */,
+				718DC64FA0C4D9DF612CDB09 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE150FBB4B77564A81F457B2 /* NightlightSpikeIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ED9A5D6C8EDBC9079F4DFDCB /* Build configuration list for PBXNativeTarget "NightlightSpikeIOS" */;
+			buildPhases = (
+				F099C2D13060635B3A137057 /* Sources */,
+				928D1C881302503295D251CE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NightlightSpikeIOS;
+			packageProductDependencies = (
+				0D79200425994EFE0ADD9EF0 /* NLCore */,
+			);
+			productName = NightlightSpikeIOS;
+			productReference = 8318D3833B007A6ECFF8DFFF /* NightlightSpikeIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A9CA6975B5617594B769BDF7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 45171DA1554EDD83B0AACC5B /* Build configuration list for PBXProject "NightlightSpikeIOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DB90173659DDACBCC6E06542;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D0C149E6B7B0725D5B6D60EB /* XCLocalSwiftPackageReference "../spike-spritekit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 718DC64FA0C4D9DF612CDB09 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE150FBB4B77564A81F457B2 /* NightlightSpikeIOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F099C2D13060635B3A137057 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A264F6C4C93EBCCE5A74FFC9 /* AppDelegate.swift in Sources */,
+				2812A1A4572AE759522513A0 /* GameScene.swift in Sources */,
+				49313793936DF3B43B6B096A /* GameViewController.swift in Sources */,
+				91FE2B2BD51EC0768DEDEFE9 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		90FF8EA1526EC6BB22EB4B17 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Sources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nightlight.spike.NightlightSpikeIOS;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A7643F3A6EEB9CAE39762DC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Sources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nightlight.spike.NightlightSpikeIOS;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CD45E12F9A4F0E0FA993FAB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D303004850E1F94FDD6E7237 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		45171DA1554EDD83B0AACC5B /* Build configuration list for PBXProject "NightlightSpikeIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D303004850E1F94FDD6E7237 /* Debug */,
+				CD45E12F9A4F0E0FA993FAB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ED9A5D6C8EDBC9079F4DFDCB /* Build configuration list for PBXNativeTarget "NightlightSpikeIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90FF8EA1526EC6BB22EB4B17 /* Debug */,
+				A7643F3A6EEB9CAE39762DC3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D0C149E6B7B0725D5B6D60EB /* XCLocalSwiftPackageReference "../spike-spritekit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../spike-spritekit";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0D79200425994EFE0ADD9EF0 /* NLCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NLCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A9CA6975B5617594B769BDF7 /* Project object */;
+}
