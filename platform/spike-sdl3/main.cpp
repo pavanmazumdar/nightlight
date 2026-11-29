@@ -66,7 +66,10 @@ int run_headless(int ticks) {
 }  // namespace
 
 int main(int argc, char** argv) {
-  if (argc == 3 && std::strcmp(argv[1], "--ticks") == 0) return run_headless(std::atoi(argv[2]));
+  if (argc == 3 && std::strcmp(argv[1], "--ticks") == 0) {
+    const int n = std::atoi(argv[2]);
+    return n > 0 ? run_headless(n) : 1;
+  }
 
   if (!SDL_Init(SDL_INIT_VIDEO)) return 1;
   SDL_Window* window = nullptr;

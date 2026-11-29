@@ -16,6 +16,8 @@ Story #16 spiked both under `platform/spike-*` (throwaway; see `platform/README.
 | Ran on iOS simulator | **not run** | **not run** (needs an Xcode project reusing `GameScene.swift`) |
 | Headless check | `spike_sdl3 --ticks N` prints the final state (not run) | shim run for 300 ticks on Linux: deterministic result |
 
+No test or CI step covers the spikes (they are throwaway and off by default). Known risks: SwiftPM may not follow the `core` symlink, and iOS input is keyboard-only, so a simulator run needs a hardware keyboard.
+
 The comparison below is reasoned from the code written and the APIs, not measured. The author fills in the "to measure" rows.
 
 ## Comparison
