@@ -1,0 +1,30 @@
+name: NightlightSpikeIOS
+options:
+  bundleIdPrefix: com.nightlight.spike
+  deploymentTarget:
+    iOS: "16.0"
+
+packages:
+  NightlightSpike:
+    path: ../spike-spritekit
+
+targets:
+  NightlightSpikeIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+      - path: ../spike-spritekit/Sources/NightlightSpike/GameScene.swift
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Configuration_Default_DelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+    dependencies:
+      - sdk: SpriteKit.framework
+      - sdk: GameController.framework
+      - package: NightlightSpike
+        product: NLCore

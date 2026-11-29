@@ -5,6 +5,9 @@ import PackageDescription
 let package = Package(
     name: "NightlightSpike",
     platforms: [.macOS(.v13), .iOS(.v16)],
+    products: [
+        .library(name: "NLCore", targets: ["NLCore"]),
+    ],
     targets: [
         // C++ core (symlinked) plus a C shim Swift can import without C++ interop.
         .target(name: "NLCore", path: "Sources/NLCore", publicHeadersPath: "include"),
