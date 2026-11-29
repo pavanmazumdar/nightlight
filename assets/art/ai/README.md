@@ -1,6 +1,6 @@
 # Placeholder art (not final)
 
-Tool-generated pixel placeholders, drawn as palette grids in `tools/gen_placeholders.py` (agent-made, no image generator). Regenerate with:
+Generated 2026-11-29. Tool-generated pixel placeholders, drawn as palette grids in `tools/gen_placeholders.py` (agent-made, no image generator). Regenerate with:
 
     python3 tools/gen_placeholders.py assets/art/ai
 
