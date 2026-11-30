@@ -11,6 +11,9 @@ This is NOT a vibe-coded project: every change traces to a story, is tested, and
 4. Human merges. Never push to `main`. Never merge your own PR.
 5. Technical decisions get an ADR in `docs/adr/` (copy `template.md`).
 
+## Creative decisions
+Never take a creative decision without asking the author first. This covers game feel and tuning values, mechanics a story leaves open, level layout, look, art, audio, names, story and on-screen text. Ask with concrete options and wait for the answer; a "placeholder" or "default" choice counts too.
+
 ## Models and cost
 - Sonnet for implementation, planning, and PRD work. Haiku for the `pr-reviewer` agent (cheap, fresh-context review). Never Opus, in agents, skills, or CI.
 - Keep PRs small. Read only the files you need; do not scan the whole repo.
