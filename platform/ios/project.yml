@@ -17,7 +17,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        APP_DISPLAY_NAME: Nightlight  # the name shown to players
+        APP_DISPLAY_NAME: Chrononaut  # the name shown to players
         PRODUCT_BUNDLE_IDENTIFIER: com.pavanmazumdar.nightlight
         INFOPLIST_FILE: App/Info.plist
         TARGETED_DEVICE_FAMILY: "1"

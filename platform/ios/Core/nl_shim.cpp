@@ -17,6 +17,7 @@ namespace {
 GameState g_state(1);
 Level g_level;
 HeroAnim g_hero;
+std::uint64_t g_anim_tick = 0;  // stands still while the world is frozen
 AnimSpeed g_speed = AnimSpeed::Normal;
 Clock g_clock;
 TouchControls g_touch;
@@ -36,6 +37,7 @@ void nl_start(void) {
   g_state = GameState(1);
   start_level(g_state, g_level);
   g_hero = {};
+  g_anim_tick = 0;
   g_clock = {};
   g_touch = {};
   g_held = g_ignored = 0;
@@ -43,9 +45,12 @@ void nl_start(void) {
 
 void nl_step(uint8_t bits) {
   if (g_state.goals.complete) return;  // the picture freezes with the core
+  const bool frozen = g_state.health.game_over || g_state.ledge_return.wait > 0;
   const auto bit = [bits](int n) { return ((bits >> n) & 1) != 0; };
   update(g_state, {.up = bit(0), .down = bit(1), .left = bit(2), .right = bit(3),
                    .a = bit(4), .b = bit(5), .x = bit(6), .y = bit(7)});
+  if (frozen) return;
+  ++g_anim_tick;
   const Player& p = g_state.player;
   g_hero.step({.on_ground = p.on_ground, .vy = tiles(p.vy), .invulnerable = p.invulnerable,
                .left = bit(2), .right = bit(3), .moving = p.vx != Fixed()});
@@ -85,7 +90,7 @@ void nl_touch_ended(int id) { g_touch.ended(id); }
 
 NLMover nl_mover(void) {
   const TouchControls::Mover& m = g_touch.mover();
-  return {m.active, m.x, m.y, m.direction};
+  return {m.visible, m.x, m.y};
 }
 
 bool nl_resolve_art(const char* root, const char* name, char* out, int capacity) {
@@ -125,11 +130,11 @@ NLCoin nl_coin(int index) {
 
 NLRect nl_exit(void) { return rect(g_state.goals.exit); }
 
-int nl_checkpoint_count(void) { return g_level.checkpoints.count; }
+int nl_checkpoint_count(void) { return g_state.checkpoints.cells.count; }
 
-NLRect nl_checkpoint(int index) {
-  const TilePos c = g_level.checkpoints.items[static_cast<std::size_t>(index)];
-  return {static_cast<float>(c.x), static_cast<float>(c.y), 1.0f, 1.0f};
+NLCheckpoint nl_checkpoint(int index) {
+  const auto i = static_cast<std::size_t>(index);
+  return {rect(checkpoint_box(g_state.checkpoints.cells.items[i])), g_state.checkpoints.active[i]};
 }
 
 bool nl_complete(void) { return g_state.goals.complete; }
@@ -137,7 +142,7 @@ bool nl_complete(void) { return g_state.goals.complete; }
 void nl_set_calm_animation(bool calm) { g_speed = calm ? AnimSpeed::Calm : AnimSpeed::Normal; }
 
 int nl_frame(NLLoop loop, int frame_count) {
-  return loop_frame(static_cast<Loop>(loop), g_speed, g_state.tick, frame_count);
+  return loop_frame(static_cast<Loop>(loop), g_speed, g_anim_tick, frame_count);
 }
 
 }

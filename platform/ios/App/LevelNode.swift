@@ -10,7 +10,11 @@ final class LevelNode: SKNode {
     private let squashed = Art.required("world1_enemy_smalldino_squashed_01")
     private let spin = Art.frames("world1_pickup_coin")
 
+    private let checkpointOff = Art.required("world1_tile_checkpoint_off_01")
+    private let checkpointOn = Art.required("world1_tile_checkpoint_on_01")
+
     private let hero = SKSpriteNode()
+    private var checkpoints: [SKSpriteNode] = []
     private var enemies: [SKSpriteNode] = []
     private var coins: [SKSpriteNode] = []
 
@@ -20,8 +24,13 @@ final class LevelNode: SKNode {
         let exit = nl_exit()
         for row in 0..<Int(exit.h) { addTile("world1_tile_exit_01", Int(exit.x), Int(exit.y) + row) }
         for i in 0..<nl_checkpoint_count() {
-            let cell = nl_checkpoint(i)
-            addTile("world1_tile_checkpoint_off_01", Int(cell.x), Int(cell.y))
+            let box = nl_checkpoint(i).box  // 16x32; the one-tile art stands at the bottom
+            let node = SKSpriteNode(texture: checkpointOff)
+            node.anchorPoint = CGPoint(x: 0.5, y: 0)
+            node.position = feet(box)
+            node.zPosition = 1
+            addChild(node)
+            checkpoints.append(node)
         }
         for _ in 0..<nl_coin_count() { coins.append(sprite(z: 2)) }
         for _ in 0..<nl_enemy_capacity() { enemies.append(sprite(z: 3)) }
@@ -45,6 +54,10 @@ final class LevelNode: SKNode {
             if !enemy.active { continue }
             let texture = enemy.squished ? squashed : frame(walk, NLLoopDinoWalk)
             show(texture, on: node, at: feet(enemy.box), facingRight: enemy.facing_right)
+        }
+
+        for (i, node) in checkpoints.enumerated() {
+            node.texture = nl_checkpoint(Int32(i)).active ? checkpointOn : checkpointOff
         }
 
         let coinFrame = frame(spin, NLLoopCoinSpin)

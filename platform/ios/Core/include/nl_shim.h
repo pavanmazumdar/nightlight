@@ -15,9 +15,10 @@ typedef enum { NLLoopHeroIdle, NLLoopHeroRun, NLLoopDinoWalk, NLLoopCoinSpin } N
 typedef struct { NLRect box; float vx, vy; bool on_ground; NLPose pose; bool facing_right; } NLPlayer;
 typedef struct { bool active; NLRect box; bool facing_right, squished; } NLEnemy;
 typedef struct { NLRect box; bool collected; } NLCoin;
-// Same order as the core's Tile. The spikes arrive with the core's spike tiles (#34).
+// Same order as the core's Tile.
 typedef enum { NLTileEmpty, NLTileSolid, NLTileOneWay, NLTileFloorSpike, NLTilePitSpike } NLTile;
-typedef struct { bool active; float x, y; int direction; } NLMover;  // screen points
+typedef struct { bool visible; float x, y; } NLMover;  // the left/right pair, in screen points
+typedef struct { NLRect box; bool active; } NLCheckpoint;
 
 void nl_start(void);
 // Input bits: 0 up, 1 down, 2 left, 3 right, 4 A, 5 B, 6 X, 7 Y
@@ -49,7 +50,7 @@ int nl_coin_count(void);
 NLCoin nl_coin(int index);
 NLRect nl_exit(void);
 int nl_checkpoint_count(void);
-NLRect nl_checkpoint(int index);  // its cell
+NLCheckpoint nl_checkpoint(int index);
 bool nl_complete(void);
 void nl_set_calm_animation(bool calm);  // kept across nl_start
 int nl_frame(NLLoop loop, int frame_count);  // current frame index, from 0
