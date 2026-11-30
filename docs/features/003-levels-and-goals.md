@@ -18,3 +18,9 @@ Worlds of room-based levels with collectibles, exit, checkpoints, hazards, lives
 - The level completes when the player overlaps the exit doorway: the exit cell and the one above.
 - On completion everything freezes; the state no longer changes.
 - Coins stay collected until the level is started again.
+
+## Health, checkpoints and game over
+- Hearts, damage and game over: [PRD](../prd/001-vision.md). A dino hit plays as in [feature 004](004-enemies-and-combat.md).
+- A checkpoint activates when the player overlaps its 16×32 px area (its cell and the one above) and stays active. The newest activated one is where the player restarts, else the level start.
+- At game over the world freezes. After 1 s, a newly pressed button or direction restarts with 1.5 s of invulnerability.
+- On restart, defeated dinos stay gone and survivors return to their starting places.

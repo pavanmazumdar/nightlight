@@ -5,7 +5,11 @@
 
 namespace nightlight {
 
-enum class Tile : std::uint8_t { Empty, Solid, OneWay };
+// Spikes block nothing.
+enum class Tile : std::uint8_t { Empty, Solid, OneWay, FloorSpike, PitSpike };
+
+// True if the tile can be stood on.
+constexpr bool supports(Tile t) { return t == Tile::Solid || t == Tile::OneWay; }
 
 // A grid of rooms_x by rooms_y rooms of 16x16 tiles, one tile = 1 unit, addressed in
 // level coordinates. Outside the grid the sides and top are solid and below is open (a pit).

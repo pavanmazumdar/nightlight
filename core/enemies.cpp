@@ -8,10 +8,10 @@ namespace {
 constexpr Fixed kSmallDinoSize = Fixed::from_raw(49152);
 constexpr Fixed kSmallDinoSpeed = Fixed::from_raw(2185);  // 2 tiles/s at 60 ticks/s
 
-// True if a step of `dx` would leave the leading edge over an empty tile.
+// True if a step of `dx` would leave the leading edge over a tile that gives no support.
 bool at_ledge(const TileMap& map, const Box& b, Fixed dx) {
   const int col = dx > Fixed() ? (b.x + b.w + dx).ceil() - 1 : (b.x + dx).floor();
-  return map.at(col, (b.y + b.h).floor()) == Tile::Empty;
+  return !supports(map.at(col, (b.y + b.h).floor()));
 }
 
 void turn(Entity& e) { e.facing = e.facing == Facing::Left ? Facing::Right : Facing::Left; }

@@ -45,7 +45,7 @@ Contact classify_contact(const Motion& player, const Motion& enemy) noexcept {
   return same_column && was_above ? Contact::FromAbove : Contact::Side;
 }
 
-void resolve_contacts(Player& player, EntityPool& enemies, const Box& player_before,
+bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_before,
                       const EntityPool& enemies_before, const CombatConfig& cfg) noexcept {
   if (player.invulnerable > 0) --player.invulnerable;
 
@@ -83,6 +83,7 @@ void resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
     player.on_ground = false;
     player.coyote = 0;  // no jumping from mid-air
   }
+  return hurt;
 }
 
 }  // namespace nightlight

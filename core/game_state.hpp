@@ -3,10 +3,12 @@
 #include <cstdint>
 
 #include "camera.hpp"
+#include "checkpoints.hpp"
 #include "combat_config.hpp"
 #include "enemies.hpp"
 #include "entity_pool.hpp"
 #include "goals.hpp"
+#include "health.hpp"
 #include "input.hpp"
 #include "level.hpp"
 #include "movement_config.hpp"
@@ -24,11 +26,16 @@ struct GameState {
   Rng rng;
   MovementConfig movement;
   CombatConfig combat;
+  HealthConfig health_config;
   TileMap map;
   Player player;
   EntityPool entities;
   Camera camera;
   Goals goals;
+  Health health;
+  Checkpoints checkpoints;
+  TilePos start;
+  SpawnList<EnemySpawn, Level::kMaxEnemies> enemy_spawns;
 
   explicit constexpr GameState(std::uint64_t seed) : rng(seed) {}
 
@@ -36,18 +43,19 @@ struct GameState {
 };
 
 // Puts the level's tiles in the state, stands the player on the bottom of the start cell with
-// the camera already on them, spawns the level's enemies and resets coins and the exit.
+// the camera already on them, spawns the level's enemies and resets coins, the exit, hearts
+// and checkpoints.
 inline void start_level(GameState& state, const Level& level) noexcept {
   state.map = level.map;
-  state.player = Player{};
-  Box& box = state.player.box;
-  const Fixed margin = Fixed::from_raw((Fixed::from_int(1) - box.w).raw() / 2);
-  box.x = Fixed::from_int(level.start.x) + margin;
-  box.y = Fixed::from_int(level.start.y + 1) - box.h;
-  snap_camera(state.camera, box, state.map.width(), state.map.height());
+  state.start = level.start;
+  state.player = make_player(level.start);
+  snap_camera(state.camera, state.player.box, state.map.width(), state.map.height());
   state.entities = {};
+  state.enemy_spawns = level.enemies;
   for (const EnemySpawn& spawn : level.enemies.view()) state.entities.spawn(make_enemy(spawn));
   state.goals = make_goals(level);
+  state.health = make_health(state.health_config);
+  state.checkpoints = {level.checkpoints, {}, -1};
 }
 
 }  // namespace nightlight

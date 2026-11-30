@@ -5,7 +5,6 @@ namespace nightlight {
 namespace {
 
 constexpr bool blocks_horizontal(Tile t) { return t == Tile::Solid; }
-constexpr bool blocks_down(Tile t) { return t != Tile::Empty; }
 
 // True if any tile in column `col` over the box's rows satisfies blocks_horizontal.
 bool column_blocked(const TileMap& map, int col, const Box& b) {
@@ -18,7 +17,7 @@ bool column_blocked(const TileMap& map, int col, const Box& b) {
 bool row_blocked(const TileMap& map, int row, const Box& b, bool down) {
   for (int col = b.x.floor(); col < (b.x + b.w).ceil(); ++col) {
     const Tile t = map.at(col, row);
-    if (down ? blocks_down(t) : blocks_horizontal(t)) return true;
+    if (down ? supports(t) : blocks_horizontal(t)) return true;
   }
   return false;
 }

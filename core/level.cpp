@@ -21,6 +21,12 @@ LevelError place(char c, TilePos pos, Level& level, Markers& seen) {
     case '-':
       level.map.set(pos.x, pos.y, Tile::OneWay);
       return LevelError::None;
+    case '^':
+      level.map.set(pos.x, pos.y, Tile::FloorSpike);
+      return LevelError::None;
+    case 'v':
+      level.map.set(pos.x, pos.y, Tile::PitSpike);
+      return LevelError::None;
     default:
       break;
   }

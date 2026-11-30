@@ -16,8 +16,8 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
 - **Coins:** collected for the rating. There is no shop or currency.
 - **Artifacts:** hidden in each world. Finding one unlocks the boss, and using it powers the time machine to the next world. Artifacts also increase health.
 - **Progression:** the boss is available only with the world's artifact and a minimum number of coins. Beating the boss and powering the machine moves the player to the next world. Extra coins at the end of a world can grant extra lives.
-- **Lives:** 3 by default, each with a damage bar. Enemies and traps take a fraction of the current life. Losing a life respawns the player at the last checkpoint.
-- **Game over:** losing every life returns the player to the last checkpoint with lives reset. Items collected since that checkpoint are lost. Boss levels restart the fight, and escape levels reset the timer.
+- **Health:** 3 hearts in one shared pool, with no separate lives. A hit from a small dino or a floor spike costs 1/3 heart, from a medium one (raptor) 1/2, from a big one (T-rex) 1 heart, and play goes on. A spike pit or bottomless abyss costs 1/3 heart and returns the player to the ledge they fell from.
+- **Game over:** losing all hearts. The player restarts at the last checkpoint with 3 hearts and keeps their coins. Boss levels restart the fight, and escape levels reset the timer.
 - **Stars:** 1 for reaching the exit, 2 for also collecting every coin, 3 for also finding the hidden secret without a game over.
 - **Progress:** stars, coins, artifacts and world progress persist. The game pauses and resumes anywhere.
 

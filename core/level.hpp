@@ -61,6 +61,7 @@ struct Level {
 //   .  empty        #  solid        -  one-way platform
 //   P  player start X  exit         K  checkpoint
 //   c  coin         e  small dino
+//   ^  floor spikes v  pit spikes
 struct RoomData {
   int x = 0, y = 0;  // slot in the room grid
   std::array<std::string_view, TileMap::kRoomSize> rows;
