@@ -39,10 +39,6 @@ void step_small_dino(Entity& e, const MovementConfig& cfg, const TileMap& map) {
   patrol(e, map);
 }
 
-bool overlap(const Box& a, const Box& b) {
-  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-}
-
 // Overlapping enemies face away from each other. Facing is set, not toggled, so a pair
 // that is still overlapping next tick keeps separating.
 void turn_apart(EntityPool& pool) {
@@ -51,7 +47,7 @@ void turn_apart(EntityPool& pool) {
     if (!a.active) continue;
     for (std::size_t j = i + 1; j < pool.slots.size(); ++j) {
       Entity& b = pool.slots[j];
-      if (!b.active || !overlap(a.box, b.box)) continue;
+      if (!b.active || !overlaps(a.box, b.box)) continue;
       const bool a_is_left = a.box.x <= b.box.x;
       a.facing = a_is_left ? Facing::Left : Facing::Right;
       b.facing = a_is_left ? Facing::Right : Facing::Left;
