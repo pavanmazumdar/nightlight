@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 HERO = ROOT / "assets/art/original/world1_hero_idle_01.png"
-OUT = ROOT / "platform/ios/App/Assets.xcassets/AppIcon.appiconset/icon.png"
+OUT = ROOT / "assets/art/ai/ios/Assets.xcassets/AppIcon.appiconset/icon.png"
 SKY = (236, 192, 191)
 SIZE, SCALE = 1024, 32
 

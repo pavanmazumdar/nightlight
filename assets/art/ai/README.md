@@ -24,3 +24,7 @@ The `world1_tile_*` and `world1_bg_*` files are placeholders for the author's ti
 `world1_hero_idle_02`, `run_01`–`run_06`, `jump_01`, `fall_01`, `land_01` and `hurt_01`, derived from the author's idle original by `tools/gen_hero_frames.py`:
 
     python3 tools/gen_hero_frames.py assets/art/ai   # needs Pillow
+
+## App icon
+
+`ios/Assets.xcassets` holds the iOS app icon: the author's hero idle frame on the sky colour, made by `tools/gen_app_icon.py`.

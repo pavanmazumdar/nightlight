@@ -10,6 +10,7 @@ targets:
     sources:
       - path: App
       - path: Core
+      - path: ../../assets/art/ai/ios/Assets.xcassets
       - path: ../../core
         excludes: ["CMakeLists.txt"]
       - path: ../../assets/art

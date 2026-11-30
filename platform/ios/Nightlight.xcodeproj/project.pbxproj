@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0125609B074B8090BAC59859 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C774800E3DA92C06ACEEA2D2 /* Assets.xcassets */; };
 		185F77D7A4E28BD370BE05DA /* Art.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9A05940A67F8A9FBB44FA4 /* Art.swift */; };
 		208798A320E414E55C31828D /* goals.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5E0B0735798E95083FF263B7 /* goals.cpp */; };
 		332584C0E5A2A11606207BCA /* combat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AD20F136FDB854F42E82150A /* combat.cpp */; };
 		54C4956D8CB4D61B0833093E /* level.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 683236E392620B4B6C3F4969 /* level.cpp */; };
 		5AF8657E65DF1827DCCF2519 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE44F121F4E4DCB7416C85C /* GameScene.swift */; };
+		5D36E5235E4702E18CA5C53D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FB8AB494AF091B036DCB327 /* Assets.xcassets */; };
 		5F35458EC43C6879DDB8900C /* checkpoints.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DDAEB820CEDD111B65599853 /* checkpoints.cpp */; };
 		638CEE9287B2B789D657A25F /* update.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CF68780C38BF6D611752BDB4 /* update.cpp */; };
 		6B9F8942721AFD8678AE6EDD /* art in Resources */ = {isa = PBXBuildFile; fileRef = CF854827B4EA73F962DA74DD /* art */; };
@@ -33,6 +33,7 @@
 		00B00BC8D0A544F1E40A3401 /* collision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = collision.hpp; sourceTree = "<group>"; };
 		01DEBCFB23980883CEFA9978 /* Nightlight.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nightlight.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0E958EAE15750544BEA470E0 /* fixed.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fixed.hpp; sourceTree = "<group>"; };
+		0FB8AB494AF091B036DCB327 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		24A14F82AEAC0CD2849ED8D2 /* respawn.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = respawn.cpp; sourceTree = "<group>"; };
 		2B9A05940A67F8A9FBB44FA4 /* Art.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Art.swift; sourceTree = "<group>"; };
 		2D8701024531EE905FFD3DDD /* update.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = update.hpp; sourceTree = "<group>"; };
@@ -66,7 +67,6 @@
 		B5B308334AD0B3CAC30E24E3 /* enemies.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = enemies.cpp; sourceTree = "<group>"; };
 		BABE8298BAE6ACD08868759A /* rng.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = rng.hpp; sourceTree = "<group>"; };
 		C0687364AC5CC8F9375900EF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		C774800E3DA92C06ACEEA2D2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CB51CAC9FE816A3A33825A68 /* MoveArrows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveArrows.swift; sourceTree = "<group>"; };
 		CF68780C38BF6D611752BDB4 /* update.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = update.cpp; sourceTree = "<group>"; };
 		CF854827B4EA73F962DA74DD /* art */ = {isa = PBXFileReference; lastKnownFileType = folder; name = art; path = ../../assets/art; sourceTree = SOURCE_ROOT; };
@@ -83,7 +83,6 @@
 			children = (
 				C0687364AC5CC8F9375900EF /* AppDelegate.swift */,
 				2B9A05940A67F8A9FBB44FA4 /* Art.swift */,
-				C774800E3DA92C06ACEEA2D2 /* Assets.xcassets */,
 				DC47A11CD9A647D79022F4BA /* Bridging.h */,
 				4704E2427D7B7CEABA2DF6CC /* Controls.swift */,
 				2FE44F121F4E4DCB7416C85C /* GameScene.swift */,
@@ -101,6 +100,7 @@
 				02FEF78069D0451E87FC31F1 /* App */,
 				7FAAB811C6446B8EA6183E5B /* Core */,
 				4C60709BF3B5E93F9F96CA3E /* core */,
+				ECF23A2C4BA5266E4343932B /* ios */,
 				3A9B3A87F9A1E4F7B3B9EEDF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -170,6 +170,15 @@
 			path = include;
 			sourceTree = "<group>";
 		};
+		ECF23A2C4BA5266E4343932B /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				0FB8AB494AF091B036DCB327 /* Assets.xcassets */,
+			);
+			name = ios;
+			path = ../../assets/art/ai/ios;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -226,7 +235,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0125609B074B8090BAC59859 /* Assets.xcassets in Resources */,
+				5D36E5235E4702E18CA5C53D /* Assets.xcassets in Resources */,
 				6B9F8942721AFD8678AE6EDD /* art in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
