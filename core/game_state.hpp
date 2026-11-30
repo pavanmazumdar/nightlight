@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
+#include "camera.hpp"
 #include "input.hpp"
 #include "level.hpp"
 #include "movement_config.hpp"
@@ -20,13 +21,15 @@ struct GameState {
   MovementConfig movement;
   TileMap map;
   Player player;
+  Camera camera;
 
   explicit constexpr GameState(std::uint64_t seed) : rng(seed) {}
 
   friend bool operator==(const GameState&, const GameState&) = default;
 };
 
-// Puts the level's tiles in the state and stands the player on the bottom of the start cell.
+// Puts the level's tiles in the state and stands the player on the bottom of the start cell,
+// with the camera already on them.
 inline void start_level(GameState& state, const Level& level) noexcept {
   state.map = level.map;
   state.player = Player{};
@@ -34,6 +37,7 @@ inline void start_level(GameState& state, const Level& level) noexcept {
   const Fixed margin = Fixed::from_raw((Fixed::from_int(1) - box.w).raw() / 2);
   box.x = Fixed::from_int(level.start.x) + margin;
   box.y = Fixed::from_int(level.start.y + 1) - box.h;
+  snap_camera(state.camera, box, state.map.width(), state.map.height());
 }
 
 }  // namespace nightlight
