@@ -15,12 +15,12 @@ using namespace nightlight;
 namespace {
 
 constexpr int kTilePx = 24;
-constexpr int kWindowPx = TileMap::kWidth * kTilePx;
+constexpr int kWindowPx = TileMap::kRoomSize * kTilePx;
 constexpr double kStep = 1.0 / 60.0;
 
 GameState make_state() {
   GameState s(1);
-  for (int x = 0; x < TileMap::kWidth; ++x) s.map.set(x, 13, Tile::Solid);
+  for (int x = 0; x < TileMap::kRoomSize; ++x) s.map.set(x, 13, Tile::Solid);
   for (int x = 5; x < 9; ++x) s.map.set(x, 10, Tile::OneWay);
   for (int x = 10; x < 14; ++x) s.map.set(x, 7, Tile::Solid);
   return s;
@@ -42,8 +42,8 @@ void fill(SDL_Renderer* r, SDL_FRect rect, Uint8 c0, Uint8 c1, Uint8 c2) {
 
 void draw(SDL_Renderer* r, const GameState& s) {
   fill(r, {0, 0, kWindowPx, kWindowPx}, 20, 24, 38);  // dim, low contrast
-  for (int y = 0; y < TileMap::kHeight; ++y)
-    for (int x = 0; x < TileMap::kWidth; ++x) {
+  for (int y = 0; y < TileMap::kRoomSize; ++y)
+    for (int x = 0; x < TileMap::kRoomSize; ++x) {
       const Tile t = s.map.at(x, y);
       if (t == Tile::Empty) continue;
       const float h = t == Tile::OneWay ? kTilePx / 4.0f : static_cast<float>(kTilePx);

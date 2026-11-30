@@ -55,7 +55,7 @@ Multiplayer, online features, accounts, in-app purchases, ads, user-generated le
 1. iOS movement scheme (left-side touch to prototype).
 2. Decided: fixed-point Q16.16 in the core (ADR-0003).
 3. Art pipeline: first version is native pixel art (Pixaki, 16×16 tiles, 320×180 screen; see the art guide). Open: vector or raster for later art, and how it renders on both platforms (handheld spike).
-4. Level format and authoring tool.
+4. Decided: levels are rooms written as text rows in C++ source, no editor (ADR-0004).
 5. Music format per platform.
 6. Handheld board (tentative: RP2350).
 7. Checkpoint density, and the coin minimums per world.

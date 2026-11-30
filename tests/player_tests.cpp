@@ -14,7 +14,7 @@ constexpr int kFloorRow = 10;
 constexpr Fixed kStandingY = Fixed::from_raw(kFloorRow * kOne) - Player{}.box.h;  // floor top minus box height
 
 // Floor on row 10 for columns [0, floor_end); player standing on it at x = 3.
-GameState standing(int floor_end = TileMap::kWidth) {
+GameState standing(int floor_end = TileMap::kRoomSize) {
   GameState s(1);
   for (int x = 0; x < floor_end; ++x) s.map.set(x, kFloorRow, Tile::Solid);
   s.player.box.x = Fixed::from_int(3);
@@ -166,7 +166,7 @@ void walls_stop_the_player() {
 // A ceiling over columns 6 and up leaves a gap of `gap_rows` tiles above the floor.
 GameState with_gap(int gap_rows) {
   GameState s = standing();
-  for (int x = 6; x < TileMap::kWidth; ++x) s.map.set(x, kFloorRow - gap_rows - 1, Tile::Solid);
+  for (int x = 6; x < TileMap::kRoomSize; ++x) s.map.set(x, kFloorRow - gap_rows - 1, Tile::Solid);
   return s;
 }
 
@@ -185,7 +185,7 @@ void player_box_is_12_by_26_px() {
 
 void default_player_lands_on_the_floor() {
   GameState s(1);
-  for (int x = 0; x < TileMap::kWidth; ++x) s.map.set(x, kFloorRow, Tile::Solid);
+  for (int x = 0; x < TileMap::kRoomSize; ++x) s.map.set(x, kFloorRow, Tile::Solid);
   const auto r = replay(s, repeat({}, 60));
   CHECK(r.player.on_ground);
   CHECK(r.player.box.y == kStandingY);

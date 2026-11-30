@@ -16,3 +16,9 @@ The `world1_tile_*` and `world1_bg_*` files are placeholders for the author's ti
 - Floating platform: `world1_tile_platform_left_01`, `world1_tile_platform_mid_01`, `world1_tile_platform_right_01`.
 - Objects: `world1_tile_spikes_01`, `world1_tile_checkpoint_off_01`, `world1_tile_checkpoint_on_01`, `world1_tile_exit_01`.
 - Parallax layers, back to front: `world1_bg_far_01` (includes the sky), `world1_bg_near_01`, `world1_bg_trees_01`.
+
+## Hero frames (agent-made placeholders)
+
+`world1_hero_idle_02`, `run_01`–`run_06`, `jump_01`, `fall_01`, `land_01` and `hurt_01`, derived from the author's idle original by `tools/gen_hero_frames.py`:
+
+    python3 tools/gen_hero_frames.py assets/art/ai   # needs Pillow

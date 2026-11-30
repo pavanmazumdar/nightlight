@@ -1,4 +1,4 @@
-foreach(t core_tests replay_tests collision_tests player_tests)
+foreach(t core_tests replay_tests collision_tests player_tests level_tests)
   add_executable(${t} ${t}.cpp)
   target_link_libraries(${t} PRIVATE core)
   add_test(NAME ${t} COMMAND ${t})
@@ -8,6 +8,8 @@ add_executable(art_lookup_tests art_lookup_tests.cpp)
 target_link_libraries(art_lookup_tests PRIVATE art_lookup)
 add_test(NAME art_lookup_tests COMMAND art_lookup_tests)
 
-find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_test(NAME scenery_art_tests
-         COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/scenery_art_tests.py)
+# Art tool tests; need Pillow in the python3 on PATH.
+find_program(PYTHON3 python3 REQUIRED)
+foreach(t hero_frames_tests scenery_art_tests)
+  add_test(NAME ${t} COMMAND ${PYTHON3} -B ${CMAKE_CURRENT_SOURCE_DIR}/${t}.py)
+endforeach()
