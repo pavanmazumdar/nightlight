@@ -15,7 +15,7 @@ Enemies the player can stomp or attack, and boss fights.
 ## Stomp and contact
 - Stomp: the player is falling and their feet were above the dino's middle before the fall; any overlap counts. The player bounces 1 tile.
 - A stomped dino lies squished and harmless for 0.5 s, then goes. Others walk through it; it still falls.
-- Only hits from the left or right hurt: the player hops half a tile up and 1 tile away, controls live, and can't be hurt again for 1.5 s (stomping still works).
+- Only hits from the left or right hurt, including a diagonal corner clip: the player hops half a tile up and 1 tile away, controls live, and can't be hurt again for 1.5 s (stomping still works).
 - A dino above the player (fallen onto them, or jumped into) hops half a tile up and 1 tile aside, walks away (the way it faced if centred), and is harmless until landed and clear.
 - A stomp and a hit on the same tick both count; the player takes the hurt hop.
 

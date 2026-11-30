@@ -58,6 +58,10 @@ void an_enemy_that_was_above_is_not_a_hit() {
   CHECK(classify_contact({p, {}, {}}, {kEnemy.box, {}, raw(1000)}) == Contact::FromAbove);
 }
 
+void a_diagonal_corner_into_a_higher_enemy_is_a_hit() {
+  CHECK(contact(kX - kW + 500, kTop + kW - 500, 1000, -1000) == Contact::Side);
+}
+
 void a_grazing_corner() {
   const int y = kTop - kH + 1;
   CHECK(contact(kX - kW + 1, y, 1000, 8000) == Contact::Stomp);  // 1/65536 tile of overlap
@@ -300,6 +304,7 @@ int main() {
   each_side_is_a_hit();
   an_enemy_that_was_above_is_not_a_hit();
   a_grazing_corner();
+  a_diagonal_corner_into_a_higher_enemy_is_a_hit();
   stomp_squishes_the_dino_and_bounces_one_tile();
   a_stomp_on_the_landing_tick_counts();
   a_squished_dino_is_harmless_then_removed();
