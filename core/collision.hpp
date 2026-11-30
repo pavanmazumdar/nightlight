@@ -12,6 +12,11 @@ struct Box {
   friend bool operator==(const Box&, const Box&) = default;
 };
 
+// True if the boxes share some area; touching edges do not count.
+constexpr bool overlaps(const Box& a, const Box& b) {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
 // Which sides were blocked during a move.
 struct Hits {
   bool left = false, right = false, up = false, down = false;

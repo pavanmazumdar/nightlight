@@ -11,13 +11,14 @@ namespace {
 
 constexpr int kOne = 65536;
 constexpr int kFloorRow = 10;
+constexpr Fixed kStandingY = Fixed::from_raw(kFloorRow * kOne) - Player{}.box.h;  // floor top minus box height
 
 // Floor on row 10 for columns [0, floor_end); player standing on it at x = 3.
-GameState standing(int floor_end = TileMap::kWidth) {
+GameState standing(int floor_end = TileMap::kRoomSize) {
   GameState s(1);
   for (int x = 0; x < floor_end; ++x) s.map.set(x, kFloorRow, Tile::Solid);
   s.player.box.x = Fixed::from_int(3);
-  s.player.box.y = Fixed::from_int(kFloorRow - 1);
+  s.player.box.y = kStandingY;
   s.player.on_ground = true;
   s.player.coyote = s.movement.coyote_ticks;
   return s;
@@ -71,15 +72,13 @@ int peak_rise_raw(const std::vector<Input>& inputs) {
   return best;
 }
 
-void jump_height_depends_on_press_length() {
+void jump_height_ignores_press_length() {
   auto tap = repeat({.a = true}, 1);
   append(tap, {}, 40);
-  auto hold = repeat({.a = true}, 40);
-  const int short_rise = peak_rise_raw(tap);
-  const int long_rise = peak_rise_raw(hold);
-  CHECK(short_rise > kOne / 2 && short_rise < 3 * kOne / 2);
-  CHECK(long_rise > 3 * kOne && long_rise < 7 * kOne / 2);
-  CHECK(long_rise > 2 * short_rise);
+  const auto hold = repeat({.a = true}, 40);
+  const int rise = peak_rise_raw(tap);
+  CHECK(rise == peak_rise_raw(hold));
+  CHECK(rise > 3 * kOne && rise < 7 * kOne / 2);
 }
 
 void no_double_jump() {
@@ -95,7 +94,7 @@ void jump_returns_to_the_floor() {
   auto hold = repeat({.a = true}, 60);
   const auto r = replay(standing(), hold);
   CHECK(r.player.on_ground);
-  CHECK(r.player.box.y == Fixed::from_int(kFloorRow - 1));
+  CHECK(r.player.box.y == kStandingY);
 }
 
 // Walks right off the end of a floor 6 columns wide; returns inputs up to the first airborne tick.
@@ -162,17 +161,48 @@ void walls_stop_the_player() {
   CHECK(r.player.box.x + r.player.box.w == Fixed::from_int(8));
 }
 
+// A ceiling over columns 6 and up leaves a gap of `gap_rows` tiles above the floor.
+GameState with_gap(int gap_rows) {
+  GameState s = standing();
+  for (int x = 6; x < TileMap::kRoomSize; ++x) s.map.set(x, kFloorRow - gap_rows - 1, Tile::Solid);
+  return s;
+}
+
+void player_fits_a_two_tile_gap_but_not_a_one_tile_gap() {
+  const auto blocked = replay(with_gap(1), repeat({.right = true}, 60));
+  CHECK(blocked.player.box.x + blocked.player.box.w == Fixed::from_int(6));
+  const auto through = replay(with_gap(2), repeat({.right = true}, 60));
+  CHECK(through.player.box.x > Fixed::from_int(6));
+}
+
+void player_box_is_12_by_26_px() {
+  const Player p;
+  CHECK(p.box.w.raw() == 12 * kOne / 16);
+  CHECK(p.box.h.raw() == 26 * kOne / 16);
+}
+
+void default_player_lands_on_the_floor() {
+  GameState s(1);
+  for (int x = 0; x < TileMap::kRoomSize; ++x) s.map.set(x, kFloorRow, Tile::Solid);
+  const auto r = replay(s, repeat({}, 60));
+  CHECK(r.player.on_ground);
+  CHECK(r.player.box.y == kStandingY);
+}
+
 }  // namespace
 
 int main() {
   run_reaches_top_speed_in_four_ticks();
   run_stops_and_turns_quickly();
   air_control_is_weaker_than_ground_control();
-  jump_height_depends_on_press_length();
+  jump_height_ignores_press_length();
   no_double_jump();
   jump_returns_to_the_floor();
   coyote_time_allows_a_jump_just_after_leaving_the_edge();
   jump_buffer_fires_a_jump_pressed_just_before_landing();
   movement_is_deterministic();
   walls_stop_the_player();
+  player_fits_a_two_tile_gap_but_not_a_one_tile_gap();
+  player_box_is_12_by_26_px();
+  default_player_lands_on_the_floor();
 }

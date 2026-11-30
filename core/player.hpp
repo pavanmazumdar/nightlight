@@ -8,11 +8,13 @@
 namespace nightlight {
 
 struct Player {
-  Box box{Fixed::from_int(2), Fixed::from_int(2), Fixed::from_raw(49152), Fixed::from_int(1)};
+  // 12x26 px at 16 px per tile: 0.75 x 1.625 tiles (for a hero sprite up to 16x28).
+  Box box{Fixed::from_int(2), Fixed::from_int(2), Fixed::from_raw(49152), Fixed::from_raw(106496)};
   Fixed vx, vy;
   bool on_ground = false;
   int coyote = 0;  // ticks left to jump after leaving the ground
   int buffer = 0;  // ticks left on a jump pressed too early
+  int invulnerable = 0;  // hurt state: ticks left; set when a hit costs a life
 
   friend bool operator==(const Player&, const Player&) = default;
 };

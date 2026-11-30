@@ -13,7 +13,7 @@ constexpr Fixed half = Fixed::from_raw(1 << 15);
 // Room with a solid floor along row 10.
 TileMap floor_room() {
   TileMap m;
-  for (int x = 0; x < TileMap::kWidth; ++x) m.set(x, 10, Tile::Solid);
+  for (int x = 0; x < TileMap::kRoomSize; ++x) m.set(x, 10, Tile::Solid);
   return m;
 }
 
@@ -60,7 +60,7 @@ void stopped_by_wall_on_both_sides() {
 
 void hits_ceiling() {
   TileMap m = floor_room();
-  for (int x = 0; x < TileMap::kWidth; ++x) m.set(x, 3, Tile::Solid);
+  for (int x = 0; x < TileMap::kRoomSize; ++x) m.set(x, 3, Tile::Solid);
   const auto r = move_and_collide(m, {n(2), n(6), n(1), n(1)}, n(0), -n(9));
   CHECK(r.box.y == n(4) && r.hits.up);
 }
