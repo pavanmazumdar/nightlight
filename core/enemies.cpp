@@ -14,14 +14,22 @@ bool at_ledge(const TileMap& map, const Box& b, Fixed dx) {
   return !supports(map.at(col, (b.y + b.h).floor()));
 }
 
+// True if a step of `dx` would take the leading edge into a new cell holding floor spikes.
+bool at_spikes(const TileMap& map, const Box& b, Fixed dx) {
+  const auto leading = [&b, dx](Fixed x) { return dx > Fixed() ? (x + b.w).ceil() - 1 : x.floor(); };
+  const int col = leading(b.x + dx);
+  return col != leading(b.x) && map.at(col, (b.y + b.h).floor() - 1) == Tile::FloorSpike;
+}
+
 void turn(Entity& e) { e.facing = e.facing == Facing::Left ? Facing::Right : Facing::Left; }
 
-// Walk one step, turning first at a ledge and afterwards on hitting a wall.
+// Walk one step, turning first at a ledge or floor spikes and afterwards on hitting a wall.
 void patrol(Entity& e, const TileMap& map) {
   const auto step = [&e] { return e.facing == Facing::Right ? kSmallDinoSpeed : -kSmallDinoSpeed; };
-  if (at_ledge(map, e.box, step())) {
+  const auto barred = [&] { return at_ledge(map, e.box, step()) || at_spikes(map, e.box, step()); };
+  if (barred()) {
     turn(e);
-    if (at_ledge(map, e.box, step())) return;  // no room either way
+    if (barred()) return;  // no room either way
   }
   const auto r = move_and_collide(map, e.box, step(), Fixed());
   e.box = r.box;
