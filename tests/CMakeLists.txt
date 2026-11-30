@@ -7,3 +7,7 @@ endforeach()
 add_executable(art_lookup_tests art_lookup_tests.cpp)
 target_link_libraries(art_lookup_tests PRIVATE art_lookup)
 add_test(NAME art_lookup_tests COMMAND art_lookup_tests)
+
+# Art tool tests; need Pillow in the python3 on PATH.
+find_program(PYTHON3 python3 REQUIRED)
+add_test(NAME hero_frames_tests COMMAND ${PYTHON3} -B ${CMAKE_CURRENT_SOURCE_DIR}/hero_frames_tests.py)
