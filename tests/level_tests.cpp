@@ -182,6 +182,11 @@ void vertical_room_edges_are_open() {
   const auto up = move_and_collide(l->map, down.box, n(0), -n(4));
   CHECK(up.box.y == n(14) && !up.hits.up);
 
+  auto blocked = loaded({1, 2, stacked});
+  blocked->map.set(5, 16, Tile::Solid);
+  const auto stopped = move_and_collide(blocked->map, {n(5), n(14), n(1), n(1)}, n(0), n(4));
+  CHECK(stopped.box.y == n(15) && stopped.hits.down);
+
 }
 
 void a_gap_in_the_bottom_row_is_a_pit() {

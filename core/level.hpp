@@ -62,7 +62,7 @@ struct Level {
 //   P  player start X  exit         K  checkpoint
 //   c  coin         e  small dino
 struct RoomData {
-  int x, y;  // slot in the room grid
+  int x = 0, y = 0;  // slot in the room grid
   std::array<std::string_view, TileMap::kRoomSize> rows;
 };
 

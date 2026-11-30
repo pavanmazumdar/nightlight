@@ -55,12 +55,15 @@ LevelError load_level(const LevelData& data, Level& out) noexcept {
       data.rooms_y > TileMap::kMaxRoomsY) {
     return LevelError::BadSize;
   }
-  out = Level{};
+  // Reset in place: a temporary Level is too big for a handheld stack.
   out.map.rooms_x = data.rooms_x;
   out.map.rooms_y = data.rooms_y;
-  for (int y = 0; y < out.map.height(); ++y) {
-    for (int x = 0; x < out.map.width(); ++x) out.map.set(x, y, Tile::Solid);
-  }
+  out.map.tiles.fill(Tile::Solid);  // slots without a room stay solid
+  out.start = {};
+  out.exit = {};
+  out.enemies = {};
+  out.coins = {};
+  out.checkpoints = {};
 
   std::array<bool, TileMap::kMaxRoomsX * TileMap::kMaxRoomsY> filled{};
   Markers seen;
