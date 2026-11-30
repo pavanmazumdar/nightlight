@@ -13,3 +13,7 @@ find_program(PYTHON3 python3 REQUIRED)
 foreach(t hero_frames_tests scenery_art_tests)
   add_test(NAME ${t} COMMAND ${PYTHON3} -B ${CMAKE_CURRENT_SOURCE_DIR}/${t}.py)
 endforeach()
+
+add_executable(shim_tests shim_tests.cpp)
+target_link_libraries(shim_tests PRIVATE ios_shim)
+add_test(NAME shim_tests COMMAND shim_tests)
