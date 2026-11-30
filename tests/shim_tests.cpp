@@ -1,3 +1,5 @@
+#include <string_view>
+
 #include "check.hpp"
 #include "nl_shim.h"
 
@@ -43,9 +45,60 @@ void restarting_resets_the_game() {
   CHECK(!nl_complete() && !nl_coin(0).collected);
 }
 
+// Runs `frames` display frames at 60 Hz from time `*now`.
+void run(double* now, int frames, uint8_t held) {
+  for (int i = 0; i < frames; ++i) nl_advance(*now += 1.0 / 60.0, held);
+}
+
+void frames_drive_ticks_with_keys_and_touch() {
+  nl_start();
+  double now = 0;
+  run(&now, 2, 0);
+  const float x = nl_player().box.x;
+  run(&now, 10, kRight);
+  CHECK(nl_player().box.x > x);
+  nl_touch_began(1, 600, 300, 800);
+  nl_touch_moved(1, 600, 250);
+  run(&now, 2, 0);
+  CHECK(!nl_player().on_ground);
+}
+
+void pause_holds_until_a_fresh_press_which_does_nothing_else() {
+  nl_start();
+  double now = 0;
+  run(&now, 30, 0);
+  nl_pause();
+  const float x = nl_player().box.x;
+  run(&now, 30, 0);
+  CHECK(nl_player().box.x == x);
+  run(&now, 30, kRight);  // wakes, and is ignored while still held
+  CHECK(nl_player().box.x == x);
+  run(&now, 1, 0);
+  run(&now, 10, kRight);
+  CHECK(nl_player().box.x > x);
+
+  nl_pause();
+  nl_touch_began(1, 100, 200, 800);  // wakes only
+  CHECK(!nl_mover().active);
+  nl_touch_began(2, 100, 200, 800);
+  CHECK(nl_mover().active);
+}
+
+void art_is_resolved_original_first() {
+  char path[1024];
+  CHECK(nl_resolve_art(ART_ROOT, "world1_hero_idle_01.png", path, sizeof path));
+  CHECK(std::string_view(path).ends_with("/original/world1_hero_idle_01.png"));
+  CHECK(nl_resolve_art(ART_ROOT, "world1_hero_jump_01.png", path, sizeof path));
+  CHECK(std::string_view(path).ends_with("/ai/world1_hero_jump_01.png"));
+  CHECK(!nl_resolve_art(ART_ROOT, "nothing.png", path, sizeof path));
+}
+
 }  // namespace
 
 int main() {
+  frames_drive_ticks_with_keys_and_touch();
+  pause_holds_until_a_fresh_press_which_does_nothing_else();
+  art_is_resolved_original_first();
   starts_on_the_test_level();
   input_bits_move_and_jump();
   the_test_level_can_be_finished();

@@ -15,11 +15,28 @@ typedef enum { NLLoopHeroIdle, NLLoopHeroRun, NLLoopDinoWalk, NLLoopCoinSpin } N
 typedef struct { NLRect box; float vx, vy; bool on_ground; NLPose pose; bool facing_right; } NLPlayer;
 typedef struct { bool active; NLRect box; bool facing_right, squished; } NLEnemy;
 typedef struct { NLRect box; bool collected; } NLCoin;
-typedef enum { NLTileEmpty, NLTileSolid, NLTileOneWay } NLTile;
+// Same order as the core's Tile. The spikes arrive with the core's spike tiles (#34).
+typedef enum { NLTileEmpty, NLTileSolid, NLTileOneWay, NLTileFloorSpike, NLTilePitSpike } NLTile;
+typedef struct { bool active; float x, y; int direction; } NLMover;  // screen points
 
 void nl_start(void);
-// bits: 0 up, 1 down, 2 left, 3 right, 4 A, 5 B, 6 X, 7 Y
+// Input bits: 0 up, 1 down, 2 left, 3 right, 4 A, 5 B, 6 X, 7 Y
 void nl_step(uint8_t bits);  // one 60 Hz tick
+// Once per display frame: `now` in seconds, `held` from keys and controller. Runs the ticks due,
+// adding touch input.
+void nl_advance(double now, uint8_t held);
+
+// The game stays frozen until a new touch, key or button; that press does nothing else.
+void nl_pause(void);
+
+// Touches in screen points, y downwards. `id` tells fingers apart.
+void nl_touch_began(int id, float x, float y, float screen_width);
+void nl_touch_moved(int id, float x, float y);
+void nl_touch_ended(int id);
+NLMover nl_mover(void);
+
+// Writes the path of art file `name` under `root`: original/ wins over ai/. False if neither has it.
+bool nl_resolve_art(const char* root, const char* name, char* out, int capacity);
 
 int nl_width(void);
 int nl_height(void);

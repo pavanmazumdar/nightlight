@@ -18,6 +18,13 @@ add_executable(animation_tests animation_tests.cpp)
 target_link_libraries(animation_tests PRIVATE art_lookup)
 add_test(NAME animation_tests COMMAND animation_tests)
 
+foreach(t clock_tests touch_tests)
+  add_executable(${t} ${t}.cpp)
+  target_link_libraries(${t} PRIVATE art_lookup core)  # art_lookup: platform headers
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()
+
 add_executable(shim_tests shim_tests.cpp)
 target_link_libraries(shim_tests PRIVATE ios_shim)
+target_compile_definitions(shim_tests PRIVATE ART_ROOT="${CMAKE_SOURCE_DIR}/assets/art")
 add_test(NAME shim_tests COMMAND shim_tests)

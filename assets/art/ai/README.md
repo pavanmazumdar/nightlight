@@ -16,7 +16,7 @@ The `world1_tile_*` and `world1_bg_*` files are placeholders for the author's ti
 
 - Ground: `world1_tile_ground_top_01`, `world1_tile_ground_fill_01`; ends of the surface: `world1_tile_ground_left_01`, `world1_tile_ground_right_01`; walls below the ends: `world1_tile_ground_side_left_01`, `world1_tile_ground_side_right_01`.
 - Floating platform: `world1_tile_platform_left_01`, `world1_tile_platform_mid_01`, `world1_tile_platform_right_01`.
-- Objects: `world1_tile_spikes_01`, `world1_tile_checkpoint_off_01`, `world1_tile_checkpoint_on_01`, `world1_tile_exit_01`.
+- Objects: `world1_tile_spikes_01`, `world1_tile_pit_spikes_01` (pit spikes, awaiting the author's review), `world1_tile_checkpoint_off_01`, `world1_tile_checkpoint_on_01`, `world1_tile_exit_01`.
 - Parallax layers, back to front: `world1_bg_far_01` (includes the sky), `world1_bg_near_01`, `world1_bg_trees_01`.
 
 ## Hero frames (agent-made placeholders)

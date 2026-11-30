@@ -119,6 +119,25 @@ SPIKES = ["." * 16] * 5 + [  # bone
 ]
 
 
+PIT_SPIKES = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "...p.......p....",
+    "...s...p...s...p",
+    "..os...s..os...s",
+    "..ost..s..ost..s",
+    "..ost.ost.ost.os",
+    ".osstoosttosstos",
+    ".osstosssttsstos",
+    "oooooooooooooooo",
+    "oooooooooooooooo",
+    "oooooooooooooooo",
+]
+
 def lantern(glass):
     return [
         "................",
@@ -168,6 +187,7 @@ TILES = {
     "world1_tile_platform_mid_01": PLATFORM_MID,
     "world1_tile_platform_right_01": PLATFORM_RIGHT,
     "world1_tile_spikes_01": SPIKES,
+    "world1_tile_pit_spikes_01": PIT_SPIKES,
     "world1_tile_checkpoint_off_01": CHECKPOINT_OFF,
     "world1_tile_checkpoint_on_01": CHECKPOINT_ON,
     "world1_tile_exit_01": EXIT,
