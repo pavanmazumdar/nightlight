@@ -278,6 +278,18 @@ void a_fall_costs_a_third_and_returns_to_the_ledge_after_half_a_second() {
   }
 }
 
+void a_fall_counts_only_once_fully_below_the_level() {
+  GameState s = hazards();
+  s.player.box.x = Fixed::from_int(11);
+  const Fixed bottom = Fixed::from_int(s.map.height());
+  s.player.box.y = bottom - Fixed::from_int(1);  // mostly below, head still inside
+  s.player.vy = Fixed();
+  step(s, 1);
+  CHECK(s.player.box.y < bottom && s.ledge_return.wait == 0);
+  for (int i = 0; i < 100 && s.ledge_return.wait == 0; ++i) step(s, 1);
+  CHECK(s.player.box.y >= bottom);
+}
+
 void a_fall_while_invulnerable_is_free() {
   GameState s = hazards();
   s.player.invulnerable = 90;
@@ -315,7 +327,8 @@ void reaching_the_exit_beats_losing_the_last_third() {
   s.health.points = kHeart / 3;
   move_to(s, 14);
   hit(s);
-  CHECK(s.goals.complete && !s.health.game_over);
+  CHECK(s.health.points == 0);  // the hit landed
+  CHECK(s.goals.complete && !s.health.game_over && s.health.wait == 0);
 }
 
 void replay_with_falls_and_returns_is_deterministic() {
@@ -346,6 +359,7 @@ int main() {
   a_floor_spike_costs_a_third_and_hops_away();
   spikes_hopped_evenly_go_straight_up();
   a_fall_costs_a_third_and_returns_to_the_ledge_after_half_a_second();
+  a_fall_counts_only_once_fully_below_the_level();
   a_fall_while_invulnerable_is_free();
   the_ledge_needs_the_whole_base_on_safe_ground();
   falling_with_the_last_third_is_game_over_with_no_return();

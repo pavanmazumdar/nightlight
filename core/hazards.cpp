@@ -16,8 +16,10 @@ Box join(const Box& a, const Box& b) {
 }  // namespace
 
 Box spike_box(TilePos cell) noexcept {
-  return {Fixed::from_int(cell.x) + Fixed::from_raw(8192), Fixed::from_int(cell.y) + Fixed::from_raw(40960),
-          Fixed::from_raw(49152), Fixed::from_raw(24576)};
+  constexpr Fixed width = Fixed::from_raw(49152);   // 12 px
+  constexpr Fixed height = Fixed::from_raw(24576);  // 6 px
+  constexpr Fixed inset = Fixed::from_raw(8192);    // 2 px each side
+  return {Fixed::from_int(cell.x) + inset, Fixed::from_int(cell.y + 1) - height, width, height};
 }
 
 SpikeTouch touch_spikes(const TileMap& map, const Box& box, Tile kind) noexcept {

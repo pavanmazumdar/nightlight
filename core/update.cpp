@@ -44,6 +44,7 @@ void step_world(GameState& state, const Input& input) {
   step_goals(state.goals, state.player.box);
   if (state.goals.complete) {  // reaching the exit beats losing the last heart
     state.health.game_over = false;
+    state.health.wait = 0;
     state.ledge_return.wait = 0;
     return;
   }

@@ -26,6 +26,6 @@ Worlds of room-based levels with collectibles, exit, checkpoints, hazards, lives
 - A floor spike hurts like a dino: the hop goes away from the spikes' middle, straight up if centred.
 - A pit spike, or being fully below the level, returns the player to the ledge after a 0.5 s freeze, with 1.5 s of invulnerability. It costs nothing while invulnerable. Enemies stay put.
 - The ledge is where the player last stood with their whole base on ground clear of spikes.
-- Losing the last heart freezes at once; reaching the exit on the same tick completes the level instead.
+- Losing the last heart freezes at once; reaching the exit on the same tick completes the level instead (hearts stay empty).
 - At game over the world freezes. After 1 s, a newly pressed button or direction restarts with 1.5 s of invulnerability.
 - On restart, defeated dinos stay gone and survivors return to their starting places.
