@@ -12,7 +12,7 @@ GameState g_state(1);
 float tiles(Fixed f) { return static_cast<float>(f.raw()) / 65536.0f; }
 
 void build_map(GameState& s) {
-  for (int x = 0; x < TileMap::kWidth; ++x) s.map.set(x, 13, Tile::Solid);
+  for (int x = 0; x < TileMap::kRoomSize; ++x) s.map.set(x, 13, Tile::Solid);
   for (int x = 5; x < 9; ++x) s.map.set(x, 10, Tile::OneWay);
   for (int x = 10; x < 14; ++x) s.map.set(x, 7, Tile::Solid);
 }
