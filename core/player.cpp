@@ -12,6 +12,14 @@ constexpr Fixed approach(Fixed v, Fixed target, Fixed step) {
 
 }  // namespace
 
+Player make_player(TilePos cell) noexcept {
+  Player p;
+  const Fixed margin = Fixed::from_raw((Fixed::from_int(1) - p.box.w).raw() / 2);
+  p.box.x = Fixed::from_int(cell.x) + margin;
+  p.box.y = Fixed::from_int(cell.y + 1) - p.box.h;
+  return p;
+}
+
 void step_player(Player& p, const MovementConfig& cfg, const TileMap& map, const Input& previous,
                  const Input& input) noexcept {
   const Fixed zero;

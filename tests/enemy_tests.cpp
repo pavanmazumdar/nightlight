@@ -194,6 +194,20 @@ void two_dinos_turn_around_when_they_meet() {
   CHECK(turns >= 2);
 }
 
+void turns_around_before_floor_spikes() {
+  GameState s = started(*room("#..^...e...^...#", kFull));
+  const Walk w = patrol(s, 600);
+  CHECK(w.turns >= 2);
+  CHECK(w.min_x >= n(4) && w.max_x + dino(s).box.w <= n(11));
+}
+
+void walks_out_of_spikes_it_is_already_in() {
+  GameState s = started(*room("#......e.......#", kFull));
+  s.map.set(7, 7, Tile::FloorSpike);  // under the dino, as after a hop onto them
+  patrol(s, 60);
+  CHECK(dino(s).box.x + dino(s).box.w <= n(7));
+}
+
 std::uint64_t entity_hash(const GameState& s) {
   std::uint64_t h = 0xCBF29CE484222325ull;
   for (const Entity& e : s.entities.slots) {
@@ -235,5 +249,7 @@ int main() {
   falls_straight_down_then_patrols();
   despawns_after_falling_out_of_the_level();
   two_dinos_turn_around_when_they_meet();
+  turns_around_before_floor_spikes();
+  walks_out_of_spikes_it_is_already_in();
   replay_is_deterministic();
 }

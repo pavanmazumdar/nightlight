@@ -2,6 +2,7 @@
 
 #include "collision.hpp"
 #include "input.hpp"
+#include "level.hpp"
 #include "movement_config.hpp"
 #include "tilemap.hpp"
 
@@ -14,10 +15,13 @@ struct Player {
   bool on_ground = false;
   int coyote = 0;  // ticks left to jump after leaving the ground
   int buffer = 0;  // ticks left on a jump pressed too early
-  int invulnerable = 0;  // hurt state: ticks left; set when a hit costs a life
+  int invulnerable = 0;  // hurt state: ticks left; set by a hit and a restart
 
   friend bool operator==(const Player&, const Player&) = default;
 };
+
+// A new player standing on the bottom of `cell`, centred.
+Player make_player(TilePos cell) noexcept;
 
 // One tick of player movement. `previous` is last tick's input (for jump press detection).
 // Jump is button A.
