@@ -10,4 +10,6 @@ add_test(NAME art_lookup_tests COMMAND art_lookup_tests)
 
 # Art tool tests; need Pillow in the python3 on PATH.
 find_program(PYTHON3 python3 REQUIRED)
-add_test(NAME hero_frames_tests COMMAND ${PYTHON3} -B ${CMAKE_CURRENT_SOURCE_DIR}/hero_frames_tests.py)
+foreach(t hero_frames_tests scenery_art_tests)
+  add_test(NAME ${t} COMMAND ${PYTHON3} -B ${CMAKE_CURRENT_SOURCE_DIR}/${t}.py)
+endforeach()
