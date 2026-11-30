@@ -1,5 +1,27 @@
 # platform/
 
-Thin shells around `core/`. Shell choice is open (ADR-0002).
+Thin shells around `core/` (ADR-0002). Shared, tested headers: `art_lookup.hpp`, `animation.hpp`, `clock.hpp`, `touch.hpp`.
 
-- `spike-sdl3/`, `spike-spritekit/`: THROWAWAY spikes for story #16. Not the final shell; delete after ADR-0002 is accepted unless the author keeps one.
+## ios/
+Swift/SpriteKit app. `App/` is the shell, `Core/` the C bridge to the core and a temporary test level (replaced by World 1-1, #36).
+
+Open `ios/Nightlight.xcodeproj`, pick an iPhone simulator and Run. Or:
+
+    cd platform/ios
+    xcodebuild -scheme Nightlight -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build build
+    xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Nightlight.app
+    xcrun simctl launch booted com.pavanmazumdar.nightlight
+
+The project is generated from `ios/project.yml`: after adding or removing a source file (including in `core/`), run `xcodegen generate` in `ios/` and commit the result. No signing team is stored; a device build needs yours, set locally.
+
+| Action | Touch | Keyboard | Controller |
+|---|---|---|---|
+| Move | arrows under the thumb, left half | arrow keys | d-pad, left stick |
+| Jump (A) | swipe up, right half | Z | bottom button |
+| Attack (B) | tap, right half | X | right button |
+| X, Y | | A, S | left, top buttons |
+
+T switches between normal and calm animation speeds. The app name players see is `APP_DISPLAY_NAME` in `project.yml`. The icon is made by `tools/gen_app_icon.py`.
+
+## spike-*
+Throwaway spikes from story #16; deleted after #41 closes.
