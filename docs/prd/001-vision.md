@@ -59,7 +59,7 @@ Multiplayer, online features, accounts, in-app purchases, ads, user-generated le
 5. Music format per platform.
 6. Handheld board (tentative: RP2350).
 7. Checkpoint density, and the coin minimums per world.
-8. Room transitions: screen-by-screen or scrolling within a room.
+8. Decided for now: the camera scrolls freely across rooms. A per-level room-at-a-time mode is open until there are puzzle rooms.
 9. Artifact count: one per world hidden in levels 1-4, or one per level.
 10. Eras after the Jurassic (author).
 
