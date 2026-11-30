@@ -6,6 +6,8 @@ Generated 2026-11-29. Tool-generated pixel placeholders, drawn as palette grids 
 
 Replace any file by adding one with the same name in `assets/art/original/`. Nothing here ships without author approval.
 
+`world1_enemy_smalldino_squashed_01` is the stomped dino, awaiting the author's review.
+
 ## World 1 scenery (placeholders)
 
 The `world1_tile_*` and `world1_bg_*` files are placeholders for the author's tileset and backgrounds. Regenerate with:
