@@ -14,6 +14,7 @@ struct Player {
   bool on_ground = false;
   int coyote = 0;  // ticks left to jump after leaving the ground
   int buffer = 0;  // ticks left on a jump pressed too early
+  int invulnerable = 0;  // hurt state: ticks left; set when a hit costs a life
 
   friend bool operator==(const Player&, const Player&) = default;
 };

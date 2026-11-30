@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "camera.hpp"
+#include "combat_config.hpp"
 #include "enemies.hpp"
 #include "entity_pool.hpp"
 #include "goals.hpp"
@@ -22,6 +23,7 @@ struct GameState {
   std::uint64_t input_hash = 0xCBF29CE484222325ull;  // FNV-1a over every input so far
   Rng rng;
   MovementConfig movement;
+  CombatConfig combat;
   TileMap map;
   Player player;
   EntityPool entities;

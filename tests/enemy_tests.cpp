@@ -211,7 +211,8 @@ std::uint64_t entity_hash(const GameState& s) {
 constexpr std::uint64_t kPatrolHash = 0x34c49ca6b880b312ull;
 
 void replay_is_deterministic() {
-  const GameState s = started(*room("#..e....e..#..e.", "############..##"));
+  GameState s = started(*room("#..e....e..#..e.", "############..##"));
+  s.player.box.x = n(-10);  // keep the player out of the patrol
   const std::vector<Input> inputs(600, Input{.right = true});
   const GameState r = replay(s, inputs);
   CHECK(r == replay(s, inputs));
