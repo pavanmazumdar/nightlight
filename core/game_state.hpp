@@ -5,6 +5,7 @@
 #include "camera.hpp"
 #include "enemies.hpp"
 #include "entity_pool.hpp"
+#include "goals.hpp"
 #include "input.hpp"
 #include "level.hpp"
 #include "movement_config.hpp"
@@ -25,6 +26,7 @@ struct GameState {
   Player player;
   EntityPool entities;
   Camera camera;
+  Goals goals;
 
   explicit constexpr GameState(std::uint64_t seed) : rng(seed) {}
 
@@ -32,7 +34,7 @@ struct GameState {
 };
 
 // Puts the level's tiles in the state, stands the player on the bottom of the start cell with
-// the camera already on them, and spawns the level's enemies.
+// the camera already on them, spawns the level's enemies and resets coins and the exit.
 inline void start_level(GameState& state, const Level& level) noexcept {
   state.map = level.map;
   state.player = Player{};
@@ -43,6 +45,7 @@ inline void start_level(GameState& state, const Level& level) noexcept {
   snap_camera(state.camera, box, state.map.width(), state.map.height());
   state.entities = {};
   for (const EnemySpawn& spawn : level.enemies.view()) state.entities.spawn(make_enemy(spawn));
+  state.goals = make_goals(level);
 }
 
 }  // namespace nightlight

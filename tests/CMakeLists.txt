@@ -1,4 +1,4 @@
-foreach(t core_tests replay_tests collision_tests player_tests level_tests camera_tests enemy_tests)
+foreach(t core_tests replay_tests collision_tests player_tests level_tests camera_tests goals_tests enemy_tests)
   add_executable(${t} ${t}.cpp)
   target_link_libraries(${t} PRIVATE core)
   add_test(NAME ${t} COMMAND ${t})
