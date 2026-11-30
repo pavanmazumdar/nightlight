@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "input.hpp"
+#include "level.hpp"
 #include "movement_config.hpp"
 #include "player.hpp"
 #include "rng.hpp"
@@ -24,5 +25,15 @@ struct GameState {
 
   friend bool operator==(const GameState&, const GameState&) = default;
 };
+
+// Puts the level's tiles in the state and stands the player on the bottom of the start cell.
+inline void start_level(GameState& state, const Level& level) noexcept {
+  state.map = level.map;
+  state.player = Player{};
+  Box& box = state.player.box;
+  const Fixed margin = Fixed::from_raw((Fixed::from_int(1) - box.w).raw() / 2);
+  box.x = Fixed::from_int(level.start.x) + margin;
+  box.y = Fixed::from_int(level.start.y + 1) - box.h;
+}
 
 }  // namespace nightlight
