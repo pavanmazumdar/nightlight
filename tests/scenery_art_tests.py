@@ -60,10 +60,9 @@ def main():
         rows = read_png(ART / f"{name}.png")
         assert (len(rows), len(rows[0])) == (180, 320), f"{name}: not 320x180"
         assert {p for row in rows for p in row} <= swatch, f"{name}: off-palette color"
-        # Tileable: the wrap from the last column to the first is no rougher than the interior.
+        # Tileable: a ridge climbs at most 2 pixels per column, so the wrap may differ no more.
         columns = list(zip(*rows))
-        roughest = max(difference(a, b) for a, b in zip(columns, columns[1:]))
-        assert difference(columns[-1], columns[0]) <= roughest, f"{name}: visible seam"
+        assert difference(columns[-1], columns[0]) <= 2, f"{name}: visible seam"
         layers[name] = rows
 
     far, near, trees = (layers[name] for name in gen.LAYERS)
@@ -71,9 +70,8 @@ def main():
     assert CLEAR in near[0] and CLEAR in trees[0], "front layers must be see-through"
 
     readme = (ART / "README.md").read_text()
-    for part in ("world1_tile_ground_", "world1_tile_platform_", "world1_tile_spikes_01",
-                 "world1_tile_exit_01", *gen.LAYERS):
-        assert part in readme, f"README does not list {part}"
+    for name in (*gen.TILES, *gen.LAYERS):
+        assert f"`{name}`" in readme, f"README does not list {name}"
     print("scenery art ok")
 
 
