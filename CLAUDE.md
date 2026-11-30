@@ -11,6 +11,9 @@ This is NOT a vibe-coded project: every change traces to a story, is tested, and
 4. Human merges. Never push to `main`. Never merge your own PR.
 5. Technical decisions get an ADR in `docs/adr/` (copy `template.md`).
 
+## Creative decisions
+Never take a creative decision without asking the author first. This covers game feel and tuning values, mechanics a story leaves open, level layout, look, art, audio, names, story and on-screen text. Ask with concrete options and wait for the answer; a "placeholder" or "default" choice counts too.
+
 ## Models and cost
 - Sonnet for implementation, planning, and PRD work. Haiku for the `pr-reviewer` agent (cheap, fresh-context review). Never Opus, in agents, skills, or CI.
 - Keep PRs small. Read only the files you need; do not scan the whole repo.
@@ -32,7 +35,7 @@ pause and resume anywhere; stakes without frustration (lives, checkpoints, some 
 Levels target 10-20 minutes and can be exited at any time.
 Input: core takes 4 directions + A/B/X/Y. iOS has no on-screen buttons (max 4 gestures, plus controller support); handheld uses physical buttons.
 Story, narrative and music come from the author only: never invent story content; brainstorm options only when asked.
-Art: the author draws identity art (characters, enemies, bosses, per-world tilesets and backgrounds, the time machine, artifacts). Once the author has drawn the original of a character, enemy or boss, agents may derive its other animation frames (idle, run, jump, attack, sleep...) from it, in the same style, by script (`tools/`). Stock and prop art (crates, rocks, bushes, signs, coins, UI icons) may be AI-generated. Agents may also make placeholders and tool-generated filler (recolors, parallax shapes). All agent-made and AI-generated art lives in `assets/art/ai/`, always labeled; the author's replaces it from `assets/art/original/` by file name. Nothing ships without author approval.
+Art: the author draws identity art (characters, enemies, bosses, per-world tilesets and backgrounds, the time machine, artifacts). Once the author has drawn the original of a character, enemy or boss, agents may derive its other animation frames (idle, run, jump, attack, sleep...) from it, in the same style, by script (`tools/`). Stock and prop art (crates, rocks, bushes, signs, coins, UI icons) may be AI-generated. After asking the author, agents may also make placeholders and tool-generated filler (recolors, parallax shapes). All agent-made and AI-generated art lives in `assets/art/ai/`, always labeled; the author's replaces it from `assets/art/original/` by file name. Nothing ships without author approval.
 
 ## Docs and structure
 - Docs state decisions and current facts, not conversation history or what was ruled out. Keep them short and human-readable.
