@@ -9,7 +9,10 @@ extern "C" {
 #endif
 
 typedef struct { float x, y, w, h; } NLRect;
-typedef struct { NLRect box; float vx, vy; bool on_ground; int invulnerable; } NLPlayer;
+// Same order as animation.hpp.
+typedef enum { NLPoseIdle, NLPoseRun, NLPoseJump, NLPoseFall, NLPoseLand, NLPoseHurt } NLPose;
+typedef enum { NLLoopHeroIdle, NLLoopHeroRun, NLLoopDinoWalk, NLLoopCoinSpin } NLLoop;
+typedef struct { NLRect box; float vx, vy; bool on_ground; NLPose pose; bool facing_right; } NLPlayer;
 typedef struct { bool active; NLRect box; bool facing_right, squished; } NLEnemy;
 typedef struct { NLRect box; bool collected; } NLCoin;
 typedef enum { NLTileEmpty, NLTileSolid, NLTileOneWay } NLTile;
@@ -31,6 +34,8 @@ NLRect nl_exit(void);
 int nl_checkpoint_count(void);
 NLRect nl_checkpoint(int index);  // its cell
 bool nl_complete(void);
+void nl_set_calm_animation(bool calm);  // kept across nl_start
+int nl_frame(NLLoop loop, int frame_count);  // current frame index, from 0
 
 #ifdef __cplusplus
 }

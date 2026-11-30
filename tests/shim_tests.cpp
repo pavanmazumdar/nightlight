@@ -24,6 +24,12 @@ void input_bits_move_and_jump() {
   CHECK(nl_player().box.x > start.x && nl_player().vx > 0);
   nl_step(kA);
   CHECK(nl_player().vy < 0 && !nl_player().on_ground);
+  CHECK(nl_player().pose == NLPoseJump && nl_player().facing_right);
+  nl_set_calm_animation(false);
+  CHECK(nl_frame(NLLoopHeroRun, 6) == 2);  // 12 ticks in at 12 fps
+  nl_set_calm_animation(true);
+  CHECK(nl_frame(NLLoopHeroRun, 6) == 2);  // and at 10 fps
+  nl_set_calm_animation(false);
 }
 
 void the_test_level_can_be_finished() {
