@@ -46,6 +46,17 @@ class HeroFrames(unittest.TestCase):
             if name not in AIRBORNE:
                 self.assertEqual(img.getbbox()[3], 28, name)
 
+    def test_head_stays_centered(self):
+        # Hurt is the author-approved exception: it leans back.
+        head = [(x, y) for y in range(12) for x in range(16) if self.original.getpixel((x, y))[3]]
+
+        def at_drop(img, dy):
+            return all(img.getpixel((x, y + dy)) == self.original.getpixel((x, y)) for x, y in head)
+
+        for name, img in self.frames.items():
+            if name != "world1_hero_hurt_01":
+                self.assertTrue(any(at_drop(img, dy) for dy in range(4)), name)
+
 
 if __name__ == "__main__":
     unittest.main()
