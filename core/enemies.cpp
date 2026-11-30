@@ -31,12 +31,20 @@ void patrol(Entity& e, const TileMap& map) {
 void step_small_dino(Entity& e, const MovementConfig& cfg, const TileMap& map) {
   e.vy = e.vy + cfg.gravity;
   if (e.vy > cfg.max_fall) e.vy = cfg.max_fall;
-  const auto r = move_and_collide(map, e.box, Fixed(), e.vy);
+  const Fixed dx = e.drift > 0 ? e.vx : Fixed();  // sideways only while hopping off the player
+  if (e.drift > 0) --e.drift;
+  const auto r = move_and_collide(map, e.box, dx, e.vy);
   e.box = r.box;
   e.on_ground = r.hits.down;
+  if (r.hits.up || r.hits.down) e.vy = Fixed();
   if (!e.on_ground) return;  // falls straight down
-  e.vy = Fixed();
-  patrol(e, map);
+  e.drift = 0;
+  if (e.squish == 0) patrol(e, map);
+}
+
+// Squished and airborne bounced enemies are passed through.
+bool solid_to_others(const Entity& e) {
+  return e.active && e.squish == 0 && (!e.bouncing || e.on_ground);
 }
 
 // Overlapping enemies face away from each other. Facing is set, not toggled, so a pair
@@ -44,10 +52,10 @@ void step_small_dino(Entity& e, const MovementConfig& cfg, const TileMap& map) {
 void turn_apart(EntityPool& pool) {
   for (std::size_t i = 0; i < pool.slots.size(); ++i) {
     Entity& a = pool.slots[i];
-    if (!a.active) continue;
+    if (!solid_to_others(a)) continue;
     for (std::size_t j = i + 1; j < pool.slots.size(); ++j) {
       Entity& b = pool.slots[j];
-      if (!b.active || !overlaps(a.box, b.box)) continue;
+      if (!solid_to_others(b) || !overlaps(a.box, b.box)) continue;
       const bool a_is_left = a.box.x <= b.box.x;
       a.facing = a_is_left ? Facing::Left : Facing::Right;
       b.facing = a_is_left ? Facing::Right : Facing::Left;
@@ -73,7 +81,8 @@ void step_enemies(EntityPool& pool, const MovementConfig& cfg, const TileMap& ma
     Entity& e = pool.slots[static_cast<std::size_t>(i)];
     if (!e.active) continue;
     step_small_dino(e, cfg, map);
-    if (e.box.y >= Fixed::from_int(map.height())) pool.despawn(i);
+    const bool squish_over = e.squish > 0 && --e.squish == 0;
+    if (squish_over || e.box.y >= Fixed::from_int(map.height())) pool.despawn(i);
   }
   turn_apart(pool);
 }

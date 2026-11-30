@@ -17,7 +17,10 @@ struct Entity {
   Facing facing = Facing::Left;
   bool on_ground = false;
   Box box;
-  Fixed vy;
+  Fixed vx, vy;
+  int squish = 0;         // ticks left lying squished and harmless; 0 if not stomped
+  int drift = 0;          // ticks of sideways movement left in a hop off the player
+  bool bouncing = false;  // hopped off the player; harmless until landed and clear
 
   friend bool operator==(const Entity&, const Entity&) = default;
 };
