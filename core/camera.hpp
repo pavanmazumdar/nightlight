@@ -13,7 +13,7 @@ struct Camera {
 };
 
 inline constexpr Fixed kViewWidth = Fixed::from_int(20);       // 320 px
-inline constexpr Fixed kViewHeight = Fixed::from_raw(737280);  // 180 px
+inline constexpr Fixed kViewHeight = Fixed::from_raw(737280);  // 180 px = 11.25 tiles
 // How far the target's center may leave the view's center before the camera moves.
 inline constexpr Fixed kDeadZoneX = Fixed::from_int(1);  // 16 px
 inline constexpr Fixed kDeadZoneY = Fixed::from_int(2);  // 32 px

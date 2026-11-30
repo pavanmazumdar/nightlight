@@ -105,6 +105,12 @@ void clamps_at_all_four_edges() {
   CHECK(right->camera.y == Fixed());  // top
   for (int i = 0; i < 100; ++i) update(*right, {.right = true});
   CHECK(right->camera.x == Fixed::from_int(32) - kViewWidth);
+
+  // Following upward past the top stops at the top.
+  auto top = level_of(2, 2, 16, 1);
+  top->camera.y = Fixed::from_int(10);
+  update(*top, {});
+  CHECK(top->camera.y == Fixed());
 }
 
 void centers_an_axis_smaller_than_the_view() {
