@@ -28,7 +28,6 @@ void step_player(Player& p, const MovementConfig& cfg, const TileMap& map, const
     p.coyote = 0;
     p.on_ground = false;
   }
-  if (!input.a && p.vy < -cfg.jump_cut) p.vy = -cfg.jump_cut;
 
   const int dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   const Fixed target = dir > 0 ? cfg.max_speed : dir < 0 ? -cfg.max_speed : zero;

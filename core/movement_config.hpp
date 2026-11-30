@@ -12,8 +12,7 @@ struct MovementConfig {
   Fixed air_accel = Fixed::from_raw(1229);   // limited air control
   Fixed gravity = Fixed::from_raw(1311);     // 0.02 tile/tick^2
   Fixed max_fall = Fixed::from_raw(32768);   // 0.5 tile/tick
-  Fixed jump_speed = Fixed::from_raw(24248); // about 3.4 tiles held
-  Fixed jump_cut = Fixed::from_raw(9830);    // upward speed kept when jump is released early
+  Fixed jump_speed = Fixed::from_raw(24248); // about 3.4 tiles
   int coyote_ticks = 5;
   int buffer_ticks = 5;
 

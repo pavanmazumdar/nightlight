@@ -72,15 +72,13 @@ int peak_rise_raw(const std::vector<Input>& inputs) {
   return best;
 }
 
-void jump_height_depends_on_press_length() {
+void jump_height_ignores_press_length() {
   auto tap = repeat({.a = true}, 1);
   append(tap, {}, 40);
-  auto hold = repeat({.a = true}, 40);
-  const int short_rise = peak_rise_raw(tap);
-  const int long_rise = peak_rise_raw(hold);
-  CHECK(short_rise > kOne / 2 && short_rise < 3 * kOne / 2);
-  CHECK(long_rise > 3 * kOne && long_rise < 7 * kOne / 2);
-  CHECK(long_rise > 2 * short_rise);
+  const auto hold = repeat({.a = true}, 40);
+  const int rise = peak_rise_raw(tap);
+  CHECK(rise == peak_rise_raw(hold));
+  CHECK(rise > 3 * kOne && rise < 7 * kOne / 2);
 }
 
 void no_double_jump() {
@@ -197,7 +195,7 @@ int main() {
   run_reaches_top_speed_in_four_ticks();
   run_stops_and_turns_quickly();
   air_control_is_weaker_than_ground_control();
-  jump_height_depends_on_press_length();
+  jump_height_ignores_press_length();
   no_double_jump();
   jump_returns_to_the_floor();
   coyote_time_allows_a_jump_just_after_leaving_the_edge();
