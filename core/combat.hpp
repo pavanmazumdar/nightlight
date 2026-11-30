@@ -23,6 +23,10 @@ enum class Contact : std::uint8_t {
 
 Contact classify_contact(const Motion& player, const Motion& enemy) noexcept;
 
+// Hops the player up and away from the middle of `source` (straight up if centred) and makes
+// them invulnerable for a while.
+void hurt(Player& player, const Box& source, const CombatConfig& cfg) noexcept;
+
 // Applies this tick's stomps, hits and head bounces. Call after the player and enemies have
 // moved; `player_before` and `enemies_before` are from before that movement.
 // Returns true if the player was hit.

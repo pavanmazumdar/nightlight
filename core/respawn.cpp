@@ -1,4 +1,4 @@
-#include "restart.hpp"
+#include "respawn.hpp"
 
 namespace nightlight {
 
@@ -19,13 +19,21 @@ void return_enemies(EntityPool& pool, const SpawnList<EnemySpawn, Level::kMaxEne
   }
 }
 
+void place(GameState& state, const Box& box) {
+  state.player = Player{};
+  state.player.box = box;
+  state.player.invulnerable = state.combat.invulnerable_ticks;
+  state.ledge_return = {box, 0};
+  snap_camera(state.camera, box, state.map.width(), state.map.height());
+}
+
 }  // namespace
+
+void return_to_ledge(GameState& state) noexcept { place(state, state.ledge_return.ledge); }
 
 void restart_at_checkpoint(GameState& state) noexcept {
   state.health = make_health(state.health_config);
-  state.player = make_player(restart_cell(state.checkpoints, state.start));
-  state.player.invulnerable = state.combat.invulnerable_ticks;
-  snap_camera(state.camera, state.player.box, state.map.width(), state.map.height());
+  place(state, make_player(restart_cell(state.checkpoints, state.start)).box);
   return_enemies(state.entities, state.enemy_spawns);
 }
 

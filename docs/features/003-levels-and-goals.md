@@ -22,5 +22,10 @@ Worlds of room-based levels with collectibles, exit, checkpoints, hazards, lives
 ## Health, checkpoints and game over
 - Hearts, damage and game over: [PRD](../prd/001-vision.md). A dino hit plays as in [feature 004](004-enemies-and-combat.md).
 - A checkpoint activates when the player overlaps its 16×32 px area (its cell and the one above) and stays active. The newest activated one is where the player restarts, else the level start.
+- Spikes block nothing; each cell's deadly area is 12×6 px at its bottom centre. Floor spikes and pit spikes are separate tiles.
+- A floor spike hurts like a dino: the hop goes away from the spikes' middle, straight up if centred.
+- A pit spike, or being fully below the level, returns the player to the ledge after a 0.5 s freeze, with 1.5 s of invulnerability. It costs nothing while invulnerable. Enemies stay put.
+- The ledge is where the player last stood with their whole base on ground clear of spikes.
+- Losing the last heart freezes at once; reaching the exit on the same tick completes the level instead.
 - At game over the world freezes. After 1 s, a newly pressed button or direction restarts with 1.5 s of invulnerability.
 - On restart, defeated dinos stay gone and survivors return to their starting places.

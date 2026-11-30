@@ -33,6 +33,7 @@ struct GameState {
   Camera camera;
   Goals goals;
   Health health;
+  LedgeReturn ledge_return;
   Checkpoints checkpoints;
   TilePos start;
   SpawnList<EnemySpawn, Level::kMaxEnemies> enemy_spawns;
@@ -55,6 +56,7 @@ inline void start_level(GameState& state, const Level& level) noexcept {
   for (const EnemySpawn& spawn : level.enemies.view()) state.entities.spawn(make_enemy(spawn));
   state.goals = make_goals(level);
   state.health = make_health(state.health_config);
+  state.ledge_return = {state.player.box, 0};
   state.checkpoints = {level.checkpoints, {}, -1};
 }
 

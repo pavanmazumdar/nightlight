@@ -45,6 +45,15 @@ Contact classify_contact(const Motion& player, const Motion& enemy) noexcept {
   return same_column && was_above ? Contact::FromAbove : Contact::Side;
 }
 
+void hurt(Player& player, const Box& source, const CombatConfig& cfg) noexcept {
+  const int side = side_of(player.box, source);
+  player.vx = side < 0 ? -cfg.knockback_vx : side > 0 ? cfg.knockback_vx : Fixed();
+  player.vy = -cfg.knockback_vy;
+  player.invulnerable = cfg.invulnerable_ticks;
+  player.on_ground = false;
+  player.coyote = 0;  // no jumping from mid-air
+}
+
 bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_before,
                       const EntityPool& enemies_before, const CombatConfig& cfg) noexcept {
   if (player.invulnerable > 0) --player.invulnerable;
@@ -70,20 +79,15 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
     }
   }
 
-  const bool hurt = hitter != nullptr && player.invulnerable == 0;
-  if (hurt) {  // takes precedence over a stomp bounce
-    const int side = side_of(p.box, hitter->box);
-    player.vx = side < 0 ? -cfg.knockback_vx : side > 0 ? cfg.knockback_vx : Fixed();
-    player.vy = -cfg.knockback_vy;
-    player.invulnerable = cfg.invulnerable_ticks;
+  const bool hit = hitter != nullptr && player.invulnerable == 0;
+  if (hit) {  // takes precedence over a stomp bounce
+    hurt(player, hitter->box, cfg);
   } else if (stomped) {
     player.vy = -cfg.stomp_bounce;
-  }
-  if (hurt || stomped) {
     player.on_ground = false;
-    player.coyote = 0;  // no jumping from mid-air
+    player.coyote = 0;
   }
-  return hurt;
+  return hit;
 }
 
 }  // namespace nightlight
