@@ -5,3 +5,14 @@ Generated 2026-11-29. Tool-generated pixel placeholders, drawn as palette grids 
     python3 tools/gen_placeholders.py assets/art/ai   # needs Pillow
 
 Replace any file by adding one with the same name in `assets/art/original/`. Nothing here ships without author approval.
+
+## World 1 scenery (placeholders)
+
+The `world1_tile_*` and `world1_bg_*` files are placeholders for the author's tileset and backgrounds. Regenerate with:
+
+    python3 tools/gen_world1_scenery.py assets/art/ai   # needs Pillow
+
+- Ground: `world1_tile_ground_` `top_01`, `fill_01`, `left_01`, `right_01` (ends of the surface), `side_left_01`, `side_right_01` (walls below the ends).
+- Floating platform: `world1_tile_platform_` `left_01`, `mid_01`, `right_01`.
+- Objects: `world1_tile_spikes_01`, `world1_tile_checkpoint_off_01`, `world1_tile_checkpoint_on_01`, `world1_tile_exit_01`.
+- Parallax layers, back to front: `world1_bg_far_01` (includes the sky), `world1_bg_near_01`, `world1_bg_trees_01`.

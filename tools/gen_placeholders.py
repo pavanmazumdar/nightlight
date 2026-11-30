@@ -12,8 +12,6 @@ PAL = {
     "r": (158, 40, 53),    # red
     "y": (255, 231, 98),   # yellow
     "w": (255, 255, 255),  # white
-    "b": (122, 74, 43),    # dirt
-    "d": (90, 51, 32),     # dark dirt
     "k": (176, 120, 66),   # light wood
     "n": (214, 160, 40),   # coin gold
     "h": (242, 205, 90),   # coin highlight
@@ -40,24 +38,6 @@ def _crate():
 CRATE = _crate()
 
 SPRITES = {
-    "world1_tile_ground_top_01": [
-        "llllllllllllllll",
-        "lllgllllllgllllg",
-        "gggggggggggggggg",
-        "bbbbbbbbbbbbbbbb",
-        "bbdbbbbbbbbdbbbb",
-        "bbbbbbbbdbbbbbbb",
-        "bbbbbbbbbbbbbbdb",
-        "bdbbbbbbbbbbbbbb",
-        "bbbbbbdbbbbbbbbb",
-        "bbbbbbbbbbbbbdbb",
-        "bbbdbbbbbbbbbbbb",
-        "bbbbbbbbbbdbbbbb",
-        "bbbbbbbbbbbbbbbb",
-        "bdbbbbbbbbbbbbbb",
-        "bbbbbbdbbbbbbdbb",
-        "bbbbbbbbbbbbbbbb",
-    ],
     "world1_prop_crate_01": CRATE,
     "world1_enemy_smalldino_walk_01": [
         "................",
