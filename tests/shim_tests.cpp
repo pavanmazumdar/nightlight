@@ -1,11 +1,19 @@
 #include <string_view>
 
 #include "check.hpp"
+#include "nl_level.hpp"
 #include "nl_shim.h"
+#include "shim_level.hpp"
 
 namespace {
 
 constexpr uint8_t kLeft = 1 << 2, kRight = 1 << 3, kA = 1 << 4;
+
+void the_app_starts_on_level_1() {
+  nl_start();
+  CHECK(nl_width() == 16 && nl_height() == 16);
+  CHECK(nl_coin_count() == 9);
+}
 
 void starts_on_the_test_level() {
   nl_start();
@@ -108,6 +116,8 @@ void art_is_resolved_original_first() {
 }  // namespace
 
 int main() {
+  the_app_starts_on_level_1();
+  nl_use_level(kTestLevel);
   frames_drive_ticks_with_keys_and_touch();
   pause_holds_until_a_fresh_press_which_does_nothing_else();
   art_is_resolved_original_first();

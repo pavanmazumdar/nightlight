@@ -6,7 +6,8 @@
 #include "animation.hpp"
 #include "art_lookup.hpp"
 #include "clock.hpp"
-#include "test_level.hpp"
+#include "levels/level_1.hpp"
+#include "nl_level.hpp"
 #include "touch.hpp"
 #include "update.hpp"
 
@@ -15,6 +16,7 @@ using namespace nightlight;
 namespace {
 
 GameState g_state(1);
+const LevelData* g_data = &kLevel1;
 Level g_level;
 HeroAnim g_hero;
 std::uint64_t g_anim_tick = 0;  // stands still while the world is frozen
@@ -29,11 +31,13 @@ NLRect rect(const Box& b) { return {tiles(b.x), tiles(b.y), tiles(b.w), tiles(b.
 
 }  // namespace
 
+void nl_use_level(const LevelData& data) { g_data = &data; }
+
 extern "C" {
 
 void nl_start(void) {
-  // The level is built into the app and covered by a test, so it cannot fail here.
-  static_cast<void>(load_level(kTestLevel, g_level));
+  // Levels are built into the app and covered by tests, so loading cannot fail here.
+  static_cast<void>(load_level(*g_data, g_level));
   g_state = GameState(1);
   start_level(g_state, g_level);
   g_hero = {};

@@ -1,4 +1,4 @@
-// TEMPORARY level for running the shell until World 1-1 (#36) replaces it; not a design.
+// Technical fixture for shim_tests, not a game level.
 #pragma once
 
 #include <array>

@@ -1,4 +1,4 @@
-foreach(t core_tests replay_tests collision_tests player_tests level_tests camera_tests goals_tests enemy_tests combat_tests health_tests)
+foreach(t core_tests replay_tests collision_tests player_tests level_tests level_1_tests camera_tests goals_tests enemy_tests combat_tests health_tests)
   add_executable(${t} ${t}.cpp)
   target_link_libraries(${t} PRIVATE core)
   add_test(NAME ${t} COMMAND ${t})
@@ -25,6 +25,6 @@ foreach(t clock_tests touch_tests)
 endforeach()
 
 add_executable(shim_tests shim_tests.cpp)
-target_link_libraries(shim_tests PRIVATE ios_shim)
+target_link_libraries(shim_tests PRIVATE ios_shim core)
 target_compile_definitions(shim_tests PRIVATE ART_ROOT="${CMAKE_SOURCE_DIR}/assets/art")
 add_test(NAME shim_tests COMMAND shim_tests)
