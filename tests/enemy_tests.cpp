@@ -126,6 +126,17 @@ void patrols_back_and_forth_on_a_platform() {
   CHECK(w.max_x + dino(s).box.w <= n(10) && w.max_x + dino(s).box.w > n(10) - Fixed::from_raw(2185));
 }
 
+void a_green_dino_patrols_like_a_red_one() {
+  GameState red = started(*room("......r.........", "....######......"));
+  GameState green = started(*room("......g.........", "....######......"));
+  CHECK(dino(green).kind == EnemyKind::GreenDino);
+  for (int i = 0; i < 1000; ++i) {
+    update(red, {});
+    update(green, {});
+    CHECK(dino(green).box == dino(red).box && dino(green).facing == dino(red).facing);
+  }
+}
+
 void one_way_platforms_have_ledges_too() {
   GameState s = started(*room("......r.........", "....------......"));
   const Walk w = patrol(s, 1000);
@@ -254,6 +265,7 @@ int main() {
   a_full_pool_refuses_to_spawn();
   walks_at_a_constant_speed();
   patrols_back_and_forth_on_a_platform();
+  a_green_dino_patrols_like_a_red_one();
   one_way_platforms_have_ledges_too();
   turns_at_walls();
   stays_on_a_one_tile_platform();
