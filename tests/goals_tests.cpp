@@ -17,7 +17,7 @@ constexpr std::string_view kFull = "################";
 constexpr std::array<RoomData, 1> kRooms = {{
     {0, 0, {kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank,
             kBlank, kBlank,
-            ".P..c..c..X...e.",
+            ".P..c..c..X...r.",
             kFull, kFull, kFull}},
 }};
 

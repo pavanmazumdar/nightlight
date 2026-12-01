@@ -17,7 +17,7 @@ constexpr std::string_view kFull = "################";
 // Technical fixture, not a game level: floor on row 13; coin, checkpoints, dino.
 constexpr RoomData kRoom{0, 0, {kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank,
                                 kBlank, kBlank, kBlank, kBlank,
-                                ".Pc.K..K...e..X.",
+                                ".Pc.K..K...r..X.",
                                 kFull, kFull, kFull}};
 
 GameState started() {
@@ -41,7 +41,7 @@ void move_to(GameState& s, int column) { s.player = make_player({column, 12}); }
 void hit(GameState& s) {
   s.player.invulnerable = 0;
   s.player.vx = s.player.vy = Fixed();
-  dino(s) = make_enemy({EnemyKind::SmallDino, {11, 12}});
+  dino(s) = make_enemy({EnemyKind::RedDino, {11, 12}});
   dino(s).active = true;
   dino(s).box.x = s.player.box.x + s.player.box.w - Fixed::from_raw(500);
   step(s, 1);

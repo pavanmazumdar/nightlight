@@ -66,17 +66,17 @@ Walk patrol(GameState& s, int ticks) {
 }
 
 void level_spawns_become_entities() {
-  const auto l = room("...e.....e......", kFull);
+  const auto l = room("...r.....r......", kFull);
   GameState s = started(*l);
   CHECK(active(s) == 2);
   const Entity& e = dino(s);
-  CHECK(e.kind == EnemyKind::SmallDino && e.facing == Facing::Left);
+  CHECK(e.kind == EnemyKind::RedDino && e.facing == Facing::Left);
   CHECK(e.box.w == Fixed::from_raw(49152) && e.box.h == Fixed::from_raw(49152));
   CHECK(e.box.x.raw() == 3 * 65536 + 8192);  // centred in cell 3
   CHECK(e.box.y + e.box.h == n(8));
   CHECK(dino(s, 1).box.x.floor() == 9);
 
-  s.entities.spawn(make_enemy({EnemyKind::SmallDino, {5, 7}}));
+  s.entities.spawn(make_enemy({EnemyKind::RedDino, {5, 7}}));
   start_level(s, *l);  // restarting replaces the entities
   CHECK(s == [&] { GameState f = s; f.entities = started(*l).entities; return f; }());
   CHECK(active(s) == 2);
@@ -84,7 +84,7 @@ void level_spawns_become_entities() {
 
 void spawn_and_despawn_reuse_slots() {
   EntityPool pool;
-  const Entity e = make_enemy({EnemyKind::SmallDino, {1, 1}});
+  const Entity e = make_enemy({EnemyKind::RedDino, {1, 1}});
   CHECK(pool.spawn(e) == 0 && pool.spawn(e) == 1 && pool.spawn(e) == 2);
   pool.despawn(1);
   CHECK(!pool.slots[1].active && pool.slots[1] == Entity{});
@@ -99,17 +99,17 @@ void spawn_and_despawn_reuse_slots() {
 
 void a_full_pool_refuses_to_spawn() {
   EntityPool pool;
-  const Entity e = make_enemy({EnemyKind::SmallDino, {1, 1}});
+  const Entity e = make_enemy({EnemyKind::RedDino, {1, 1}});
   for (int i = 0; i < EntityPool::kCapacity; ++i) CHECK(pool.spawn(e) == i);
   const EntityPool full = pool;
-  CHECK(pool.spawn(make_enemy({EnemyKind::SmallDino, {9, 9}})) == -1);
+  CHECK(pool.spawn(make_enemy({EnemyKind::RedDino, {9, 9}})) == -1);
   CHECK(pool == full);
   pool.despawn(40);
   CHECK(pool.spawn(e) == 40);
 }
 
 void walks_at_a_constant_speed() {
-  GameState s = started(*room("........e.......", kFull));
+  GameState s = started(*room("........r.......", kFull));
   for (int i = 0; i < 60; ++i) {
     const Fixed x = dino(s).box.x;
     update(s, {});
@@ -119,7 +119,7 @@ void walks_at_a_constant_speed() {
 
 void patrols_back_and_forth_on_a_platform() {
   // Platform over columns 4..9, nothing else.
-  GameState s = started(*room("......e.........", "....######......"));
+  GameState s = started(*room("......r.........", "....######......"));
   const Walk w = patrol(s, 1000);
   CHECK(w.turns >= 4);
   CHECK(w.min_x >= n(4) && w.min_x < n(4) + Fixed::from_raw(2185));
@@ -127,13 +127,13 @@ void patrols_back_and_forth_on_a_platform() {
 }
 
 void one_way_platforms_have_ledges_too() {
-  GameState s = started(*room("......e.........", "....------......"));
+  GameState s = started(*room("......r.........", "....------......"));
   const Walk w = patrol(s, 1000);
   CHECK(w.turns >= 4 && w.min_x >= n(4) && w.max_x + dino(s).box.w <= n(10));
 }
 
 void turns_at_walls() {
-  GameState s = started(*room("...#..e...#.....", kFull));
+  GameState s = started(*room("...#..r...#.....", kFull));
   const Walk w = patrol(s, 1000);
   CHECK(w.turns >= 4);
   CHECK(w.min_x == n(4));
@@ -141,13 +141,13 @@ void turns_at_walls() {
 }
 
 void stays_on_a_one_tile_platform() {
-  GameState s = started(*room("......e.........", "......#........."));
+  GameState s = started(*room("......r.........", "......#........."));
   const Walk w = patrol(s, 200);
   CHECK(w.turns >= 4 && w.min_x >= n(6) && w.max_x + dino(s).box.w <= n(7));
 }
 
 void stands_still_with_no_room_either_way() {
-  GameState s = started(*room("......e.........", "......#........."));
+  GameState s = started(*room("......r.........", "......#........."));
   s.entities.slots[0].box.x = n(6);
   s.entities.slots[0].box.w = n(1);  // exactly as wide as the platform
   const Walk w = patrol(s, 20);
@@ -159,7 +159,7 @@ void falls_straight_down_then_patrols() {
   l->map.set(6, 12, Tile::Solid);
   l->map.set(7, 12, Tile::Solid);
   GameState s = started(*l);
-  s.entities.spawn(make_enemy({EnemyKind::SmallDino, {6, 3}}));
+  s.entities.spawn(make_enemy({EnemyKind::RedDino, {6, 3}}));
   const Fixed x = dino(s).box.x;
   int ticks = 0;
   while (!dino(s).on_ground) {
@@ -172,7 +172,7 @@ void falls_straight_down_then_patrols() {
 }
 
 void returns_to_its_spawn_after_falling_out_of_the_level() {
-  GameState s = started(*room("......e.........", kBlank));
+  GameState s = started(*room("......r.........", kBlank));
   const Entity spawned = dino(s);
   bool returned = false;
   for (int i = 0; i < 100 && !returned; ++i) {
@@ -184,14 +184,14 @@ void returns_to_its_spawn_after_falling_out_of_the_level() {
 }
 
 void an_enemy_without_a_spawn_despawns_after_falling() {
-  GameState s = started(*room("......e.........", kBlank));
+  GameState s = started(*room("......r.........", kBlank));
   s.enemy_spawns.count = 0;
   for (int i = 0; i < 100; ++i) update(s, {});
   CHECK(active(s) == 0);
 }
 
 void two_dinos_turn_around_when_they_meet() {
-  GameState s = started(*room("#..e....e......#", kFull));
+  GameState s = started(*room("#..r....r......#", kFull));
   s.entities.slots[0].facing = Facing::Right;
   int turns = 0;
   for (int i = 0; i < 1000; ++i) {
@@ -207,14 +207,14 @@ void two_dinos_turn_around_when_they_meet() {
 }
 
 void turns_around_before_floor_spikes() {
-  GameState s = started(*room("#..^...e...^...#", kFull));
+  GameState s = started(*room("#..^...r...^...#", kFull));
   const Walk w = patrol(s, 600);
   CHECK(w.turns >= 2);
   CHECK(w.min_x >= n(4) && w.max_x + dino(s).box.w <= n(11));
 }
 
 void walks_out_of_spikes_it_is_already_in() {
-  GameState s = started(*room("#......e.......#", kFull));
+  GameState s = started(*room("#......r.......#", kFull));
   s.map.set(7, 7, Tile::FloorSpike);  // under the dino, as after a hop onto them
   patrol(s, 60);
   CHECK(dino(s).box.x + dino(s).box.w <= n(7));
@@ -237,7 +237,7 @@ std::uint64_t entity_hash(const GameState& s) {
 constexpr std::uint64_t kPatrolHash = 0x34c49ca6b880b312ull;
 
 void replay_is_deterministic() {
-  GameState s = started(*room("#..e....e..#..e.", "############..##"));
+  GameState s = started(*room("#..r....r..#..r.", "############..##"));
   s.player.box.x = n(-10);  // keep the player out of the patrol
   const std::vector<Input> inputs(600, Input{.right = true});
   const GameState r = replay(s, inputs);

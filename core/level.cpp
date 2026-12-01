@@ -47,8 +47,10 @@ LevelError place(char c, TilePos pos, Level& level, Markers& seen) {
       return level.checkpoints.add(pos) ? LevelError::None : LevelError::TooManyCheckpoints;
     case 'c':
       return level.coins.add(pos) ? LevelError::None : LevelError::TooManyCoins;
-    case 'e':
-      return level.enemies.add({EnemyKind::SmallDino, pos}) ? LevelError::None : LevelError::TooManyEnemies;
+    case 'g':
+      return level.enemies.add({EnemyKind::GreenDino, pos}) ? LevelError::None : LevelError::TooManyEnemies;
+    case 'r':
+      return level.enemies.add({EnemyKind::RedDino, pos}) ? LevelError::None : LevelError::TooManyEnemies;
     default:
       return LevelError::UnknownTile;
   }

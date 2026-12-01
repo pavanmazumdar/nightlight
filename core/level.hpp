@@ -17,10 +17,10 @@ struct TilePos {
   friend bool operator==(const TilePos&, const TilePos&) = default;
 };
 
-enum class EnemyKind : std::uint8_t { SmallDino };
+enum class EnemyKind : std::uint8_t { GreenDino, RedDino };
 
 struct EnemySpawn {
-  EnemyKind kind = EnemyKind::SmallDino;
+  EnemyKind kind = EnemyKind::RedDino;
   TilePos pos;
 
   friend bool operator==(const EnemySpawn&, const EnemySpawn&) = default;
@@ -60,7 +60,8 @@ struct Level {
 // Static source data. Each row is 16 characters:
 //   .  empty        #  solid        -  one-way platform
 //   P  player start X  exit         K  checkpoint
-//   c  coin         e  small dino
+//   c  coin         g  green dino (harmless)
+//   r  red dino (hurts from the side)
 //   ^  floor spikes v  pit spikes
 struct RoomData {
   int x = 0, y = 0;  // slot in the room grid
