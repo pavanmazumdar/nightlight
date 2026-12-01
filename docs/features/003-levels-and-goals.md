@@ -28,4 +28,4 @@ Worlds of room-based levels with collectibles, exit, checkpoints, hazards, lives
 - The ledge is where the player last stood with their whole base on ground clear of spikes.
 - Losing the last heart freezes at once; reaching the exit on the same tick completes the level instead (hearts stay empty).
 - At game over the world freezes. After 1 s, a newly pressed button or direction restarts with 1.5 s of invulnerability.
-- On restart, defeated dinos stay gone and survivors return to their starting places.
+- On restart, dinos return to their starting places.

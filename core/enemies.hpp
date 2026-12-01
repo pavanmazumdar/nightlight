@@ -11,7 +11,9 @@ namespace nightlight {
 Entity make_enemy(const EnemySpawn& spawn) noexcept;
 
 // One tick for every active enemy. Gravity and fall speed come from `cfg`.
-// Enemies that drop out of the bottom of the level are despawned.
-void step_enemies(EntityPool& pool, const MovementConfig& cfg, const TileMap& map) noexcept;
+// An enemy that drops out of the bottom of the level returns to its spawn; one with no spawn
+// (enemy i is in slot i) is despawned.
+void step_enemies(EntityPool& pool, const SpawnList<EnemySpawn, Level::kMaxEnemies>& spawns,
+                  const MovementConfig& cfg, const TileMap& map) noexcept;
 
 }  // namespace nightlight

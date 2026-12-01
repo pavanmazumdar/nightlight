@@ -171,9 +171,21 @@ void falls_straight_down_then_patrols() {
   patrol(s, 200);
 }
 
-void despawns_after_falling_out_of_the_level() {
+void returns_to_its_spawn_after_falling_out_of_the_level() {
   GameState s = started(*room("......e.........", kBlank));
-  CHECK(active(s) == 1);
+  const Entity spawned = dino(s);
+  bool returned = false;
+  for (int i = 0; i < 100 && !returned; ++i) {
+    const bool low = dino(s).box.y > spawned.box.y + n(4);
+    update(s, {});
+    returned = low && dino(s) == spawned;
+  }
+  CHECK(returned && active(s) == 1);
+}
+
+void an_enemy_without_a_spawn_despawns_after_falling() {
+  GameState s = started(*room("......e.........", kBlank));
+  s.enemy_spawns.count = 0;
   for (int i = 0; i < 100; ++i) update(s, {});
   CHECK(active(s) == 0);
 }
@@ -247,7 +259,8 @@ int main() {
   stays_on_a_one_tile_platform();
   stands_still_with_no_room_either_way();
   falls_straight_down_then_patrols();
-  despawns_after_falling_out_of_the_level();
+  returns_to_its_spawn_after_falling_out_of_the_level();
+  an_enemy_without_a_spawn_despawns_after_falling();
   two_dinos_turn_around_when_they_meet();
   turns_around_before_floor_spikes();
   walks_out_of_spikes_it_is_already_in();

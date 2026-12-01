@@ -47,12 +47,12 @@ void step_small_dino(Entity& e, const MovementConfig& cfg, const TileMap& map) {
   if (r.hits.up || r.hits.down) e.vy = Fixed();
   if (!e.on_ground) return;  // falls straight down
   e.drift = 0;
-  if (e.squish == 0) patrol(e, map);
+  patrol(e, map);
 }
 
-// Squished and airborne bounced enemies are passed through.
+// Airborne enemies hopping off the player are passed through.
 bool solid_to_others(const Entity& e) {
-  return e.active && e.squish == 0 && (!e.bouncing || e.on_ground);
+  return e.active && (!e.bouncing || e.on_ground);
 }
 
 // Overlapping enemies face away from each other. Facing is set, not toggled, so a pair
@@ -84,13 +84,19 @@ Entity make_enemy(const EnemySpawn& spawn) noexcept {
   return e;
 }
 
-void step_enemies(EntityPool& pool, const MovementConfig& cfg, const TileMap& map) noexcept {
+void step_enemies(EntityPool& pool, const SpawnList<EnemySpawn, Level::kMaxEnemies>& spawns,
+                  const MovementConfig& cfg, const TileMap& map) noexcept {
   for (int i = 0; i < EntityPool::kCapacity; ++i) {
     Entity& e = pool.slots[static_cast<std::size_t>(i)];
     if (!e.active) continue;
     step_small_dino(e, cfg, map);
-    const bool squish_over = e.squish > 0 && --e.squish == 0;
-    if (squish_over || e.box.y >= Fixed::from_int(map.height())) pool.despawn(i);
+    if (e.box.y < Fixed::from_int(map.height())) continue;
+    if (i < spawns.count) {
+      e = make_enemy(spawns.items[static_cast<std::size_t>(i)]);
+      e.active = true;
+    } else {
+      pool.despawn(i);
+    }
   }
   turn_apart(pool);
 }

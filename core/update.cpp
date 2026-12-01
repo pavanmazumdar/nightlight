@@ -34,7 +34,7 @@ void step_world(GameState& state, const Input& input) {
   const Box player_before = state.player.box;
   const EntityPool entities_before = state.entities;
   step_player(state.player, state.movement, state.map, state.input, input);
-  step_enemies(state.entities, state.movement, state.map);
+  step_enemies(state.entities, state.enemy_spawns, state.movement, state.map);
   if (resolve_contacts(state.player, state.entities, player_before, entities_before, state.combat)) {
     damage(state.health, state.health_config, state.health_config.dino_damage);
   }

@@ -46,14 +46,14 @@ Frame counts are tentative; fewer is fine.
 | run | 6 |
 | jump up, fall, land | 1 each |
 | ledge hang, climb | 1, 3 |
-| attack | 3 |
+| attack | undecided (block comes in level 2) |
 | hurt, defeat | 1, 3 |
 
 ### Enemies
 | Enemy | Role | States |
 |---|---|---|
-| Small dino | stomp | walk 4, squashed 1 |
-| Large dino | needs attack | walk 4, attack 3, hurt 1 |
+| Small dino | bounce | walk 4 |
+| Large dino | open | walk 4, attack 3, hurt 1 |
 | Raptor | escape pursuer | run 4 |
 
 ### Boss: T-rex
