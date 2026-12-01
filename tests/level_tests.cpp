@@ -76,7 +76,7 @@ void loading_replaces_previous_contents() {
 }
 
 void bad_sizes_are_rejected() {
-  for (const auto [x, y] : {std::pair{0, 1}, {1, 0}, {17, 1}, {1, 9}, {-1, 1}}) {
+  for (const auto& [x, y] : {std::pair{0, 1}, {1, 0}, {17, 1}, {1, 9}, {-1, 1}}) {
     CHECK(error_of({x, y, kRooms}) == LevelError::BadSize);
   }
 }
@@ -91,7 +91,7 @@ void largest_level_loads() {
 }
 
 void out_of_range_and_duplicate_rooms_are_rejected() {
-  for (const auto [x, y] : {std::pair{2, 0}, {0, 1}, {-1, 0}, {0, -1}}) {
+  for (const auto& [x, y] : {std::pair{2, 0}, {0, 1}, {-1, 0}, {0, -1}}) {
     std::array<RoomData, 2> rooms = kRooms;
     rooms[1].x = x;
     rooms[1].y = y;

@@ -130,6 +130,12 @@ void bounce_leaves_the_dino_alone_and_rises_one_tile() {
   near(rise(s), kOne);
 }
 
+void a_bounced_dino_keeps_patrolling() {
+  const GameState s = step(above_dino(), 1);
+  const Fixed x = dino(s).box.x;
+  CHECK(dino(step(s, 20)).box.x != x);
+}
+
 void a_bounce_on_the_landing_tick_counts() {
   GameState s = above_dino();
   s.player.box.y = kStandingY - raw(30000);  // reaches the floor this tick, zeroing vy
@@ -265,20 +271,20 @@ void a_bounced_dino_stays_harmless_until_clear() {
 }
 
 void replay_with_bounces_and_hits_is_deterministic() {
-  GameState s = above_dino();  // stomped at once
+  GameState s = above_dino();  // bounced at once
   for (const int x : {0, TileMap::kRoomSize - 1}) s.map.set(x, kFloorRow - 1, Tile::Solid);
   for (const int x : {8, 11}) add_dino(s, n(x));  // these walk back and forth into the player
   std::vector<Input> inputs;
   for (int i = 0; i < 600; ++i) inputs.push_back({.right = i > 200 && i % 200 < 60, .a = i > 200 && i % 45 < 5});
 
   GameState probe = s;
-  int stomps = 0, hits = 0;
+  int bounces = 0, hits = 0;
   for (const Input& in : inputs) {
     update(probe, in);
     if (probe.player.invulnerable == probe.combat.invulnerable_ticks) ++hits;
-    for (const Entity& e : probe.entities.slots) stomps += e.underfoot ? 1 : 0;
+    for (const Entity& e : probe.entities.slots) bounces += e.underfoot ? 1 : 0;
   }
-  CHECK(stomps > 0 && hits > 0);
+  CHECK(bounces > 0 && hits > 0);
   CHECK(replay(s, inputs) == probe);
 }
 
@@ -292,6 +298,7 @@ int main() {
   a_grazing_corner();
   a_diagonal_corner_into_a_higher_enemy_is_a_hit();
   bounce_leaves_the_dino_alone_and_rises_one_tile();
+  a_bounced_dino_keeps_patrolling();
   a_bounce_on_the_landing_tick_counts();
   a_dino_underfoot_is_harmless_until_the_player_is_clear();
   a_side_hit_hurts_and_hops_away();
