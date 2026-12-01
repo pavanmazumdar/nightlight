@@ -25,7 +25,9 @@ void step_player(Player& p, const MovementConfig& cfg, const TileMap& map, const
   const Fixed zero;
   const bool was_on_ground = p.on_ground;
 
+  if (p.press_age < Player::kNoPress) ++p.press_age;
   if (input.a && !previous.a) {
+    p.press_age = 0;
     p.buffer = cfg.buffer_ticks;
   }
   bool jumped = false;

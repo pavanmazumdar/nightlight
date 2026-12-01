@@ -1,5 +1,7 @@
 #include "combat.hpp"
 
+#include "bounce_boost.hpp"
+
 namespace nightlight {
 
 namespace {
@@ -46,6 +48,7 @@ void hurt(Player& player, const Box& source, const CombatConfig& cfg) noexcept {
   player.invulnerable = cfg.invulnerable_ticks;
   player.on_ground = false;
   player.coyote = 0;  // no jumping from mid-air
+  player.boost_ticks = 0;
 }
 
 bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_before,
@@ -83,9 +86,7 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
   if (hit) {  // takes precedence over a bounce
     hurt(player, hitter->box, cfg);
   } else if (bounced) {
-    player.vy = -cfg.bounce;
-    player.on_ground = false;
-    player.coyote = 0;
+    start_bounce(player, cfg);
   }
   return hit;
 }
