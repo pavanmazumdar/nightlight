@@ -7,7 +7,6 @@ final class LevelNode: SKNode {
     private let heroFrames: [[SKTexture]] = ["idle", "run", "jump", "fall", "land", "hurt"]
         .map { Art.frames("world1_hero_" + $0) }
     private let walk = Art.frames("world1_enemy_smalldino_walk")
-    private let squashed = Art.required("world1_enemy_smalldino_squashed_01")
     private let spin = Art.frames("world1_pickup_coin")
 
     private let checkpointOff = Art.required("world1_tile_checkpoint_off_01")
@@ -52,7 +51,7 @@ final class LevelNode: SKNode {
             let enemy = nl_enemy(Int32(i))
             node.isHidden = !enemy.active
             if !enemy.active { continue }
-            let texture = enemy.squished ? squashed : frame(walk, NLLoopDinoWalk)
+            let texture = frame(walk, NLLoopDinoWalk)
             show(texture, on: node, at: feet(enemy.box), facingRight: enemy.facing_right)
         }
 
