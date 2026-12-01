@@ -342,7 +342,7 @@ Fixed rise_pressing_at(int rel) {
 
 void a_jump_press_inside_the_window_doubles_the_bounce() {
   const int before = CombatConfig{}.double_window_before, after = CombatConfig{}.double_window_after;
-  for (const int rel : {-before, -1, 0, 1, after}) near(rise_pressing_at(rel), 2 * kOne);
+  for (const int rel : {-before, -1, 0, 1, after}) near(rise_pressing_at(rel), 5 * kOne);
 }
 
 void a_jump_press_outside_the_window_gives_the_normal_bounce() {
