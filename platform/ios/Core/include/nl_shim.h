@@ -13,7 +13,7 @@ typedef struct { float x, y, w, h; } NLRect;
 typedef enum { NLPoseIdle, NLPoseRun, NLPoseJump, NLPoseFall, NLPoseLand, NLPoseHurt } NLPose;
 typedef enum { NLLoopHeroIdle, NLLoopHeroRun, NLLoopDinoWalk, NLLoopCoinSpin } NLLoop;
 typedef struct { NLRect box; float vx, vy; bool on_ground; NLPose pose; bool facing_right; } NLPlayer;
-typedef struct { bool active; NLRect box; bool facing_right, squished; } NLEnemy;
+typedef struct { bool active; NLRect box; bool facing_right; } NLEnemy;
 typedef struct { NLRect box; bool collected; } NLCoin;
 // Same order as the core's Tile.
 typedef enum { NLTileEmpty, NLTileSolid, NLTileOneWay, NLTileFloorSpike, NLTilePitSpike } NLTile;
