@@ -1,6 +1,10 @@
 #include "bounce_boost.hpp"
 
+#include <cstdint>
+
 namespace nightlight {
+
+static_assert(CombatConfig{}.double_window_before < Player::kNoPress);
 
 namespace {
 

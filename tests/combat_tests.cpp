@@ -369,7 +369,8 @@ void a_recorded_input_log_replays_identically_with_double_bounces() {
   }
   CHECK(kDinoY - s.player.box.h - top > n(1) + raw(kOne / 2));  // went higher than a single bounce
   CHECK(replay(s, inputs) == probe);
-  CHECK(replay(s, inputs) == replay(s, inputs));
+  // Golden values from a recorded run; a change here means the simulation changed.
+  CHECK(probe.player.box.y.raw() == 352996 && probe.player.vy.raw() == 5905);
 }
 
 }  // namespace
