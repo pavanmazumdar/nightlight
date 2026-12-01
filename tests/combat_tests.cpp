@@ -305,6 +305,73 @@ void replay_with_bounces_and_hits_is_deterministic() {
   CHECK(replay(s, inputs) == probe);
 }
 
+// Falls onto the floor dino from 4 tiles up, pressing jump `rel` ticks from the bounce tick
+// (negative = before). Returns how far above where the bounce began the player gets.
+Fixed rise_pressing_at(int rel) {
+  GameState s = above_dino();
+  s.player.box.y = kDinoY - s.player.box.h - n(4);
+  GameState probe = s;
+  int bounce_tick = 0;
+  while (!dino(probe).underfoot) update(probe, {}), ++bounce_tick;
+  const int press_tick = bounce_tick + rel;
+  Fixed top, start;
+  for (int t = 1; t < bounce_tick + 40; ++t) {
+    update(s, {.a = t == press_tick});
+    if (t == bounce_tick) top = start = s.player.box.y;
+    if (t >= bounce_tick && s.player.box.y < top) top = s.player.box.y;
+  }
+  return start - top;
+}
+
+void a_jump_press_inside_the_window_doubles_the_bounce() {
+  const int before = CombatConfig{}.double_window_before, after = CombatConfig{}.double_window_after;
+  for (const int rel : {-before, -1, 0, 1, after}) near(rise_pressing_at(rel), 2 * kOne);
+}
+
+void a_jump_press_outside_the_window_gives_the_normal_bounce() {
+  const int before = CombatConfig{}.double_window_before, after = CombatConfig{}.double_window_after;
+  for (const int rel : {-before - 1, -before - 5, after + 1, after + 5}) near(rise_pressing_at(rel), kOne);
+}
+
+void no_press_gives_the_normal_bounce() {
+  near(rise_pressing_at(1000), kOne);
+}
+
+void jump_in_mid_air_away_from_a_dino_does_nothing() {
+  GameState s = standing();
+  s.player.box.y = s.player.box.y - n(3);
+  s.player.on_ground = false;
+  const Fixed vy = step(s, 1).player.vy;
+  update(s, {.a = true});
+  CHECK(s.player.vy == vy && s.player.coyote == 0);
+}
+
+void a_hit_on_the_bounce_tick_gives_no_double_height() {
+  GameState s = above_dino();
+  s.player.vy = raw(20000);
+  add_dino(s, s.player.box.x + s.player.box.w - raw(100), s.player.box.y + s.player.box.h - raw(40000));
+  s.entities.slots[1].on_ground = false;
+  update(s, {.a = true});
+  CHECK(dino(s, 0).underfoot && s.player.invulnerable == s.combat.invulnerable_ticks);
+  CHECK(s.player.vy == -s.combat.knockback_vy && s.player.boost_ticks == 0);
+}
+
+void a_recorded_input_log_replays_identically_with_double_bounces() {
+  GameState s = above_dino();
+  s.player.box.y = kDinoY - s.player.box.h - n(4);
+  std::vector<Input> inputs;
+  for (int i = 0; i < 400; ++i) inputs.push_back({.a = i % 40 == 17 || i % 40 == 24});
+  GameState probe = s;
+  Fixed top = probe.player.box.y;
+  for (const Input& in : inputs) {
+    update(probe, in);
+    if (probe.player.box.y < top) top = probe.player.box.y;
+  }
+  CHECK(kDinoY - s.player.box.h - top > n(1) + raw(kOne / 2));  // went higher than a single bounce
+  CHECK(replay(s, inputs) == probe);
+  CHECK(replay(s, inputs) == replay(s, inputs));
+}
+
 }  // namespace
 
 int main() {
@@ -329,4 +396,10 @@ int main() {
   jumping_into_a_dino_from_below_bounces_it_off();
   a_bounced_dino_stays_harmless_until_clear();
   replay_with_bounces_and_hits_is_deterministic();
+  a_jump_press_inside_the_window_doubles_the_bounce();
+  a_jump_press_outside_the_window_gives_the_normal_bounce();
+  no_press_gives_the_normal_bounce();
+  jump_in_mid_air_away_from_a_dino_does_nothing();
+  a_hit_on_the_bounce_tick_gives_no_double_height();
+  a_recorded_input_log_replays_identically_with_double_bounces();
 }

@@ -1,5 +1,6 @@
 #include "update.hpp"
 
+#include "bounce_boost.hpp"
 #include "combat.hpp"
 #include "hazards.hpp"
 #include "respawn.hpp"
@@ -35,6 +36,7 @@ void step_world(GameState& state, const Input& input) {
   const EntityPool entities_before = state.entities;
   step_player(state.player, state.movement, state.map, state.input, input);
   step_enemies(state.entities, state.enemy_spawns, state.movement, state.map);
+  step_bounce_boost(state.player, state.movement, state.combat);
   if (resolve_contacts(state.player, state.entities, player_before, entities_before, state.combat)) {
     damage(state.health, state.health_config, state.health_config.dino_damage);
   }

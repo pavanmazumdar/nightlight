@@ -15,6 +15,10 @@ struct Player {
   bool on_ground = false;
   int coyote = 0;  // ticks left to jump after leaving the ground
   int buffer = 0;  // ticks left on a jump pressed too early
+  static constexpr int kNoPress = 255;
+  int press_age = kNoPress;  // ticks since jump was pressed
+  int boost_ticks = 0;       // ticks left in which a jump press doubles the dino bounce just made
+  Fixed bounce_y;            // where that bounce started
   int invulnerable = 0;  // hurt state: ticks left; set by a hit and a restart
 
   friend bool operator==(const Player&, const Player&) = default;
