@@ -4,16 +4,11 @@ namespace nightlight {
 
 namespace {
 
-// Enemy i of the level is in slot i. Defeated and fallen ones stay gone.
+// Enemy i of the level is in slot i. Every dino returns, fallen ones included.
 void return_enemies(EntityPool& pool, const SpawnList<EnemySpawn, Level::kMaxEnemies>& spawns) {
   for (int i = 0; i < spawns.count; ++i) {
     const auto slot = static_cast<std::size_t>(i);
     Entity& e = pool.slots[slot];
-    if (!e.active) continue;
-    if (e.squish > 0) {
-      pool.despawn(i);
-      continue;
-    }
     e = make_enemy(spawns.items[slot]);
     e.active = true;
   }

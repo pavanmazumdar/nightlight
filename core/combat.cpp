@@ -22,12 +22,6 @@ void hop_off(Entity& e, const Box& player, const CombatConfig& cfg) {
   e.on_ground = false;
 }
 
-void squish(Entity& e, const CombatConfig& cfg) {
-  e.squish = cfg.squish_ticks;
-  e.bouncing = false;
-  e.drift = 0;
-}
-
 }  // namespace
 
 Contact classify_contact(const Motion& player, const Motion& enemy) noexcept {
@@ -36,7 +30,7 @@ Contact classify_contact(const Motion& player, const Motion& enemy) noexcept {
   if (!overlaps(p, e)) return Contact::None;
 
   const Fixed feet_before = p.y + p.h - player.dy;
-  if (player.dy > Fixed() && feet_before < e.y + Fixed::from_raw(e.h.raw() / 2)) return Contact::Stomp;
+  if (player.dy > Fixed() && feet_before < e.y + Fixed::from_raw(e.h.raw() / 2)) return Contact::Bounce;
 
   const Fixed px = p.x - player.dx;
   const Fixed ex = e.x - enemy.dx;
@@ -60,18 +54,24 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
 
   const Motion p{player.box, player.box.x - player_before.x, player.box.y - player_before.y};
   const Entity* hitter = nullptr;
-  bool stomped = false;
+  bool bounced = false;
   for (std::size_t i = 0; i < enemies.slots.size(); ++i) {
     Entity& e = enemies.slots[i];
-    if (!e.active || e.squish > 0) continue;
+    if (!e.active) continue;
     // A bounced dino is harmless until it has landed and is clear of the player.
     if (e.bouncing && e.on_ground && !overlaps(p.box, e.box)) e.bouncing = false;
 
+    // A dino the player bounced off is harmless until the player has left it.
+    if (e.underfoot) {
+      if (overlaps(p.box, e.box)) continue;
+      e.underfoot = false;
+    }
+
     const Box& before = enemies_before.slots[i].box;
     const Contact c = classify_contact(p, {e.box, e.box.x - before.x, e.box.y - before.y});
-    if (c == Contact::Stomp) {
-      squish(e, cfg);
-      stomped = true;
+    if (c == Contact::Bounce) {
+      e.underfoot = true;
+      bounced = true;
     } else if (!e.bouncing && c == Contact::FromAbove) {
       hop_off(e, p.box, cfg);
     } else if (!e.bouncing && c == Contact::Side) {
@@ -80,10 +80,10 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
   }
 
   const bool hit = hitter != nullptr && player.invulnerable == 0;
-  if (hit) {  // takes precedence over a stomp bounce
+  if (hit) {  // takes precedence over a bounce
     hurt(player, hitter->box, cfg);
-  } else if (stomped) {
-    player.vy = -cfg.stomp_bounce;
+  } else if (bounced) {
+    player.vy = -cfg.bounce;
     player.on_ground = false;
     player.coyote = 0;
   }

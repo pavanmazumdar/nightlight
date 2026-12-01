@@ -33,15 +33,15 @@ constexpr int kW = 49152;          // both boxes
 constexpr int kH = 106496;         // player
 constexpr int kMiddle = kTop + kW / 2;
 
-void falling_from_above_is_a_stomp() {
-  CHECK(contact(kX, kTop - kH + 4000, 0, 8000) == Contact::Stomp);
+void falling_from_above_is_a_bounce() {
+  CHECK(contact(kX, kTop - kH + 4000, 0, 8000) == Contact::Bounce);
   // Fast fall: now past the middle, but the feet started above it.
-  CHECK(contact(kX, kMiddle + 100 - kH, 0, 32768) == Contact::Stomp);
+  CHECK(contact(kX, kMiddle + 100 - kH, 0, 32768) == Contact::Bounce);
 }
 
 void feet_below_the_middle_before_the_fall_is_a_hit() {
   CHECK(contact(kX, kMiddle + 100 - kH, 0, 100) == Contact::Side);
-  CHECK(contact(kX, kMiddle + 100 - kH, 0, 101) == Contact::Stomp);
+  CHECK(contact(kX, kMiddle + 100 - kH, 0, 101) == Contact::Bounce);
 }
 
 void each_side_is_a_hit() {
@@ -64,8 +64,8 @@ void a_diagonal_corner_into_a_higher_enemy_is_a_hit() {
 
 void a_grazing_corner() {
   const int y = kTop - kH + 1;
-  CHECK(contact(kX - kW + 1, y, 1000, 8000) == Contact::Stomp);  // 1/65536 tile of overlap
-  CHECK(contact(kX + kW - 1, y, -1000, 8000) == Contact::Stomp);
+  CHECK(contact(kX - kW + 1, y, 1000, 8000) == Contact::Bounce);  // 1/65536 tile of overlap
+  CHECK(contact(kX + kW - 1, y, -1000, 8000) == Contact::Bounce);
   CHECK(contact(kX - kW, y, 1000, 8000) == Contact::None);  // edges only touch
   CHECK(contact(kX, kTop - kH, 0, 8000) == Contact::None);
   // The same corner from below the middle is a hit.
@@ -122,30 +122,34 @@ void near(Fixed actual, int expected) {
   CHECK(actual.raw() > expected - 1000 && actual.raw() < expected + 1000);
 }
 
-void stomp_squishes_the_dino_and_bounces_one_tile() {
+void bounce_leaves_the_dino_alone_and_rises_one_tile() {
   const GameState s = step(above_dino(), 1);
-  CHECK(dino(s).squish == s.combat.squish_ticks);
-  CHECK(s.player.vy == -s.combat.stomp_bounce);
+  CHECK(dino(s).active && dino(s).underfoot);
+  CHECK(s.player.vy == -s.combat.bounce);
   CHECK(s.player.invulnerable == 0 && !s.player.on_ground && s.player.coyote == 0);
   near(rise(s), kOne);
 }
 
-void a_stomp_on_the_landing_tick_counts() {
+void a_bounce_on_the_landing_tick_counts() {
   GameState s = above_dino();
   s.player.box.y = kStandingY - raw(30000);  // reaches the floor this tick, zeroing vy
   s.player.vy = raw(32768);
   const GameState r = step(s, 1);
   CHECK(r.player.box.y == kStandingY);
-  CHECK(dino(r).squish > 0 && r.player.invulnerable == 0);
+  CHECK(dino(r).underfoot && r.player.invulnerable == 0);
 }
 
-void a_squished_dino_is_harmless_then_removed() {
+void a_dino_underfoot_is_harmless_until_the_player_is_clear() {
   GameState s = step(above_dino(), 1);
   s.player.box = {n(3), kStandingY, s.player.box.w, s.player.box.h};  // right on it
   s.player.vy = Fixed();
-  const GameState later = step(s, s.combat.squish_ticks - 1);
+  s.entities.slots[0].box.x = s.player.box.x + raw(20000);
+  const GameState later = step(s, 10);
   CHECK(dino(later).active && later.player.invulnerable == 0);
-  CHECK(!dino(step(later, 1)).active);
+  GameState clear = later;
+  clear.player.box.x = n(12);
+  clear = step(clear, 1);
+  CHECK(!dino(clear).underfoot);
 }
 
 // A dino walking left into the standing player from the right.
@@ -160,7 +164,7 @@ void a_side_hit_hurts_and_hops_away() {
   CHECK(s.player.invulnerable == s.combat.invulnerable_ticks);
   CHECK(s.player.vx == -s.combat.knockback_vx);
   CHECK(s.player.vy == -s.combat.knockback_vy);
-  CHECK(dino(s).squish == 0);
+  CHECK(!dino(s).underfoot);
   near(rise(s), kOne / 2);
   near(s.player.box.x - step(s, 40).player.box.x, kOne);
 }
@@ -188,21 +192,21 @@ void no_second_hit_while_invulnerable() {
   CHECK(s.player.invulnerable == s.combat.invulnerable_ticks);
 }
 
-void stomping_works_while_invulnerable() {
+void bouncing_works_while_invulnerable() {
   GameState s = above_dino();
   s.player.invulnerable = 50;
   s = step(s, 1);
-  CHECK(dino(s).squish > 0 && s.player.vy == -s.combat.stomp_bounce);
+  CHECK(dino(s).underfoot && s.player.vy == -s.combat.bounce);
 }
 
-void stomp_and_hit_together_do_both_and_hop_away() {
+void bounce_and_hit_together_do_both_and_hop_away() {
   GameState s = above_dino();
   s.player.vy = raw(20000);
   // A second dino beside the player's legs, below the feet's starting height.
   add_dino(s, s.player.box.x + s.player.box.w - raw(100), s.player.box.y + s.player.box.h - raw(40000));
   s.entities.slots[1].on_ground = false;
   s = step(s, 1);
-  CHECK(dino(s, 0).squish > 0 && dino(s, 1).squish == 0);
+  CHECK(dino(s, 0).underfoot && !dino(s, 1).underfoot);
   CHECK(s.player.invulnerable == s.combat.invulnerable_ticks);
   CHECK(s.player.vy == -s.combat.knockback_vy && s.player.vx == -s.combat.knockback_vx);
 }
@@ -260,25 +264,7 @@ void a_bounced_dino_stays_harmless_until_clear() {
   CHECK(!dino(r).bouncing);
 }
 
-void walkers_pass_through_a_squished_dino() {
-  GameState s = standing();
-  s.player.box.x = n(12);
-  add_dino(s, n(5));
-  s.entities.slots[0].facing = Facing::Right;
-  add_dino(s, n(5) + kDinoSize + raw(500));
-  s.entities.slots[1].squish = 1000;
-  CHECK(dino(step(s, 20), 0).facing == Facing::Right);
-}
-
-void a_dino_stomped_mid_fall_keeps_falling() {
-  GameState s = standing();
-  add_dino(s, n(8), n(4));
-  s.entities.slots[0].on_ground = false;
-  s.entities.slots[0].squish = s.combat.squish_ticks;
-  CHECK(dino(step(s, 10)).box.y > n(4));
-}
-
-void replay_with_stomps_and_hits_is_deterministic() {
+void replay_with_bounces_and_hits_is_deterministic() {
   GameState s = above_dino();  // stomped at once
   for (const int x : {0, TileMap::kRoomSize - 1}) s.map.set(x, kFloorRow - 1, Tile::Solid);
   for (const int x : {8, 11}) add_dino(s, n(x));  // these walk back and forth into the player
@@ -290,7 +276,7 @@ void replay_with_stomps_and_hits_is_deterministic() {
   for (const Input& in : inputs) {
     update(probe, in);
     if (probe.player.invulnerable == probe.combat.invulnerable_ticks) ++hits;
-    for (const Entity& e : probe.entities.slots) stomps += e.squish == probe.combat.squish_ticks ? 1 : 0;
+    for (const Entity& e : probe.entities.slots) stomps += e.underfoot ? 1 : 0;
   }
   CHECK(stomps > 0 && hits > 0);
   CHECK(replay(s, inputs) == probe);
@@ -299,25 +285,23 @@ void replay_with_stomps_and_hits_is_deterministic() {
 }  // namespace
 
 int main() {
-  falling_from_above_is_a_stomp();
+  falling_from_above_is_a_bounce();
   feet_below_the_middle_before_the_fall_is_a_hit();
   each_side_is_a_hit();
   an_enemy_that_was_above_is_not_a_hit();
   a_grazing_corner();
   a_diagonal_corner_into_a_higher_enemy_is_a_hit();
-  stomp_squishes_the_dino_and_bounces_one_tile();
-  a_stomp_on_the_landing_tick_counts();
-  a_squished_dino_is_harmless_then_removed();
+  bounce_leaves_the_dino_alone_and_rises_one_tile();
+  a_bounce_on_the_landing_tick_counts();
+  a_dino_underfoot_is_harmless_until_the_player_is_clear();
   a_side_hit_hurts_and_hops_away();
   knockback_leaves_the_controls_live();
   no_second_hit_while_invulnerable();
-  stomping_works_while_invulnerable();
-  stomp_and_hit_together_do_both_and_hop_away();
+  bouncing_works_while_invulnerable();
+  bounce_and_hit_together_do_both_and_hop_away();
   a_dino_from_above_hops_off_and_walks_away();
   a_centred_dino_hops_the_way_it_faced();
   jumping_into_a_dino_from_below_bounces_it_off();
   a_bounced_dino_stays_harmless_until_clear();
-  walkers_pass_through_a_squished_dino();
-  a_dino_stomped_mid_fall_keeps_falling();
-  replay_with_stomps_and_hits_is_deterministic();
+  replay_with_bounces_and_hits_is_deterministic();
 }

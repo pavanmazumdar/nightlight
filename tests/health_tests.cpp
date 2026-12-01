@@ -156,22 +156,17 @@ void restart_is_at_the_last_checkpoint_and_keeps_coins() {
   CHECK(s.checkpoints.active[1] && s.checkpoints.last == 1);
 }
 
-void surviving_dinos_return_and_defeated_ones_stay_gone() {
+void every_dino_returns_to_its_start_on_restart() {
   const Entity spawned = started().entities.slots[0];
 
   GameState survivor = game_over();
   restart(survivor);
   CHECK(dino(survivor) == spawned);
 
-  GameState squished = game_over();
-  dino(squished).squish = 10;
-  restart(squished);
-  CHECK(!dino(squished).active);
-
-  GameState gone = game_over();
-  gone.entities.despawn(0);
-  restart(gone);
-  CHECK(!dino(gone).active);
+  GameState fallen = game_over();
+  fallen.entities.despawn(0);
+  restart(fallen);
+  CHECK(dino(fallen) == spawned);
 }
 
 void spike_tiles_load_and_block_nothing() {
@@ -375,7 +370,7 @@ int main() {
   any_button_or_direction_restarts();
   restart_without_a_checkpoint_is_at_the_level_start();
   restart_is_at_the_last_checkpoint_and_keeps_coins();
-  surviving_dinos_return_and_defeated_ones_stay_gone();
+  every_dino_returns_to_its_start_on_restart();
   spike_tiles_load_and_block_nothing();
   replay_through_game_over_and_restart_is_deterministic();
 }
