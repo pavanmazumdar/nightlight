@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "check.hpp"
+#include "bounce_boost.hpp"
 #include "combat.hpp"
 #include "replay.hpp"
 
@@ -356,6 +357,24 @@ void a_hit_on_the_bounce_tick_gives_no_double_height() {
   CHECK(s.player.vy == -s.combat.knockback_vy && s.player.boost_ticks == 0);
 }
 
+void one_press_doubles_only_one_bounce() {
+  const CombatConfig cfg;
+  Player p;
+  p.press_age = 2;
+  start_bounce(p, cfg);  // dino A: doubled
+  CHECK(p.vy == -cfg.double_bounce);
+  start_bounce(p, cfg);  // dino B a few ticks later, same press: normal
+  CHECK(p.vy == -cfg.bounce);
+
+  Player late;           // a press after a normal bounce also counts once
+  start_bounce(late, cfg);
+  late.press_age = 0;
+  step_bounce_boost(late, MovementConfig{}, cfg);
+  CHECK(late.vy < -cfg.bounce);
+  start_bounce(late, cfg);
+  CHECK(late.vy == -cfg.bounce);
+}
+
 void a_recorded_input_log_replays_identically_with_double_bounces() {
   GameState s = above_dino();
   s.player.box.y = kDinoY - s.player.box.h - n(4);
@@ -402,5 +421,6 @@ int main() {
   no_press_gives_the_normal_bounce();
   jump_in_mid_air_away_from_a_dino_does_nothing();
   a_hit_on_the_bounce_tick_gives_no_double_height();
+  one_press_doubles_only_one_bounce();
   a_recorded_input_log_replays_identically_with_double_bounces();
 }
