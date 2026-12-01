@@ -17,6 +17,7 @@ A first level that teaches the whole game by its shape, with no text: a vertical
 - The level holds 4 artifact pieces. Collected together they open the exit.
 - Coins give stars. They are never required.
 - Verticality is part of the terrain (ledges, trunks, stairs, shelves). No platform floats in mid-air.
+- The phone is landscape, so the camera scrolls vertically and looks ahead upward.
 - Gestures: swipe left/right to move, swipe up to jump. Nothing else.
 
 ## Rooms
@@ -41,9 +42,11 @@ A first level that teaches the whole game by its shape, with no text: a vertical
 - The timing window of the double-height swipe.
 - Levels per world.
 - The gesture budget once dash is decided (max four on iOS).
+- Handheld controller position (below or at the sides) is undecided and depends on the available screen and printed grip tests.
+- The no-kill rule is revisited as worlds and levels are added.
 
 ## Proposed stories (not yet filed as issues)
-1. **Dino bounce** (replaces the stomp-defeat rules of [feature 004](004-enemies-and-combat.md)).
+1. **Dino bounce** (see [feature 004](004-enemies-and-combat.md)).
 2. **Double-height jump** from a bounce.
 3. **Red dino contact and lunge** (side hurts, top safe).
 4. **Artifact pieces and exit gate.**
