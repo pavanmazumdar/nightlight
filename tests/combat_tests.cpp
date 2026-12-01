@@ -342,7 +342,7 @@ Fixed rise_pressing_at(int rel) {
 
 void a_jump_press_inside_the_window_doubles_the_bounce() {
   const int before = CombatConfig{}.double_window_before, after = CombatConfig{}.double_window_after;
-  for (const int rel : {-before, -1, 0, 1, after}) near(rise_pressing_at(rel), 2 * kOne);
+  for (const int rel : {-before, -1, 0, 1, after}) near(rise_pressing_at(rel), 5 * kOne);
 }
 
 void a_jump_press_outside_the_window_gives_the_normal_bounce() {
@@ -450,9 +450,9 @@ void a_recorded_input_log_replays_identically_with_double_bounces() {
     update(probe, in);
     if (probe.player.box.y < top) top = probe.player.box.y;
   }
-  CHECK(kDinoY - s.player.box.h - top > n(1) + raw(kOne / 2));  // went higher than a single bounce
+  CHECK(kDinoY - s.player.box.h - top > n(4) + raw(kOne / 2));  // the first bounce was doubled (5 tiles)
   CHECK(replay(s, inputs) == probe);
-  // Golden values from a recorded run; a change here means the simulation changed.
+  // Golden values from a recorded run (the settled jump cycle after the bounce); a change here means the simulation changed.
   CHECK(probe.player.box.y.raw() == 352996 && probe.player.vy.raw() == 5905);
 }
 

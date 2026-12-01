@@ -8,7 +8,7 @@ namespace nightlight {
 // MovementConfig::gravity.
 struct CombatConfig {
   Fixed bounce = Fixed::from_raw(13765);  // rises 1 tile
-  Fixed double_bounce = Fixed::from_raw(19195);  // rises 2 tiles
+  Fixed double_bounce = Fixed::from_raw(29971);  // rises 5 tiles
   int double_window_before = 6;  // ticks a jump press counts before landing on a dino
   int double_window_after = 6;   // and after
   Fixed knockback_vy = Fixed::from_raw(9926);   // rises half a tile
