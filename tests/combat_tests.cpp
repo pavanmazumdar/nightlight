@@ -313,7 +313,8 @@ Fixed rise_pressing_at(int rel) {
   s.player.box.y = kDinoY - s.player.box.h - n(4);
   GameState probe = s;
   int bounce_tick = 0;
-  while (!dino(probe).underfoot) update(probe, {}), ++bounce_tick;
+  while (!dino(probe).underfoot && bounce_tick < 200) update(probe, {}), ++bounce_tick;
+  CHECK(bounce_tick < 200);
   const int press_tick = bounce_tick + rel;
   Fixed top, start;
   for (int t = 1; t < bounce_tick + 40; ++t) {
@@ -342,9 +343,29 @@ void jump_in_mid_air_away_from_a_dino_does_nothing() {
   GameState s = standing();
   s.player.box.y = s.player.box.y - n(3);
   s.player.on_ground = false;
-  const Fixed vy = step(s, 1).player.vy;
-  update(s, {.a = true});
-  CHECK(s.player.vy == vy && s.player.coyote == 0);
+  GameState quiet = s;
+  for (int i = 0; i < 10; ++i) {
+    update(s, {.a = i % 2 == 0});
+    update(quiet, {});
+    CHECK(s.player.vy == quiet.player.vy && s.player.boost_ticks == 0 && s.player.coyote == 0);
+  }
+}
+
+void a_hit_in_the_after_window_cancels_the_boost() {
+  const int b = 1;  // above_dino() bounces on its first tick
+  auto run = [&](bool press) {
+    GameState s = above_dino();
+    for (int t = 1; t <= b + 4; ++t) {
+      if (t == b + 2) {  // a dino beside the player's body: a side hit
+        add_dino(s, s.player.box.x + s.player.box.w - raw(100), s.player.box.y + s.player.box.h - raw(40000));
+        s.entities.slots[1].on_ground = false;
+      }
+      update(s, {.a = press && t == b + 4});
+      if (t == b + 2) CHECK(s.player.invulnerable > 0 && s.player.boost_ticks == 0);
+    }
+    return s;
+  };
+  CHECK(run(true).player.vy == run(false).player.vy);
 }
 
 void a_hit_on_the_bounce_tick_gives_no_double_height() {
@@ -373,6 +394,34 @@ void one_press_doubles_only_one_bounce() {
   CHECK(late.vy < -cfg.bounce);
   start_bounce(late, cfg);
   CHECK(late.vy == -cfg.bounce);
+}
+
+void a_real_press_doubles_the_first_of_two_dino_bounces() {
+  GameState s = above_dino();
+  s.player.box.y = kDinoY - s.player.box.h - n(4);
+  GameState probe = s;
+  int bounce_tick = 0;
+  while (!dino(probe).underfoot && bounce_tick < 200) update(probe, {}), ++bounce_tick;
+  CHECK(bounce_tick < 200);
+  const Input right{.right = true};
+  for (int t = 1; t < bounce_tick - 2; ++t) update(s, {});
+  update(s, {.a = true});  // the press, 2 ticks before landing
+  update(s, {});
+  update(s, {});
+  CHECK(dino(s).underfoot && s.player.vy == -s.combat.double_bounce);
+
+  // Run on to the top of the arc, then put a second dino where the player comes down.
+  while (s.player.vy < Fixed()) update(s, right);
+  GameState landing = s;
+  while (landing.player.box.y + landing.player.box.h < n(kFloorRow) - kDinoSize) update(landing, right);
+  add_dino(s, landing.player.box.x, kDinoY);
+  s.entities.slots[1].facing = Facing::Right;
+  int second = -1;
+  for (int i = 0; i < 60 && second < 0; ++i) {
+    update(s, right);
+    if (dino(s, 1).underfoot) second = i;
+  }
+  CHECK(second >= 0 && s.player.vy == -s.combat.bounce);
 }
 
 void a_recorded_input_log_replays_identically_with_double_bounces() {
@@ -421,6 +470,8 @@ int main() {
   no_press_gives_the_normal_bounce();
   jump_in_mid_air_away_from_a_dino_does_nothing();
   a_hit_on_the_bounce_tick_gives_no_double_height();
+  a_hit_in_the_after_window_cancels_the_boost();
   one_press_doubles_only_one_bounce();
+  a_real_press_doubles_the_first_of_two_dino_bounces();
   a_recorded_input_log_replays_identically_with_double_bounces();
 }
