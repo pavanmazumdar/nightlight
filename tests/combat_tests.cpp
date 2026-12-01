@@ -145,17 +145,34 @@ void a_bounce_on_the_landing_tick_counts() {
   CHECK(dino(r).underfoot && r.player.invulnerable == 0);
 }
 
+// The player held on top of dino 0 (as if still overlapping it during the rise).
+void pin_on_dino(GameState& s) {
+  s.player.box = {dino(s).box.x, kStandingY, s.player.box.w, s.player.box.h};
+  s.player.vx = s.player.vy = Fixed();
+}
+
 void a_dino_underfoot_is_harmless_until_the_player_is_clear() {
   GameState s = step(above_dino(), 1);
-  s.player.box = {n(3), kStandingY, s.player.box.w, s.player.box.h};  // right on it
-  s.player.vy = Fixed();
-  s.entities.slots[0].box.x = s.player.box.x + raw(20000);
-  const GameState later = step(s, 10);
-  CHECK(dino(later).active && later.player.invulnerable == 0);
-  GameState clear = later;
-  clear.player.box.x = n(12);
-  clear = step(clear, 1);
-  CHECK(!dino(clear).underfoot);
+  CHECK(dino(s).underfoot);
+  for (int i = 0; i < 10; ++i) {
+    pin_on_dino(s);
+    CHECK(overlaps(s.player.box, dino(s).box));
+    update(s, {});
+    CHECK(dino(s).underfoot && s.player.invulnerable == 0);
+  }
+  s.player.box.x = n(12);
+  update(s, {});
+  CHECK(!dino(s).underfoot);
+}
+
+void only_the_dino_underfoot_is_ignored_while_overlapping() {
+  GameState s = step(above_dino(), 1);
+  add_dino(s, n(9));  // another dino, not bounced on
+  pin_on_dino(s);
+  s.entities.slots[1].box.x = s.player.box.x + s.player.box.w - raw(500);
+  s.entities.slots[1].facing = Facing::Left;
+  update(s, {});
+  CHECK(s.player.invulnerable == s.combat.invulnerable_ticks);  // hurt by the second dino
 }
 
 // A dino walking left into the standing player from the right.
@@ -301,6 +318,7 @@ int main() {
   a_bounced_dino_keeps_patrolling();
   a_bounce_on_the_landing_tick_counts();
   a_dino_underfoot_is_harmless_until_the_player_is_clear();
+  only_the_dino_underfoot_is_ignored_while_overlapping();
   a_side_hit_hurts_and_hops_away();
   knockback_leaves_the_controls_live();
   no_second_hit_while_invulnerable();
