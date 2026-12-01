@@ -84,12 +84,19 @@ Entity make_enemy(const EnemySpawn& spawn) noexcept {
   return e;
 }
 
-void step_enemies(EntityPool& pool, const MovementConfig& cfg, const TileMap& map) noexcept {
+void step_enemies(EntityPool& pool, const SpawnList<EnemySpawn, Level::kMaxEnemies>& spawns,
+                  const MovementConfig& cfg, const TileMap& map) noexcept {
   for (int i = 0; i < EntityPool::kCapacity; ++i) {
     Entity& e = pool.slots[static_cast<std::size_t>(i)];
     if (!e.active) continue;
     step_small_dino(e, cfg, map);
-    if (e.box.y >= Fixed::from_int(map.height())) pool.despawn(i);
+    if (e.box.y < Fixed::from_int(map.height())) continue;
+    if (i < spawns.count) {
+      e = make_enemy(spawns.items[static_cast<std::size_t>(i)]);
+      e.active = true;
+    } else {
+      pool.despawn(i);
+    }
   }
   turn_apart(pool);
 }
