@@ -52,7 +52,7 @@ Frame counts are tentative; fewer is fine.
 ### Enemies
 | Enemy | Role | States |
 |---|---|---|
-| Small dino | stomp | walk 4, squashed 1 |
+| Small dino | bounce | walk 4 |
 | Large dino | needs attack | walk 4, attack 3, hurt 1 |
 | Raptor | escape pursuer | run 4 |
 
