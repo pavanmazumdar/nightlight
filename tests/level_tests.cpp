@@ -26,7 +26,7 @@ constexpr std::array<RoomData, 2> kRooms = {{
     {1, 0, {kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank,
             "--..............",
             kBlank,
-            "....e....K....X.",
+            "....r....K....X.",
             kFull, kFull, kFull}},
 }};
 constexpr LevelData kFixture{2, 1, kRooms};
@@ -60,7 +60,7 @@ void fixture_loads_tiles_and_spawns() {
   CHECK((l->exit == TilePos{30, 12}));
   CHECK(l->coins.count == 1 && (l->coins.items[0] == TilePos{7, 12}));
   CHECK(l->checkpoints.count == 1 && (l->checkpoints.items[0] == TilePos{25, 12}));
-  CHECK(l->enemies.count == 1 && (l->enemies.items[0] == EnemySpawn{EnemyKind::SmallDino, {20, 12}}));
+  CHECK(l->enemies.count == 1 && (l->enemies.items[0] == EnemySpawn{EnemyKind::RedDino, {20, 12}}));
   CHECK(l->map.at(15, 10) == Tile::OneWay && l->map.at(16, 10) == Tile::OneWay);
   CHECK(l->map.at(0, 13) == Tile::Solid && l->map.at(31, 13) == Tile::Solid);
   for (const TilePos p : {l->start, l->exit, l->coins.items[0], l->enemies.items[0].pos}) {
@@ -109,6 +109,17 @@ void bad_rows_are_rejected() {
   CHECK(error_of_row("?...............") == LevelError::UnknownTile);
 }
 
+void dino_kinds_load_and_unknown_is_rejected() {
+  RoomData room = kEmptyRoom;
+  room.rows[0] = "PXgr............";
+  auto level = std::make_unique<Level>();
+  CHECK(load_level({1, 1, {&room, 1}}, *level) == LevelError::None);
+  CHECK(level->enemies.count == 2);
+  CHECK((level->enemies.items[0] == EnemySpawn{EnemyKind::GreenDino, {2, 0}}));
+  CHECK((level->enemies.items[1] == EnemySpawn{EnemyKind::RedDino, {3, 0}}));
+  CHECK(error_of_row("PXe.............") == LevelError::UnknownTile);
+}
+
 void start_and_exit_must_appear_exactly_once() {
   CHECK(error_of_row("X...............") == LevelError::MissingStart);
   CHECK(error_of_row("P...............") == LevelError::MissingExit);
@@ -131,8 +142,8 @@ LevelError error_with(char c, int count) {
 }
 
 void spawn_limits_are_enforced() {
-  CHECK(error_with('e', Level::kMaxEnemies) == LevelError::None);
-  CHECK(error_with('e', Level::kMaxEnemies + 1) == LevelError::TooManyEnemies);
+  CHECK(error_with('r', Level::kMaxEnemies) == LevelError::None);
+  CHECK(error_with('r', Level::kMaxEnemies + 1) == LevelError::TooManyEnemies);
   CHECK(error_with('c', Level::kMaxCoins) == LevelError::None);
   CHECK(error_with('c', Level::kMaxCoins + 1) == LevelError::TooManyCoins);
   CHECK(error_with('K', Level::kMaxCheckpoints) == LevelError::None);
@@ -254,6 +265,7 @@ int main() {
   out_of_range_and_duplicate_rooms_are_rejected();
   bad_rows_are_rejected();
   start_and_exit_must_appear_exactly_once();
+  dino_kinds_load_and_unknown_is_rejected();
   spawn_limits_are_enforced();
   slots_without_a_room_are_solid();
   sides_and_top_are_solid_and_below_is_open();

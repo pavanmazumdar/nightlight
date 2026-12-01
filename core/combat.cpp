@@ -77,7 +77,7 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
       bounced = true;
     } else if (!e.bouncing && c == Contact::FromAbove) {
       hop_off(e, p.box, cfg);
-    } else if (!e.bouncing && c == Contact::Side) {
+    } else if (!e.bouncing && c == Contact::Side && e.kind == EnemyKind::RedDino) {
       hitter = &e;
     }
   }

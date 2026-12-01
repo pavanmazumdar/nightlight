@@ -13,7 +13,7 @@ enum class Facing : std::uint8_t { Left, Right };
 
 struct Entity {
   bool active = false;
-  EnemyKind kind = EnemyKind::SmallDino;
+  EnemyKind kind = EnemyKind::RedDino;
   Facing facing = Facing::Left;
   bool on_ground = false;
   Box box;

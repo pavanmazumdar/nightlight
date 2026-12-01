@@ -193,6 +193,21 @@ void a_side_hit_hurts_and_hops_away() {
   near(s.player.box.x - step(s, 40).player.box.x, kOne);
 }
 
+void landing_on_a_green_dino_does_not_hurt_and_bounces() {
+  GameState s = above_dino();
+  s.entities.slots[0].kind = EnemyKind::GreenDino;
+  s = step(s, 1);
+  CHECK(s.player.invulnerable == 0 && s.player.vy == -s.combat.bounce);
+  near(rise(s), kOne);
+}
+
+void a_green_dino_never_hurts_from_the_side() {
+  GameState s = about_to_be_hit();
+  s.entities.slots[0].kind = EnemyKind::GreenDino;
+  CHECK(step(s, 20).player.invulnerable == 0);
+  CHECK(step(about_to_be_hit(), 20).player.invulnerable > 0);  // red does
+}
+
 void knockback_leaves_the_controls_live() {
   const GameState s = step(about_to_be_hit(), 1);
   CHECK(step(s, 12, {.right = true}).player.vx > step(s, 12).player.vx);
@@ -456,6 +471,8 @@ int main() {
   a_dino_underfoot_is_harmless_until_the_player_is_clear();
   only_the_dino_underfoot_is_ignored_while_overlapping();
   a_side_hit_hurts_and_hops_away();
+  landing_on_a_green_dino_does_not_hurt_and_bounces();
+  a_green_dino_never_hurts_from_the_side();
   knockback_leaves_the_controls_live();
   no_second_hit_while_invulnerable();
   bouncing_works_while_invulnerable();
