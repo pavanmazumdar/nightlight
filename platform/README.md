@@ -3,7 +3,7 @@
 Thin shells around `core/` (ADR-0002). Shared, tested headers: `art_lookup.hpp`, `animation.hpp`, `clock.hpp`, `touch.hpp`.
 
 ## ios/
-Swift/SpriteKit app. `App/` is the shell, `Core/` the C bridge to the core and a temporary test level (replaced by World 1-1, #36).
+Swift/SpriteKit app. `App/` is the shell, `Core/` the C bridge to the core. It loads level 1 (`core/levels/level_1.hpp`); after finishing it, relaunch the app to play again.
 
 Open `ios/Nightlight.xcodeproj`, pick an iPhone simulator and Run. Or:
 
