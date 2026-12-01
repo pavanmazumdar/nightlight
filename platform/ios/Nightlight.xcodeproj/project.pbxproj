@@ -1,0 +1,471 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		185F77D7A4E28BD370BE05DA /* Art.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9A05940A67F8A9FBB44FA4 /* Art.swift */; };
+		208798A320E414E55C31828D /* goals.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5E0B0735798E95083FF263B7 /* goals.cpp */; };
+		332584C0E5A2A11606207BCA /* combat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AD20F136FDB854F42E82150A /* combat.cpp */; };
+		54C4956D8CB4D61B0833093E /* level.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 683236E392620B4B6C3F4969 /* level.cpp */; };
+		5AF8657E65DF1827DCCF2519 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE44F121F4E4DCB7416C85C /* GameScene.swift */; };
+		5D36E5235E4702E18CA5C53D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FB8AB494AF091B036DCB327 /* Assets.xcassets */; };
+		5F35458EC43C6879DDB8900C /* checkpoints.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DDAEB820CEDD111B65599853 /* checkpoints.cpp */; };
+		638CEE9287B2B789D657A25F /* update.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CF68780C38BF6D611752BDB4 /* update.cpp */; };
+		6B9F8942721AFD8678AE6EDD /* art in Resources */ = {isa = PBXBuildFile; fileRef = CF854827B4EA73F962DA74DD /* art */; };
+		8EB382182A5AC483F17EDD8C /* nl_shim.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4E78E92BE0784349F50C8E5D /* nl_shim.cpp */; };
+		AEA75853CCC4367AC0BDC137 /* MoveArrows.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB51CAC9FE816A3A33825A68 /* MoveArrows.swift */; };
+		B68EFEC5101FFF8B932D75DE /* LevelNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 392AF5B7926D0BDB19F3984B /* LevelNode.swift */; };
+		B76F9741EB9789634A576D13 /* player.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A7992EFF3E35DDDB06D3C2FB /* player.cpp */; };
+		BB8EDB92B40727FA8F4E368A /* enemies.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5B308334AD0B3CAC30E24E3 /* enemies.cpp */; };
+		BF29F1517B0239608A754871 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0687364AC5CC8F9375900EF /* AppDelegate.swift */; };
+		E1F2E99BF1608C6BCAAAE1D1 /* collision.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B0639D17A49E5907A5014601 /* collision.cpp */; };
+		ED9FE8CBA91B0C9E6542F1A0 /* respawn.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 24A14F82AEAC0CD2849ED8D2 /* respawn.cpp */; };
+		F8863A43C3A66F9C70AE0BD8 /* hazards.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6DF73E9BFF3C1D18FE71F2F5 /* hazards.cpp */; };
+		FA5156405D286773178F70B3 /* camera.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8CFE5B4B72D3DFFCFB4B1CF0 /* camera.cpp */; };
+		FE2453F6971190E516A8EEAF /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4704E2427D7B7CEABA2DF6CC /* Controls.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00B00BC8D0A544F1E40A3401 /* collision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = collision.hpp; sourceTree = "<group>"; };
+		01DEBCFB23980883CEFA9978 /* Nightlight.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nightlight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0E958EAE15750544BEA470E0 /* fixed.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fixed.hpp; sourceTree = "<group>"; };
+		0FB8AB494AF091B036DCB327 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		24A14F82AEAC0CD2849ED8D2 /* respawn.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = respawn.cpp; sourceTree = "<group>"; };
+		2B9A05940A67F8A9FBB44FA4 /* Art.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Art.swift; sourceTree = "<group>"; };
+		2D8701024531EE905FFD3DDD /* update.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = update.hpp; sourceTree = "<group>"; };
+		2FE44F121F4E4DCB7416C85C /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		300DF4512AC74843E137F20F /* input.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = input.hpp; sourceTree = "<group>"; };
+		392AF5B7926D0BDB19F3984B /* LevelNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelNode.swift; sourceTree = "<group>"; };
+		3C8C2719A13154D7341DFEFA /* nl_shim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nl_shim.h; sourceTree = "<group>"; };
+		42776754D8A3DBB1A2045D74 /* health.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = health.hpp; sourceTree = "<group>"; };
+		429F8350E368F9253AFEDFFD /* respawn.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = respawn.hpp; sourceTree = "<group>"; };
+		4704E2427D7B7CEABA2DF6CC /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		4BCDC21741D877E171BA930D /* tilemap.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = tilemap.hpp; sourceTree = "<group>"; };
+		4E78E92BE0784349F50C8E5D /* nl_shim.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nl_shim.cpp; sourceTree = "<group>"; };
+		514DB4A438D0076B3248D680 /* combat_config.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = combat_config.hpp; sourceTree = "<group>"; };
+		5603BF314F7EC6A3A8FC79F8 /* movement_config.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = movement_config.hpp; sourceTree = "<group>"; };
+		5E0B0735798E95083FF263B7 /* goals.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = goals.cpp; sourceTree = "<group>"; };
+		683236E392620B4B6C3F4969 /* level.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = level.cpp; sourceTree = "<group>"; };
+		6DF73E9BFF3C1D18FE71F2F5 /* hazards.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = hazards.cpp; sourceTree = "<group>"; };
+		742AA5B1ED0568BE31513D82 /* test_level.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = test_level.hpp; sourceTree = "<group>"; };
+		7C95D600C535F22687C927DB /* level.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = level.hpp; sourceTree = "<group>"; };
+		8CFE5B4B72D3DFFCFB4B1CF0 /* camera.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = camera.cpp; sourceTree = "<group>"; };
+		8D5C2FE15C1CFDFA3FE93500 /* enemies.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = enemies.hpp; sourceTree = "<group>"; };
+		8F5C1F05351151218D247B98 /* entity_pool.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = entity_pool.hpp; sourceTree = "<group>"; };
+		9FEC08B3EC423439ACA33C98 /* hazards.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = hazards.hpp; sourceTree = "<group>"; };
+		A105B759D2D0205ADD996993 /* game_state.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = game_state.hpp; sourceTree = "<group>"; };
+		A7054CB26F6DD90FF7ED2A53 /* player.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = player.hpp; sourceTree = "<group>"; };
+		A7992EFF3E35DDDB06D3C2FB /* player.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = player.cpp; sourceTree = "<group>"; };
+		AA10B031BC40EF1D787B8738 /* camera.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = camera.hpp; sourceTree = "<group>"; };
+		AD20F136FDB854F42E82150A /* combat.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = combat.cpp; sourceTree = "<group>"; };
+		B0639D17A49E5907A5014601 /* collision.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = collision.cpp; sourceTree = "<group>"; };
+		B0EEC1AB59E2F65D9C3993B3 /* combat.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = combat.hpp; sourceTree = "<group>"; };
+		B5B308334AD0B3CAC30E24E3 /* enemies.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = enemies.cpp; sourceTree = "<group>"; };
+		BABE8298BAE6ACD08868759A /* rng.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = rng.hpp; sourceTree = "<group>"; };
+		C0687364AC5CC8F9375900EF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		CB51CAC9FE816A3A33825A68 /* MoveArrows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveArrows.swift; sourceTree = "<group>"; };
+		CF68780C38BF6D611752BDB4 /* update.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = update.cpp; sourceTree = "<group>"; };
+		CF854827B4EA73F962DA74DD /* art */ = {isa = PBXFileReference; lastKnownFileType = folder; name = art; path = ../../assets/art; sourceTree = SOURCE_ROOT; };
+		DB8A77A04544CF82A766CB7E /* goals.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = goals.hpp; sourceTree = "<group>"; };
+		DC47A11CD9A647D79022F4BA /* Bridging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridging.h; sourceTree = "<group>"; };
+		DDAEB820CEDD111B65599853 /* checkpoints.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = checkpoints.cpp; sourceTree = "<group>"; };
+		DE8FE7C4265311EF5594A856 /* checkpoints.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = checkpoints.hpp; sourceTree = "<group>"; };
+		F8E4E366EC515120476DBC8C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		02FEF78069D0451E87FC31F1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C0687364AC5CC8F9375900EF /* AppDelegate.swift */,
+				2B9A05940A67F8A9FBB44FA4 /* Art.swift */,
+				DC47A11CD9A647D79022F4BA /* Bridging.h */,
+				4704E2427D7B7CEABA2DF6CC /* Controls.swift */,
+				2FE44F121F4E4DCB7416C85C /* GameScene.swift */,
+				F8E4E366EC515120476DBC8C /* Info.plist */,
+				392AF5B7926D0BDB19F3984B /* LevelNode.swift */,
+				CB51CAC9FE816A3A33825A68 /* MoveArrows.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0826F2E7990723AEC723B8EE = {
+			isa = PBXGroup;
+			children = (
+				CF854827B4EA73F962DA74DD /* art */,
+				02FEF78069D0451E87FC31F1 /* App */,
+				7FAAB811C6446B8EA6183E5B /* Core */,
+				4C60709BF3B5E93F9F96CA3E /* core */,
+				ECF23A2C4BA5266E4343932B /* ios */,
+				3A9B3A87F9A1E4F7B3B9EEDF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3A9B3A87F9A1E4F7B3B9EEDF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				01DEBCFB23980883CEFA9978 /* Nightlight.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4C60709BF3B5E93F9F96CA3E /* core */ = {
+			isa = PBXGroup;
+			children = (
+				8CFE5B4B72D3DFFCFB4B1CF0 /* camera.cpp */,
+				AA10B031BC40EF1D787B8738 /* camera.hpp */,
+				DDAEB820CEDD111B65599853 /* checkpoints.cpp */,
+				DE8FE7C4265311EF5594A856 /* checkpoints.hpp */,
+				B0639D17A49E5907A5014601 /* collision.cpp */,
+				00B00BC8D0A544F1E40A3401 /* collision.hpp */,
+				514DB4A438D0076B3248D680 /* combat_config.hpp */,
+				AD20F136FDB854F42E82150A /* combat.cpp */,
+				B0EEC1AB59E2F65D9C3993B3 /* combat.hpp */,
+				B5B308334AD0B3CAC30E24E3 /* enemies.cpp */,
+				8D5C2FE15C1CFDFA3FE93500 /* enemies.hpp */,
+				8F5C1F05351151218D247B98 /* entity_pool.hpp */,
+				0E958EAE15750544BEA470E0 /* fixed.hpp */,
+				A105B759D2D0205ADD996993 /* game_state.hpp */,
+				5E0B0735798E95083FF263B7 /* goals.cpp */,
+				DB8A77A04544CF82A766CB7E /* goals.hpp */,
+				6DF73E9BFF3C1D18FE71F2F5 /* hazards.cpp */,
+				9FEC08B3EC423439ACA33C98 /* hazards.hpp */,
+				42776754D8A3DBB1A2045D74 /* health.hpp */,
+				300DF4512AC74843E137F20F /* input.hpp */,
+				683236E392620B4B6C3F4969 /* level.cpp */,
+				7C95D600C535F22687C927DB /* level.hpp */,
+				5603BF314F7EC6A3A8FC79F8 /* movement_config.hpp */,
+				A7992EFF3E35DDDB06D3C2FB /* player.cpp */,
+				A7054CB26F6DD90FF7ED2A53 /* player.hpp */,
+				24A14F82AEAC0CD2849ED8D2 /* respawn.cpp */,
+				429F8350E368F9253AFEDFFD /* respawn.hpp */,
+				BABE8298BAE6ACD08868759A /* rng.hpp */,
+				4BCDC21741D877E171BA930D /* tilemap.hpp */,
+				CF68780C38BF6D611752BDB4 /* update.cpp */,
+				2D8701024531EE905FFD3DDD /* update.hpp */,
+			);
+			name = core;
+			path = ../../core;
+			sourceTree = "<group>";
+		};
+		7FAAB811C6446B8EA6183E5B /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				4E78E92BE0784349F50C8E5D /* nl_shim.cpp */,
+				742AA5B1ED0568BE31513D82 /* test_level.hpp */,
+				B8D70BEF22DAFD8550F70884 /* include */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		B8D70BEF22DAFD8550F70884 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				3C8C2719A13154D7341DFEFA /* nl_shim.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		ECF23A2C4BA5266E4343932B /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				0FB8AB494AF091B036DCB327 /* Assets.xcassets */,
+			);
+			name = ios;
+			path = ../../assets/art/ai/ios;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		576B9EC58FDF542374343308 /* Nightlight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29FA0A69818CDB8BA72F0473 /* Build configuration list for PBXNativeTarget "Nightlight" */;
+			buildPhases = (
+				12DA2185F034B5F7AADD99E9 /* Sources */,
+				2EF3A3E49EC27670EAFA53D6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Nightlight;
+			packageProductDependencies = (
+			);
+			productName = Nightlight;
+			productReference = 01DEBCFB23980883CEFA9978 /* Nightlight.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F059C16FF4FF8F142C3C29D7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 4DC6A7D5EC00B937B3D31B55 /* Build configuration list for PBXProject "Nightlight" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0826F2E7990723AEC723B8EE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3A9B3A87F9A1E4F7B3B9EEDF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				576B9EC58FDF542374343308 /* Nightlight */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2EF3A3E49EC27670EAFA53D6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D36E5235E4702E18CA5C53D /* Assets.xcassets in Resources */,
+				6B9F8942721AFD8678AE6EDD /* art in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		12DA2185F034B5F7AADD99E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF29F1517B0239608A754871 /* AppDelegate.swift in Sources */,
+				185F77D7A4E28BD370BE05DA /* Art.swift in Sources */,
+				FE2453F6971190E516A8EEAF /* Controls.swift in Sources */,
+				5AF8657E65DF1827DCCF2519 /* GameScene.swift in Sources */,
+				B68EFEC5101FFF8B932D75DE /* LevelNode.swift in Sources */,
+				AEA75853CCC4367AC0BDC137 /* MoveArrows.swift in Sources */,
+				FA5156405D286773178F70B3 /* camera.cpp in Sources */,
+				5F35458EC43C6879DDB8900C /* checkpoints.cpp in Sources */,
+				E1F2E99BF1608C6BCAAAE1D1 /* collision.cpp in Sources */,
+				332584C0E5A2A11606207BCA /* combat.cpp in Sources */,
+				BB8EDB92B40727FA8F4E368A /* enemies.cpp in Sources */,
+				208798A320E414E55C31828D /* goals.cpp in Sources */,
+				F8863A43C3A66F9C70AE0BD8 /* hazards.cpp in Sources */,
+				54C4956D8CB4D61B0833093E /* level.cpp in Sources */,
+				8EB382182A5AC483F17EDD8C /* nl_shim.cpp in Sources */,
+				B76F9741EB9789634A576D13 /* player.cpp in Sources */,
+				ED9FE8CBA91B0C9E6542F1A0 /* respawn.cpp in Sources */,
+				638CEE9287B2B789D657A25F /* update.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3BE0702C87818643E047A409 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APP_DISPLAY_NAME = Chrononaut;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../core",
+					"$(SRCROOT)/..",
+					"$(SRCROOT)/Core/include",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pavanmazumdar.nightlight;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = App/Bridging.h;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BE2AC6404589AAD9940CA9DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F2ABCD4BABA602FD23181A26 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APP_DISPLAY_NAME = Chrononaut;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../core",
+					"$(SRCROOT)/..",
+					"$(SRCROOT)/Core/include",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pavanmazumdar.nightlight;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = App/Bridging.h;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FD3BA2B06DC5D5EB2FAB7396 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		29FA0A69818CDB8BA72F0473 /* Build configuration list for PBXNativeTarget "Nightlight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2ABCD4BABA602FD23181A26 /* Debug */,
+				3BE0702C87818643E047A409 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4DC6A7D5EC00B937B3D31B55 /* Build configuration list for PBXProject "Nightlight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD3BA2B06DC5D5EB2FAB7396 /* Debug */,
+				BE2AC6404589AAD9940CA9DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F059C16FF4FF8F142C3C29D7 /* Project object */;
+}

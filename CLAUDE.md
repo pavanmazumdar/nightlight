@@ -33,7 +33,7 @@ Never take a creative decision without asking the author first. This covers game
 Low-contrast default palette with a high-contrast option; no flashing or strobing; no sudden loud sounds;
 pause and resume anywhere; stakes without frustration (lives, checkpoints, some levels with no danger); no ads, monetization or engagement tricks.
 Levels target 10-20 minutes and can be exited at any time.
-Input: core takes 4 directions + A/B/X/Y. iOS has no on-screen buttons (max 4 gestures, plus controller support); handheld uses physical buttons.
+Input: core takes 4 directions + A/B/X/Y. iOS has no on-screen buttons except two movement arrows that appear under the thumb on the left half and fade after release (max 4 gestures, plus controller support); handheld uses physical buttons.
 Story, narrative and music come from the author only: never invent story content; brainstorm options only when asked.
 Art: the author draws identity art (characters, enemies, bosses, per-world tilesets and backgrounds, the time machine, artifacts). Once the author has drawn the original of a character, enemy or boss, agents may derive its other animation frames (idle, run, jump, attack, sleep...) from it, in the same style, by script (`tools/`). Stock and prop art (crates, rocks, bushes, signs, coins, UI icons) may be AI-generated. After asking the author, agents may also make placeholders and tool-generated filler (recolors, parallax shapes). All agent-made and AI-generated art lives in `assets/art/ai/`, always labeled; the author's replaces it from `assets/art/original/` by file name. Nothing ships without author approval.
 

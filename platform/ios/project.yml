@@ -1,0 +1,30 @@
+# Regenerate after adding or removing source files: xcodegen generate
+name: Nightlight
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Nightlight:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Core
+      - path: ../../assets/art/ai/ios/Assets.xcassets
+      - path: ../../core
+        excludes: ["CMakeLists.txt"]
+      - path: ../../assets/art
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        APP_DISPLAY_NAME: Chrononaut  # the name shown to players
+        PRODUCT_BUNDLE_IDENTIFIER: com.pavanmazumdar.nightlight
+        INFOPLIST_FILE: App/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridging.h
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/../../core", "$(SRCROOT)/..", "$(SRCROOT)/Core/include"]
+        CLANG_CXX_LANGUAGE_STANDARD: c++20
+        GCC_TREAT_WARNINGS_AS_ERRORS: YES
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: YES

@@ -28,7 +28,7 @@ Nightlight is a 2D puzzle-platformer combining Dangerous Dave (collect and exit)
 ## Input
 - The core takes 4 directions and buttons A, B, X, Y: jump, attack, interact, and one spare.
 - Handheld: physical controls map directly.
-- iOS: no on-screen buttons. Swipe up jumps, tap attacks, and tap interacts when something is in range. Movement by touching the left side of the screen is the candidate to prototype. Controller support too.
+- iOS: no on-screen buttons except two movement arrows, which appear under the thumb on the left half and fade after release; tap or hold one to move. On the right half, swipe up jumps, tap attacks, and tap interacts when something is in range. Controller support too.
 
 ## Look and sound
 - Pixel art with a light pastel palette (tentative). Each world has its own palette; the Jurassic uses a peach dusk palette.
