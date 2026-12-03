@@ -66,10 +66,27 @@ void the_recorded_run_takes_every_coin_and_completes_the_level() {
   CHECK(end.health.points == start.health.points);
 }
 
-void room_3_cannot_be_finished_without_the_dino() {
+// Takes out the dino of one room: `room` is 1 for room 2, 2 for room 3.
+GameState without_dino_of_room(int room) {
   GameState state = level_1_start();
-  state.entities = {};
-  CHECK(!replay(state, level_1_log()).goals.complete);
+  int removed = 0;
+  for (int i = 0; i < EntityPool::kCapacity; ++i) {
+    const Entity& e = state.entities.slots[static_cast<std::size_t>(i)];
+    if (e.active && e.box.x.floor() / TileMap::kRoomSize == room) {
+      state.entities.despawn(i);
+      ++removed;
+    }
+  }
+  CHECK(removed == 1);
+  return state;
+}
+
+void room_2_does_not_need_its_dino() {
+  CHECK(replay(without_dino_of_room(1), level_1_log()).goals.complete);
+}
+
+void room_3_cannot_be_finished_without_its_dino() {
+  CHECK(!replay(without_dino_of_room(2), level_1_log()).goals.complete);
 }
 
 }  // namespace
@@ -77,5 +94,6 @@ void room_3_cannot_be_finished_without_the_dino() {
 int main() {
   level_1_loads_with_coins_checkpoints_and_dinos_only_after_room_1();
   the_recorded_run_takes_every_coin_and_completes_the_level();
-  room_3_cannot_be_finished_without_the_dino();
+  room_2_does_not_need_its_dino();
+  room_3_cannot_be_finished_without_its_dino();
 }
