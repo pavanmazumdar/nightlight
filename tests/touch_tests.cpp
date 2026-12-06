@@ -179,7 +179,7 @@ void the_left_thumb_does_not_move_the_right_swipes_start() {
   t.moved(2, 640, 280);           // short swipe: 20 up
   CHECK(t.take() == Input{});
   t.moved(2, 640, 265);           // 35 up, 45 degrees right
-  CHECK((t.take() == Input{.right = true, .a = true}) || (t.take() == Input{}));
+  CHECK((t.take() == Input{.right = true, .a = true}));
 }
 
 void the_pair_stays_a_second_after_release() {
