@@ -203,6 +203,16 @@ GameState about_to_be_hit() {
   return s;
 }
 
+void a_stunned_dino_without_support_still_falls() {
+  GameState s = standing();
+  add_dino(s, n(3), n(2));
+  s.entities.slots[0].stunned = 30;
+  s.entities.slots[0].on_ground = false;
+  s.player.box.x = n(10);
+  s = step(s, 5);
+  CHECK(dino(s).box.y > n(2) && dino(s).stunned == 30);
+}
+
 void a_stomped_red_dino_is_harmless_while_paused() {
   for (const int stunned : {10, 0}) {
     GameState s = about_to_be_hit();
@@ -363,6 +373,7 @@ int main() {
   bounce_leaves_the_dino_alone_and_rises_five_tiles();
   a_press_makes_no_difference_to_the_bounce();
   a_stomped_dino_stands_still_then_patrols_again();
+  a_stunned_dino_without_support_still_falls();
   a_stomped_red_dino_is_harmless_while_paused();
   a_bounce_on_the_landing_tick_counts();
   a_dino_underfoot_is_harmless_until_the_player_is_clear();
