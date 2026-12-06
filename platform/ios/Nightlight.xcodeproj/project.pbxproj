@@ -32,7 +32,7 @@
 
 /* Begin PBXFileReference section */
 		00B00BC8D0A544F1E40A3401 /* collision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = collision.hpp; sourceTree = "<group>"; };
-		01DEBCFB23980883CEFA9978 /* Nightlight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nightlight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		01DEBCFB23980883CEFA9978 /* Nightlight.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nightlight.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0E958EAE15750544BEA470E0 /* fixed.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fixed.hpp; sourceTree = "<group>"; };
 		0FB8AB494AF091B036DCB327 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0FD5A8EEF2B77C8866A9A39C /* nl_level.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = nl_level.hpp; sourceTree = "<group>"; };
@@ -223,6 +223,8 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = 4DC6A7D5EC00B937B3D31B55 /* Build configuration list for PBXProject "Nightlight" */;
 			developmentRegion = en;
@@ -292,7 +294,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = C46JHHCSX8;
 				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../../core",
@@ -376,7 +377,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = C46JHHCSX8;
 				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../../core",

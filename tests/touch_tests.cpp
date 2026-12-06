@@ -106,6 +106,7 @@ void two_thumbs_jump_while_the_left_thumb_steers() {
 }
 void a_diagonal_flick_steers_until_landing() {
   TouchControls t;
+  t.set_grounded(true);
   t.began(1, 600, 300, kWidth);  // right half, 45 degrees to the right
   t.moved(1, 635, 265);
   t.ended(1);
@@ -118,7 +119,8 @@ void a_diagonal_flick_steers_until_landing() {
   t.set_grounded(true);
   CHECK(t.take() == Input{});
 
-  TouchControls u;  // left half, up-left; arrows win over the lean
+  TouchControls u;
+  u.set_grounded(true);  // left half, up-left; arrows win over the lean
   u.began(1, 100, 300, kWidth);
   u.moved(1, 70, 265);
   u.ended(1);
@@ -130,7 +132,8 @@ void a_diagonal_flick_steers_until_landing() {
   CHECK((u.take() == Input{.right = true}));
   u.ended(2);
 
-  TouchControls v;  // nearly straight up: no lean
+  TouchControls v;
+  v.set_grounded(true);  // nearly straight up: no lean
   v.began(1, 600, 300, kWidth);
   v.moved(1, 612, 265);
   v.set_grounded(true);
@@ -141,6 +144,7 @@ void a_diagonal_flick_steers_until_landing() {
 
 void a_lean_that_never_lands_ends() {
   TouchControls t;
+  t.set_grounded(true);
   t.began(1, 600, 300, kWidth);
   t.moved(1, 640, 265);
   t.ended(1);
@@ -153,8 +157,9 @@ void a_lean_that_never_lands_ends() {
   CHECK(n == TouchControls::kLeanMaxTicks);
 }
 
-void a_lean_ends_if_the_jump_never_happens() {
+void a_lean_ends_if_the_hero_stays_on_the_ground() {
   TouchControls t;
+  t.set_grounded(true);
   t.began(1, 600, 300, kWidth);
   t.moved(1, 640, 265);
   t.ended(1);
@@ -163,11 +168,12 @@ void a_lean_ends_if_the_jump_never_happens() {
     t.set_grounded(true);
     n += t.take().right ? 1 : 0;
   }
-  CHECK(n <= TouchControls::kLeanStartTicks);
+  CHECK(n == TouchControls::kLeanStartTicks);
 }
 
 void a_new_touch_drops_the_old_step() {
   TouchControls t;
+  t.set_grounded(true);
   t.began(1, 100, 200, kWidth);
   t.moved(1, 60, 200);
   t.take();
@@ -181,12 +187,23 @@ void a_new_touch_drops_the_old_step() {
 
 void the_left_thumb_does_not_move_the_right_swipes_start() {
   TouchControls t;
+  t.set_grounded(true);
   t.began(2, 600, 300, kWidth);
   t.began(1, 100, 100, kWidth);   // left thumb lands higher up
   t.moved(2, 640, 280);           // short swipe: 20 up
   CHECK(t.take() == Input{});
   t.moved(2, 640, 265);           // 35 up, 45 degrees right
   CHECK((t.take() == Input{.right = true, .a = true}));
+}
+
+void a_diagonal_flick_in_the_air_does_not_lean() {
+  TouchControls t;
+  t.set_grounded(false);
+  t.began(1, 600, 300, kWidth);
+  t.moved(1, 640, 265);
+  CHECK((t.take() == Input{.a = true}));
+  t.set_grounded(false);
+  CHECK(t.take() == Input{});
 }
 
 void the_pair_stays_a_second_after_release() {
@@ -243,7 +260,8 @@ int main() {
   two_thumbs_jump_while_the_left_thumb_steers();
   a_diagonal_flick_steers_until_landing();
   a_lean_that_never_lands_ends();
-  a_lean_ends_if_the_jump_never_happens();
+  a_lean_ends_if_the_hero_stays_on_the_ground();
+  a_diagonal_flick_in_the_air_does_not_lean();
   a_new_touch_drops_the_old_step();
   the_left_thumb_does_not_move_the_right_swipes_start();
   the_pair_stays_a_second_after_release();

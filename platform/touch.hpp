@@ -85,6 +85,7 @@ class TouchControls {
 
   // Tell it each tick, before take(), whether the hero stands on the ground.
   constexpr void set_grounded(bool grounded) {
+    grounded_ = grounded;
     if (lean_ == 0) return;
     if (!grounded) airborne_ = true;
     ++lean_ticks_;
@@ -119,7 +120,7 @@ class TouchControls {
   // A flick more than 30 degrees off vertical also steers until landing.
   constexpr void jump(float dx, float dy) {
     jump_ = true;
-    lean_ = 3 * dx * dx > dy * dy ? (dx > 0 ? 1 : -1) : 0;
+    lean_ = grounded_ && 3 * dx * dx > dy * dy ? (dx > 0 ? 1 : -1) : 0;  // not when the jump cannot happen
     airborne_ = false;
     lean_ticks_ = 0;
   }
@@ -140,7 +141,7 @@ class TouchControls {
   float start_x_ = 0, start_y_ = 0;
   float move_x_ = 0, move_y_ = 0;
   int lean_ = 0, lean_ticks_ = 0;
-  bool airborne_ = false;
+  bool airborne_ = false, grounded_ = false;
   bool action_ = false, swiped_ = false, strayed_ = false;
   bool jump_ = false, attack_ = false;
 };
