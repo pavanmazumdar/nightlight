@@ -3,7 +3,7 @@
 #include "input.hpp"
 
 // Touch controls. Left half of the screen: a left/right pair appears where the thumb lands; tap or
-// hold either side of it to move: a tap steps about half a tile (kStepTicks); a hold keeps moving and reaches full speed.
+// hold either side of it to move: a tap steps about 0.45 tile (kStepTicks); a hold keeps moving and reaches full speed.
 // A quick flick up jumps (A) on either half; on the right half any swipe up does, and a tap
 // attacks (B).
 // Distances are in screen points, y downwards.
