@@ -53,6 +53,15 @@ void a_tap_steps_and_a_hold_runs() {
   CHECK(count(v, 10, Input{.left = true}) == 2);
 }
 
+void a_hold_inside_the_gap_moves_one_step() {
+  TouchControls t;  // released at 0.1 s, between the step and the run: the same step as a tap
+  t.began(1, 100, 200, kWidth);
+  t.moved(1, 140, 200);
+  CHECK(count(t, 6, Input{.right = true}) == TouchControls::kStepTicks);
+  t.ended(1);
+  CHECK(count(t, 10, Input{.right = true}) == 0);
+}
+
 void a_tap_away_from_the_pair_moves_it() {
   TouchControls t;
   t.began(1, 100, 200, kWidth);
@@ -229,6 +238,7 @@ void both_thumbs_work_together_and_clear_releases() {
 int main() {
   the_pair_appears_under_the_thumb();
   a_tap_steps_and_a_hold_runs();
+  a_hold_inside_the_gap_moves_one_step();
   a_tap_away_from_the_pair_moves_it();
   a_quick_flick_up_jumps_from_the_left_half();
   a_slow_drag_up_on_the_left_half_does_not_jump();
