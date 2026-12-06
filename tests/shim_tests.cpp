@@ -11,8 +11,8 @@ constexpr uint8_t kLeft = 1 << 2, kRight = 1 << 3, kA = 1 << 4;
 
 void the_app_starts_on_level_1() {
   nl_start();
-  CHECK(nl_width() == 16 && nl_height() == 16);
-  CHECK(nl_coin_count() == 9);
+  CHECK(nl_width() == 48 && nl_height() == 16);
+  CHECK(nl_coin_count() == 18);
 }
 
 void starts_on_the_test_level() {
