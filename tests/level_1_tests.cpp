@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -89,6 +90,31 @@ void room_3_cannot_be_finished_without_its_dino() {
   CHECK(!replay(without_dino_of_room(2), level_1_log()).goals.complete);
 }
 
+// How far a straight-up jump rises from standing in column `col` of `row` (room 1), in raw Fixed.
+std::int32_t straight_up_rise(int col, int row) {
+  GameState state = level_1_start();
+  Box& box = state.player.box;
+  box.x = Fixed::from_raw(col * 65536 + 8192);
+  box.y = Fixed::from_raw((row + 1) * 65536 - box.h.raw());
+  for (int i = 0; i < 5; ++i) update(state, {});
+  const std::int32_t floor_y = box.y.raw();
+  std::int32_t top = floor_y;
+  update(state, {.a = true});
+  for (int i = 0; i < 90; ++i) {
+    update(state, {});
+    if (box.y.raw() < top) top = box.y.raw();
+  }
+  return floor_y - top;
+}
+
+// The takeoffs of the three climbs in room 1 have room for a full jump (3.2 tiles).
+void room_1_climbs_have_headroom_for_a_straight_up_jump() {
+  constexpr std::int32_t kFullJump = 3 * 65536 + 13107;
+  for (int col = 7; col <= 11; ++col) CHECK(straight_up_rise(col, 13) >= kFullJump);  // bottom pocket
+  CHECK(straight_up_rise(6, 10) >= kFullJump);                                         // rest ledge
+  for (int col = 9; col <= 11; ++col) CHECK(straight_up_rise(col, 7) >= kFullJump);   // upper ledge
+}
+
 }  // namespace
 
 int main() {
@@ -96,4 +122,5 @@ int main() {
   the_recorded_run_takes_every_coin_and_completes_the_level();
   room_2_does_not_need_its_dino();
   room_3_cannot_be_finished_without_its_dino();
+  room_1_climbs_have_headroom_for_a_straight_up_jump();
 }
