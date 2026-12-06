@@ -47,6 +47,10 @@ void step_small_dino(Entity& e, const MovementConfig& cfg, const TileMap& map) {
   if (r.hits.up || r.hits.down) e.vy = Fixed();
   if (!e.on_ground) return;  // falls straight down
   e.drift = 0;
+  if (e.stunned > 0) {
+    --e.stunned;
+    return;
+  }
   patrol(e, map);
 }
 

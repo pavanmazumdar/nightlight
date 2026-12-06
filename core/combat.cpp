@@ -1,7 +1,5 @@
 #include "combat.hpp"
 
-#include "bounce_boost.hpp"
-
 namespace nightlight {
 
 namespace {
@@ -48,7 +46,6 @@ void hurt(Player& player, const Box& source, const CombatConfig& cfg) noexcept {
   player.invulnerable = cfg.invulnerable_ticks;
   player.on_ground = false;
   player.coyote = 0;  // no jumping from mid-air
-  player.boost_ticks = 0;
 }
 
 bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_before,
@@ -74,10 +71,12 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
     const Contact c = classify_contact(p, {e.box, e.box.x - before.x, e.box.y - before.y});
     if (c == Contact::Bounce) {
       e.underfoot = true;
+      e.stunned = cfg.stomp_pause_ticks;
+      e.drift = 0;
       bounced = true;
     } else if (!e.bouncing && c == Contact::FromAbove) {
       hop_off(e, p.box, cfg);
-    } else if (!e.bouncing && c == Contact::Side && e.kind == EnemyKind::RedDino) {
+    } else if (!e.bouncing && c == Contact::Side && e.stunned == 0 && e.kind == EnemyKind::RedDino) {
       hitter = &e;
     }
   }
@@ -86,7 +85,9 @@ bool resolve_contacts(Player& player, EntityPool& enemies, const Box& player_bef
   if (hit) {  // takes precedence over a bounce
     hurt(player, hitter->box, cfg);
   } else if (bounced) {
-    start_bounce(player, cfg);
+    player.vy = -cfg.bounce;
+    player.on_ground = false;
+    player.coyote = 0;
   }
   return hit;
 }

@@ -23,6 +23,7 @@ void starts_on_the_test_level() {
   CHECK(nl_checkpoint_count() == 1 && !nl_checkpoint(0).active && nl_checkpoint(0).box.h == 2.0f);
   CHECK(nl_tile(39, 12) == NLTileFloorSpike && nl_tile(43, 14) == NLTilePitSpike);
   CHECK(nl_enemy(0).active && nl_enemy(1).active && !nl_enemy(2).active);
+  CHECK(nl_enemy(0).stomp == 0.0f);
   CHECK(nl_camera().w == 20.0f && nl_camera().h == 11.25f);
   CHECK(!nl_complete());
 }

@@ -7,10 +7,8 @@ namespace nightlight {
 // Bounce and contact numbers. Units: tiles and ticks (60/s). Upward speeds assume
 // MovementConfig::gravity.
 struct CombatConfig {
-  Fixed bounce = Fixed::from_raw(13765);  // rises 1 tile
-  Fixed double_bounce = Fixed::from_raw(29971);  // rises 5 tiles
-  int double_window_before = 6;  // ticks a jump press counts before landing on a dino
-  int double_window_after = 6;   // and after
+  Fixed bounce = Fixed::from_raw(29971);  // off a dino: rises 5 tiles
+  int stomp_pause_ticks = 30;             // a stomped dino stands still this long (0.5 s)
   Fixed knockback_vy = Fixed::from_raw(9926);   // rises half a tile
   Fixed knockback_vx = Fixed::from_raw(13314);  // carries 1 tile with no direction held
   Fixed dino_hop_vy = Fixed::from_raw(9926);    // rises half a tile

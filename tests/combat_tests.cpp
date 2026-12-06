@@ -3,7 +3,6 @@
 #include <vector>
 
 #include "check.hpp"
-#include "bounce_boost.hpp"
 #include "combat.hpp"
 #include "replay.hpp"
 
@@ -112,7 +111,7 @@ GameState step(GameState s, int ticks, Input in = {}) {
 Fixed rise(GameState s) {
   const Fixed start = s.player.box.y;
   Fixed top = start;
-  for (int i = 0; i < 40; ++i) {
+  for (int i = 0; i < 80; ++i) {
     update(s, {});
     if (s.player.box.y < top) top = s.player.box.y;
   }
@@ -123,18 +122,39 @@ void near(Fixed actual, int expected) {
   CHECK(actual.raw() > expected - 1000 && actual.raw() < expected + 1000);
 }
 
-void bounce_leaves_the_dino_alone_and_rises_one_tile() {
+void bounce_leaves_the_dino_alone_and_rises_five_tiles() {
   const GameState s = step(above_dino(), 1);
   CHECK(dino(s).active && dino(s).underfoot);
   CHECK(s.player.vy == -s.combat.bounce);
   CHECK(s.player.invulnerable == 0 && !s.player.on_ground && s.player.coyote == 0);
-  near(rise(s), kOne);
+  near(rise(s), 5 * kOne);
 }
 
-void a_bounced_dino_keeps_patrolling() {
-  const GameState s = step(above_dino(), 1);
-  const Fixed x = dino(s).box.x;
-  CHECK(dino(step(s, 20)).box.x != x);
+void a_press_makes_no_difference_to_the_bounce() {
+  for (const int press_tick : {0, 1}) {
+    GameState s = above_dino();
+    update(s, {.a = press_tick == 0});
+    CHECK(dino(s).underfoot && s.player.vy == -s.combat.bounce);
+    near(rise(s), 5 * kOne);
+  }
+}
+
+void a_stomped_dino_stands_still_then_patrols_again() {
+  for (const EnemyKind kind : {EnemyKind::GreenDino, EnemyKind::RedDino}) {
+    GameState s = above_dino();
+    s.entities.slots[0].kind = kind;
+    s = step(s, 1);
+    const int pause = s.combat.stomp_pause_ticks;
+    CHECK(pause == 30 && dino(s).stunned == pause);
+    const Fixed x = dino(s).box.x;
+    for (int i = 0; i < pause; ++i) {
+      update(s, {});
+      CHECK(dino(s).box.x == x);
+    }
+    CHECK(dino(s).stunned == 0);
+    update(s, {});
+    CHECK(dino(s).box.x != x);
+  }
 }
 
 void a_bounce_on_the_landing_tick_counts() {
@@ -183,6 +203,26 @@ GameState about_to_be_hit() {
   return s;
 }
 
+void a_stunned_dino_without_support_still_falls() {
+  GameState s = standing();
+  add_dino(s, n(3), n(2));
+  s.entities.slots[0].stunned = 30;
+  s.entities.slots[0].on_ground = false;
+  s.player.box.x = n(10);
+  s = step(s, 5);
+  CHECK(dino(s).box.y > n(2) && dino(s).stunned == 30);
+}
+
+void a_stomped_red_dino_is_harmless_while_paused() {
+  for (const int stunned : {10, 0}) {
+    GameState s = about_to_be_hit();
+    s.entities.slots[0].kind = EnemyKind::RedDino;
+    s.entities.slots[0].stunned = stunned;
+    update(s, {});
+    CHECK((s.player.invulnerable > 0) == (stunned == 0));
+  }
+}
+
 void a_side_hit_hurts_and_hops_away() {
   const GameState s = step(about_to_be_hit(), 1);
   CHECK(s.player.invulnerable == s.combat.invulnerable_ticks);
@@ -198,7 +238,7 @@ void landing_on_a_green_dino_does_not_hurt_and_bounces() {
   s.entities.slots[0].kind = EnemyKind::GreenDino;
   s = step(s, 1);
   CHECK(s.player.invulnerable == 0 && s.player.vy == -s.combat.bounce);
-  near(rise(s), kOne);
+  near(rise(s), 5 * kOne);
 }
 
 void a_green_dino_never_hurts_from_the_side() {
@@ -321,141 +361,6 @@ void replay_with_bounces_and_hits_is_deterministic() {
   CHECK(replay(s, inputs) == probe);
 }
 
-// Falls onto the floor dino from 4 tiles up, pressing jump `rel` ticks from the bounce tick
-// (negative = before). Returns how far above where the bounce began the player gets.
-Fixed rise_pressing_at(int rel) {
-  GameState s = above_dino();
-  s.player.box.y = kDinoY - s.player.box.h - n(4);
-  GameState probe = s;
-  int bounce_tick = 0;
-  while (!dino(probe).underfoot && bounce_tick < 200) update(probe, {}), ++bounce_tick;
-  CHECK(bounce_tick < 200);
-  const int press_tick = bounce_tick + rel;
-  Fixed top, start;
-  for (int t = 1; t < bounce_tick + 40; ++t) {
-    update(s, {.a = t == press_tick});
-    if (t == bounce_tick) top = start = s.player.box.y;
-    if (t >= bounce_tick && s.player.box.y < top) top = s.player.box.y;
-  }
-  return start - top;
-}
-
-void a_jump_press_inside_the_window_doubles_the_bounce() {
-  const int before = CombatConfig{}.double_window_before, after = CombatConfig{}.double_window_after;
-  for (const int rel : {-before, -1, 0, 1, after}) near(rise_pressing_at(rel), 5 * kOne);
-}
-
-void a_jump_press_outside_the_window_gives_the_normal_bounce() {
-  const int before = CombatConfig{}.double_window_before, after = CombatConfig{}.double_window_after;
-  for (const int rel : {-before - 1, -before - 5, after + 1, after + 5}) near(rise_pressing_at(rel), kOne);
-}
-
-void no_press_gives_the_normal_bounce() {
-  near(rise_pressing_at(1000), kOne);
-}
-
-void jump_in_mid_air_away_from_a_dino_does_nothing() {
-  GameState s = standing();
-  s.player.box.y = s.player.box.y - n(3);
-  s.player.on_ground = false;
-  GameState quiet = s;
-  for (int i = 0; i < 10; ++i) {
-    update(s, {.a = i % 2 == 0});
-    update(quiet, {});
-    CHECK(s.player.vy == quiet.player.vy && s.player.boost_ticks == 0 && s.player.coyote == 0);
-  }
-}
-
-void a_hit_in_the_after_window_cancels_the_boost() {
-  const int b = 1;  // above_dino() bounces on its first tick
-  auto run = [&](bool press) {
-    GameState s = above_dino();
-    for (int t = 1; t <= b + 4; ++t) {
-      if (t == b + 2) {  // a dino beside the player's body: a side hit
-        add_dino(s, s.player.box.x + s.player.box.w - raw(100), s.player.box.y + s.player.box.h - raw(40000));
-        s.entities.slots[1].on_ground = false;
-      }
-      update(s, {.a = press && t == b + 4});
-      if (t == b + 2) CHECK(s.player.invulnerable > 0 && s.player.boost_ticks == 0);
-    }
-    return s;
-  };
-  CHECK(run(true).player.vy == run(false).player.vy);
-}
-
-void a_hit_on_the_bounce_tick_gives_no_double_height() {
-  GameState s = above_dino();
-  s.player.vy = raw(20000);
-  add_dino(s, s.player.box.x + s.player.box.w - raw(100), s.player.box.y + s.player.box.h - raw(40000));
-  s.entities.slots[1].on_ground = false;
-  update(s, {.a = true});
-  CHECK(dino(s, 0).underfoot && s.player.invulnerable == s.combat.invulnerable_ticks);
-  CHECK(s.player.vy == -s.combat.knockback_vy && s.player.boost_ticks == 0);
-}
-
-void one_press_doubles_only_one_bounce() {
-  const CombatConfig cfg;
-  Player p;
-  p.press_age = 2;
-  start_bounce(p, cfg);  // dino A: doubled
-  CHECK(p.vy == -cfg.double_bounce);
-  start_bounce(p, cfg);  // dino B a few ticks later, same press: normal
-  CHECK(p.vy == -cfg.bounce);
-
-  Player late;           // a press after a normal bounce also counts once
-  start_bounce(late, cfg);
-  late.press_age = 0;
-  step_bounce_boost(late, MovementConfig{}, cfg);
-  CHECK(late.vy < -cfg.bounce);
-  start_bounce(late, cfg);
-  CHECK(late.vy == -cfg.bounce);
-}
-
-void a_real_press_doubles_the_first_of_two_dino_bounces() {
-  GameState s = above_dino();
-  s.player.box.y = kDinoY - s.player.box.h - n(4);
-  GameState probe = s;
-  int bounce_tick = 0;
-  while (!dino(probe).underfoot && bounce_tick < 200) update(probe, {}), ++bounce_tick;
-  CHECK(bounce_tick < 200);
-  const Input right{.right = true};
-  for (int t = 1; t < bounce_tick - 2; ++t) update(s, {});
-  update(s, {.a = true});  // the press, 2 ticks before landing
-  update(s, {});
-  update(s, {});
-  CHECK(dino(s).underfoot && s.player.vy == -s.combat.double_bounce);
-
-  // Run on to the top of the arc, then put a second dino where the player comes down.
-  while (s.player.vy < Fixed()) update(s, right);
-  GameState landing = s;
-  while (landing.player.box.y + landing.player.box.h < n(kFloorRow) - kDinoSize) update(landing, right);
-  add_dino(s, landing.player.box.x, kDinoY);
-  s.entities.slots[1].facing = Facing::Right;
-  int second = -1;
-  for (int i = 0; i < 60 && second < 0; ++i) {
-    update(s, right);
-    if (dino(s, 1).underfoot) second = i;
-  }
-  CHECK(second >= 0 && s.player.vy == -s.combat.bounce);
-}
-
-void a_recorded_input_log_replays_identically_with_double_bounces() {
-  GameState s = above_dino();
-  s.player.box.y = kDinoY - s.player.box.h - n(4);
-  std::vector<Input> inputs;
-  for (int i = 0; i < 400; ++i) inputs.push_back({.a = i % 40 == 17 || i % 40 == 24});
-  GameState probe = s;
-  Fixed top = probe.player.box.y;
-  for (const Input& in : inputs) {
-    update(probe, in);
-    if (probe.player.box.y < top) top = probe.player.box.y;
-  }
-  CHECK(kDinoY - s.player.box.h - top > n(4) + raw(kOne / 2));  // the first bounce was doubled (5 tiles)
-  CHECK(replay(s, inputs) == probe);
-  // Golden values from a recorded run (the settled jump cycle after the bounce); a change here means the simulation changed.
-  CHECK(probe.player.box.y.raw() == 352996 && probe.player.vy.raw() == 5905);
-}
-
 }  // namespace
 
 int main() {
@@ -465,8 +370,11 @@ int main() {
   an_enemy_that_was_above_is_not_a_hit();
   a_grazing_corner();
   a_diagonal_corner_into_a_higher_enemy_is_a_hit();
-  bounce_leaves_the_dino_alone_and_rises_one_tile();
-  a_bounced_dino_keeps_patrolling();
+  bounce_leaves_the_dino_alone_and_rises_five_tiles();
+  a_press_makes_no_difference_to_the_bounce();
+  a_stomped_dino_stands_still_then_patrols_again();
+  a_stunned_dino_without_support_still_falls();
+  a_stomped_red_dino_is_harmless_while_paused();
   a_bounce_on_the_landing_tick_counts();
   a_dino_underfoot_is_harmless_until_the_player_is_clear();
   only_the_dino_underfoot_is_ignored_while_overlapping();
@@ -482,13 +390,4 @@ int main() {
   jumping_into_a_dino_from_below_bounces_it_off();
   a_bounced_dino_stays_harmless_until_clear();
   replay_with_bounces_and_hits_is_deterministic();
-  a_jump_press_inside_the_window_doubles_the_bounce();
-  a_jump_press_outside_the_window_gives_the_normal_bounce();
-  no_press_gives_the_normal_bounce();
-  jump_in_mid_air_away_from_a_dino_does_nothing();
-  a_hit_on_the_bounce_tick_gives_no_double_height();
-  a_hit_in_the_after_window_cancels_the_boost();
-  one_press_doubles_only_one_bounce();
-  a_real_press_doubles_the_first_of_two_dino_bounces();
-  a_recorded_input_log_replays_identically_with_double_bounces();
 }

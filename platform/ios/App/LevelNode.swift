@@ -53,6 +53,10 @@ final class LevelNode: SKNode {
             if !enemy.active { continue }
             let texture = frame(walk, NLLoopDinoWalk)
             show(texture, on: node, at: feet(enemy.box), facingRight: enemy.facing_right)
+            // Stomped: squashed flat, easing back to normal over the pause.
+            let squash = CGFloat(enemy.stomp)
+            node.yScale = 1 - 0.4 * squash
+            node.xScale *= 1 + 0.2 * squash
         }
 
         for (i, node) in checkpoints.enumerated() {

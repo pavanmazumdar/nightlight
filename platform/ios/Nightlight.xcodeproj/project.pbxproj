@@ -22,7 +22,6 @@
 		B76F9741EB9789634A576D13 /* player.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A7992EFF3E35DDDB06D3C2FB /* player.cpp */; };
 		BB8EDB92B40727FA8F4E368A /* enemies.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5B308334AD0B3CAC30E24E3 /* enemies.cpp */; };
 		BF29F1517B0239608A754871 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0687364AC5CC8F9375900EF /* AppDelegate.swift */; };
-		C4637239979E49B7EBB6A6E5 /* bounce_boost.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AD2DFE89CF3AA5AFEBD42B77 /* bounce_boost.cpp */; };
 		E1F2E99BF1608C6BCAAAE1D1 /* collision.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B0639D17A49E5907A5014601 /* collision.cpp */; };
 		ED9FE8CBA91B0C9E6542F1A0 /* respawn.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 24A14F82AEAC0CD2849ED8D2 /* respawn.cpp */; };
 		F8863A43C3A66F9C70AE0BD8 /* hazards.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6DF73E9BFF3C1D18FE71F2F5 /* hazards.cpp */; };
@@ -59,12 +58,10 @@
 		8F5C1F05351151218D247B98 /* entity_pool.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = entity_pool.hpp; sourceTree = "<group>"; };
 		9FEC08B3EC423439ACA33C98 /* hazards.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = hazards.hpp; sourceTree = "<group>"; };
 		A105B759D2D0205ADD996993 /* game_state.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = game_state.hpp; sourceTree = "<group>"; };
-		A3472E1572BC4497203307EC /* bounce_boost.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = bounce_boost.hpp; sourceTree = "<group>"; };
 		A7054CB26F6DD90FF7ED2A53 /* player.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = player.hpp; sourceTree = "<group>"; };
 		A7992EFF3E35DDDB06D3C2FB /* player.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = player.cpp; sourceTree = "<group>"; };
 		AA10B031BC40EF1D787B8738 /* camera.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = camera.hpp; sourceTree = "<group>"; };
 		AD20F136FDB854F42E82150A /* combat.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = combat.cpp; sourceTree = "<group>"; };
-		AD2DFE89CF3AA5AFEBD42B77 /* bounce_boost.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = bounce_boost.cpp; sourceTree = "<group>"; };
 		B0639D17A49E5907A5014601 /* collision.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = collision.cpp; sourceTree = "<group>"; };
 		B0EEC1AB59E2F65D9C3993B3 /* combat.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = combat.hpp; sourceTree = "<group>"; };
 		B5B308334AD0B3CAC30E24E3 /* enemies.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = enemies.cpp; sourceTree = "<group>"; };
@@ -120,8 +117,6 @@
 		4C60709BF3B5E93F9F96CA3E /* core */ = {
 			isa = PBXGroup;
 			children = (
-				AD2DFE89CF3AA5AFEBD42B77 /* bounce_boost.cpp */,
-				A3472E1572BC4497203307EC /* bounce_boost.hpp */,
 				8CFE5B4B72D3DFFCFB4B1CF0 /* camera.cpp */,
 				AA10B031BC40EF1D787B8738 /* camera.hpp */,
 				DDAEB820CEDD111B65599853 /* checkpoints.cpp */,
@@ -266,7 +261,6 @@
 				5AF8657E65DF1827DCCF2519 /* GameScene.swift in Sources */,
 				B68EFEC5101FFF8B932D75DE /* LevelNode.swift in Sources */,
 				AEA75853CCC4367AC0BDC137 /* MoveArrows.swift in Sources */,
-				C4637239979E49B7EBB6A6E5 /* bounce_boost.cpp in Sources */,
 				FA5156405D286773178F70B3 /* camera.cpp in Sources */,
 				5F35458EC43C6879DDB8900C /* checkpoints.cpp in Sources */,
 				E1F2E99BF1608C6BCAAAE1D1 /* collision.cpp in Sources */,
