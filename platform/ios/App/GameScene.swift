@@ -103,7 +103,7 @@ final class GameScene: SKScene {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         #if DEBUG
         // Spike #42: three fingers down switch the jump timing; a heavy tap means easy, a light one current.
-        if (event?.allTouches?.count ?? 0) >= 3 {
+        if event?.allTouches?.count == 3 {
             Self.easyJump.toggle()
             UIImpactFeedbackGenerator(style: Self.easyJump ? .heavy : .light).impactOccurred()
             return

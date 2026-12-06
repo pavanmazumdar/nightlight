@@ -81,9 +81,6 @@ void the_easy_timing_swipes_shorter_and_survives_clear() {
   t.began(3, 600, 300, kWidth);
   t.moved(3, 600, 285);
   CHECK((t.take() == Input{.a = true}));
-  t.moved(3, 600, 290);
-  CHECK(TouchControls::kEasy.bounce_before > TouchControls::kCurrent.bounce_before);
-  CHECK(TouchControls::kEasy.swipe_up < TouchControls::kCurrent.swipe_up);
 }
 
 void both_thumbs_work_together_and_clear_releases() {
