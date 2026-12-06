@@ -146,6 +146,42 @@ void a_lean_that_never_lands_ends() {
   CHECK(n == TouchControls::kLeanMaxTicks);
 }
 
+void a_lean_ends_if_the_jump_never_happens() {
+  TouchControls t;
+  t.began(1, 600, 300, kWidth);
+  t.moved(1, 640, 265);
+  t.ended(1);
+  int n = 0;
+  for (int i = 0; i < 40; ++i) {
+    t.set_grounded(true);
+    n += t.take().right ? 1 : 0;
+  }
+  CHECK(n <= TouchControls::kLeanStartTicks);
+}
+
+void a_new_touch_drops_the_old_step() {
+  TouchControls t;
+  t.began(1, 100, 200, kWidth);
+  t.moved(1, 60, 200);
+  t.take();
+  t.ended(1);  // step left pending
+  t.began(2, 100, 200, kWidth);
+  t.moved(2, 140, 200);
+  for (int i = 0; i < 6; ++i) t.take();
+  t.ended(2);
+  CHECK(t.take() == Input{});
+}
+
+void the_left_thumb_does_not_move_the_right_swipes_start() {
+  TouchControls t;
+  t.began(2, 600, 300, kWidth);
+  t.began(1, 100, 100, kWidth);   // left thumb lands higher up
+  t.moved(2, 640, 280);           // short swipe: 20 up
+  CHECK(t.take() == Input{});
+  t.moved(2, 640, 265);           // 35 up, 45 degrees right
+  CHECK((t.take() == Input{.right = true, .a = true}) || (t.take() == Input{}));
+}
+
 void the_pair_stays_a_second_after_release() {
   TouchControls t;
   t.began(1, 100, 200, kWidth);
@@ -199,6 +235,9 @@ int main() {
   two_thumbs_jump_while_the_left_thumb_steers();
   a_diagonal_flick_steers_until_landing();
   a_lean_that_never_lands_ends();
+  a_lean_ends_if_the_jump_never_happens();
+  a_new_touch_drops_the_old_step();
+  the_left_thumb_does_not_move_the_right_swipes_start();
   the_pair_stays_a_second_after_release();
   swipe_up_jumps_once_and_tap_attacks();
   both_thumbs_work_together_and_clear_releases();

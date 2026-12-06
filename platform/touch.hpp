@@ -18,6 +18,7 @@ class TouchControls {
   static constexpr int kFlickTicks = 6;  // a flick on the left half must cover kSwipeUp this fast
   static constexpr int kStepTicks = 4;   // a tap moves 0.45 tile (core, flat ground)
   static constexpr int kRunTicks = 9;    // hold this long to run
+  static constexpr int kLeanStartTicks = 10;  // a lean ends if the hero has not left the ground by then
   static constexpr int kLeanMaxTicks = 180;  // a diagonal flick steers until landing, at most this long
   static constexpr float kTapSlop = 12;
 
@@ -36,6 +37,7 @@ class TouchControls {
       if (!on_pair) mover_ = {true, x, y, 0};
       held_ = true;
       move_id_ = id;
+      step_left_ = 0;
       move_x_ = x;
       move_y_ = y;
       age_ = 0;
@@ -86,7 +88,8 @@ class TouchControls {
   constexpr void set_grounded(bool grounded) {
     if (lean_ == 0) return;
     if (!grounded) airborne_ = true;
-    if ((grounded && airborne_) || ++lean_ticks_ > kLeanMaxTicks) lean_ = 0;
+    ++lean_ticks_;
+    if ((grounded && airborne_) || lean_ticks_ > kLeanMaxTicks || (!airborne_ && lean_ticks_ > kLeanStartTicks)) lean_ = 0;
   }
 
   constexpr void clear() { *this = {}; }
