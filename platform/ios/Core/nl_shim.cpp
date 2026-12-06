@@ -69,6 +69,7 @@ void nl_advance(double now, uint8_t held) {
   }
   g_ignored &= held;
   for (int ticks = g_clock.advance(now); ticks > 0; --ticks) {
+    g_touch.set_grounded(g_state.player.on_ground);
     const Input t = g_touch.take();
     const int touch = t.left << 2 | t.right << 3 | t.a << 4 | t.b << 5;
     nl_step(static_cast<uint8_t>((held & ~g_ignored) | touch));

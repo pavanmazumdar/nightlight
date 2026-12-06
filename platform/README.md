@@ -17,7 +17,7 @@ The project is generated from `ios/project.yml`: after adding or removing a sour
 | Action | Touch | Keyboard | Controller |
 |---|---|---|---|
 | Move | arrows under the thumb, left half: a tap steps half a tile, a hold past 0.15 s runs | arrow keys | d-pad, left stick |
-| Jump (A) | swipe up on the right half; quick flick up (30 pt in 0.1 s) on the left | Z | bottom button |
+| Jump (A) | swipe up on the right half; quick flick up (30 pt in 0.1 s) on the left; a flick more than 30° off vertical also steers until landing | Z | bottom button |
 | Attack (B) | tap, right half | X | right button |
 | X, Y | | A, S | left, top buttons |
 

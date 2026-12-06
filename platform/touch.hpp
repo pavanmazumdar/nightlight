@@ -18,6 +18,7 @@ class TouchControls {
   static constexpr int kFlickTicks = 6;  // a flick on the left half must cover kSwipeUp this fast
   static constexpr int kStepTicks = 4;   // a tap moves 0.45 tile (core, flat ground)
   static constexpr int kRunTicks = 9;    // hold this long to run
+  static constexpr int kLeanMaxTicks = 180;  // a diagonal flick steers until landing, at most this long
   static constexpr float kTapSlop = 12;
 
   struct Mover {
@@ -35,7 +36,8 @@ class TouchControls {
       if (!on_pair) mover_ = {true, x, y, 0};
       held_ = true;
       move_id_ = id;
-      start_y_ = y;
+      move_x_ = x;
+      move_y_ = y;
       age_ = 0;
       flicked_ = false;
       steer(x);
@@ -51,11 +53,17 @@ class TouchControls {
   constexpr void moved(int id, float x, float y) {
     if (held_ && id == move_id_) {
       steer(x);
-      if (!flicked_ && age_ <= kFlickTicks && start_y_ - y >= kSwipeUp) flicked_ = jump_ = true;
+      if (!flicked_ && age_ <= kFlickTicks && move_y_ - y >= kSwipeUp) {
+        flicked_ = true;
+        jump(x - move_x_, y - move_y_);
+      }
     } else if (action_ && id == action_id_) {
       const float dx = x - start_x_, dy = y - start_y_;
       if (dx * dx + dy * dy > kTapSlop * kTapSlop) strayed_ = true;
-      if (!swiped_ && -dy >= kSwipeUp) swiped_ = jump_ = true;
+      if (!swiped_ && -dy >= kSwipeUp) {
+        swiped_ = true;
+        jump(dx, dy);
+      }
     }
   }
 
@@ -74,6 +82,13 @@ class TouchControls {
     }
   }
 
+  // Tell it each tick, before take(), whether the hero stands on the ground.
+  constexpr void set_grounded(bool grounded) {
+    if (lean_ == 0) return;
+    if (!grounded) airborne_ = true;
+    if ((grounded && airborne_) || ++lean_ticks_ > kLeanMaxTicks) lean_ = 0;
+  }
+
   constexpr void clear() { *this = {}; }
   constexpr const Mover& mover() const { return mover_; }
 
@@ -88,6 +103,7 @@ class TouchControls {
       direction = step_direction_;
       --step_left_;
     }
+    if (direction == 0) direction = lean_;
     in.left = direction < 0;
     in.right = direction > 0;
     in.a = jump_;
@@ -98,6 +114,14 @@ class TouchControls {
   }
 
  private:
+  // A flick more than 30 degrees off vertical also steers until landing.
+  constexpr void jump(float dx, float dy) {
+    jump_ = true;
+    lean_ = 3 * dx * dx > dy * dy ? (dx > 0 ? 1 : -1) : 0;
+    airborne_ = false;
+    lean_ticks_ = 0;
+  }
+
   constexpr void steer(float x) {
     const float dx = x - mover_.x;
     mover_.direction = dx > kMoveDeadZone ? 1 : dx < -kMoveDeadZone ? -1 : 0;
@@ -112,6 +136,9 @@ class TouchControls {
   int move_id_ = 0;
   int action_id_ = 0;
   float start_x_ = 0, start_y_ = 0;
+  float move_x_ = 0, move_y_ = 0;
+  int lean_ = 0, lean_ticks_ = 0;
+  bool airborne_ = false;
   bool action_ = false, swiped_ = false, strayed_ = false;
   bool jump_ = false, attack_ = false;
 };

@@ -85,21 +85,65 @@ void a_slow_drag_up_on_the_left_half_does_not_jump() {
   CHECK(u.take() == Input{});
 }
 
-void two_thumbs_jump_then_step_right_for_the_next_jump() {
+void two_thumbs_jump_while_the_left_thumb_steers() {
   TouchControls t;
-  t.began(1, 100, 300, kWidth);  // left thumb on the pair
-  t.began(2, 600, 300, kWidth);  // right thumb swipes up
+  t.began(1, 100, 300, kWidth);
+  t.moved(1, 140, 300);
+  t.began(2, 600, 300, kWidth);
   t.moved(2, 600, 260);
-  CHECK((t.take() == Input{.a = true}));
-  t.ended(2);
-  t.ended(1);
-  for (int i = 0; i < 80; ++i) t.take();  // the pair has faded
-  t.began(3, 300, 300, kWidth);
-  t.moved(3, 340, 300);
-  CHECK((t.take() == Input{.right = true}));  // a press while airborne moves at once
-  t.began(4, 620, 300, kWidth);
-  t.moved(4, 620, 260);
   CHECK((t.take() == Input{.right = true, .a = true}));
+  t.ended(2);
+  t.began(3, 620, 300, kWidth);  // a second jump, the left thumb still steering
+  t.moved(3, 620, 260);
+  CHECK((t.take() == Input{.right = true, .a = true}));
+}
+void a_diagonal_flick_steers_until_landing() {
+  TouchControls t;
+  t.began(1, 600, 300, kWidth);  // right half, 45 degrees to the right
+  t.moved(1, 635, 265);
+  t.ended(1);
+  t.set_grounded(true);
+  CHECK((t.take() == Input{.right = true, .a = true}));
+  for (int i = 0; i < 20; ++i) {
+    t.set_grounded(false);
+    CHECK((t.take() == Input{.right = true}));
+  }
+  t.set_grounded(true);
+  CHECK(t.take() == Input{});
+
+  TouchControls u;  // left half, up-left; arrows win over the lean
+  u.began(1, 100, 300, kWidth);
+  u.moved(1, 70, 265);
+  u.ended(1);
+  u.set_grounded(true);
+  CHECK((u.take() == Input{.left = true, .a = true}));
+  u.set_grounded(false);
+  u.began(2, 100, 300, kWidth);
+  u.moved(2, 140, 300);
+  CHECK((u.take() == Input{.right = true}));
+  u.ended(2);
+
+  TouchControls v;  // nearly straight up: no lean
+  v.began(1, 600, 300, kWidth);
+  v.moved(1, 612, 265);
+  v.set_grounded(true);
+  CHECK((v.take() == Input{.a = true}));
+  v.set_grounded(false);
+  CHECK(v.take() == Input{});
+}
+
+void a_lean_that_never_lands_ends() {
+  TouchControls t;
+  t.began(1, 600, 300, kWidth);
+  t.moved(1, 640, 265);
+  t.ended(1);
+  t.take();
+  int n = 0;
+  for (int i = 0; i < 1000; ++i) {
+    t.set_grounded(false);
+    n += t.take().right ? 1 : 0;
+  }
+  CHECK(n == TouchControls::kLeanMaxTicks);
 }
 
 void the_pair_stays_a_second_after_release() {
@@ -152,7 +196,9 @@ int main() {
   a_tap_away_from_the_pair_moves_it();
   a_quick_flick_up_jumps_from_the_left_half();
   a_slow_drag_up_on_the_left_half_does_not_jump();
-  two_thumbs_jump_then_step_right_for_the_next_jump();
+  two_thumbs_jump_while_the_left_thumb_steers();
+  a_diagonal_flick_steers_until_landing();
+  a_lean_that_never_lands_ends();
   the_pair_stays_a_second_after_release();
   swipe_up_jumps_once_and_tap_attacks();
   both_thumbs_work_together_and_clear_releases();
