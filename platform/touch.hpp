@@ -3,7 +3,7 @@
 #include "input.hpp"
 
 // Touch controls. Left half of the screen: a left/right pair appears where the thumb lands; tap or
-// hold either side of it to move: a tap steps about half a tile, a hold past kRunTicks runs.
+// hold either side of it to move: a tap steps about half a tile (kStepTicks); a hold keeps moving and reaches full speed.
 // A quick flick up jumps (A) on either half; on the right half any swipe up does, and a tap
 // attacks (B).
 // Distances are in screen points, y downwards.
@@ -17,7 +17,6 @@ class TouchControls {
   static constexpr float kSwipeUp = 30;
   static constexpr int kFlickTicks = 6;  // a flick on the left half must cover kSwipeUp this fast
   static constexpr int kStepTicks = 4;   // a tap moves 0.45 tile (core, flat ground)
-  static constexpr int kRunTicks = 9;    // hold this long to run
   static constexpr int kLeanStartTicks = 10;  // a lean ends if the hero has not left the ground by then
   static constexpr int kLeanMaxTicks = 180;  // a diagonal flick steers until landing, at most this long
   static constexpr float kTapSlop = 12;
@@ -100,7 +99,7 @@ class TouchControls {
     Input in;
     int direction = 0;
     if (held_) {
-      if (age_ < kStepTicks || age_ >= kRunTicks) direction = mover_.direction;
+      direction = mover_.direction;
       ++age_;
     } else if (step_left_ > 0) {
       direction = step_direction_;
