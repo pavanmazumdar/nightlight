@@ -7,6 +7,13 @@ namespace {
 
 constexpr float kWidth = 800;
 
+// Ticks of `want` taken, counting `n` takes.
+int count(TouchControls& t, int n, Input want) {
+  int c = 0;
+  for (int i = 0; i < n; ++i) c += t.take() == want ? 1 : 0;
+  return c;
+}
+
 void the_pair_appears_under_the_thumb() {
   TouchControls t;
   t.began(1, 100, 200, kWidth);
@@ -14,28 +21,85 @@ void the_pair_appears_under_the_thumb() {
   CHECK(t.take() == Input{});
   t.moved(1, 140, 200);
   CHECK((t.take() == Input{.right = true}));
-  CHECK((t.take() == Input{.right = true}));  // held
-  t.moved(1, 60, 150);
-  CHECK((t.take() == Input{.left = true}));  // up on this side does not jump
+  t.moved(1, 60, 190);
+  CHECK((t.take() == Input{.left = true}));  // a slow drift up on this side does not jump
   t.ended(1);
-  CHECK(t.mover().visible && t.take() == Input{});
+  CHECK(t.mover().visible);
 }
 
-void tap_or_hold_either_side_of_the_pair() {
+void a_tap_steps_and_a_hold_runs() {
+  TouchControls t;
+  t.began(1, 100, 200, kWidth);
+  t.moved(1, 140, 200);
+  CHECK(count(t, 4, Input{.right = true}) == 4);  // the step
+  CHECK(count(t, 5, Input{}) == 5);               // nothing until the hold counts as a run
+  CHECK(count(t, 20, Input{.right = true}) == 20);
+  t.ended(1);
+  CHECK(t.take() == Input{});
+
+  TouchControls u;  // a tap shorter than a tick still steps the whole way
+  u.began(1, 100, 200, kWidth);
+  u.ended(1);
+  u.began(2, 140, 210, kWidth);  // the pair does not move
+  CHECK(u.mover().x == 100);
+  u.ended(2);
+  CHECK(count(u, 10, Input{.right = true}) == TouchControls::kStepTicks);
+
+  TouchControls v;  // released after 2 ticks: the step is 4 in all
+  v.began(1, 100, 200, kWidth);
+  v.moved(1, 60, 200);
+  CHECK(count(v, 2, Input{.left = true}) == 2);
+  v.ended(1);
+  CHECK(count(v, 10, Input{.left = true}) == 2);
+}
+
+void a_tap_away_from_the_pair_moves_it() {
   TouchControls t;
   t.began(1, 100, 200, kWidth);
   t.ended(1);
-  t.began(2, 140, 210, kWidth);  // the pair does not move
-  CHECK(t.mover().x == 100);
-  CHECK((t.take() == Input{.right = true}));
-  CHECK((t.take() == Input{.right = true}));
-  t.ended(2);
-  t.began(3, 60, 200, kWidth);
-  t.ended(3);
-  CHECK((t.take() == Input{.left = true}));  // a tap shorter than a tick still counts
-  CHECK(t.take() == Input{});
-  t.began(4, 300, 100, kWidth);  // away from the pair: it moves there
+  t.began(4, 300, 100, kWidth);
   CHECK(t.mover().x == 300 && t.mover().y == 100);
+}
+
+void a_quick_flick_up_jumps_from_the_left_half() {
+  TouchControls t;
+  t.began(1, 100, 300, kWidth);
+  t.take();
+  t.moved(1, 100, 265);  // 35 up within 6 ticks
+  CHECK((t.take() == Input{.a = true}));
+  t.moved(1, 100, 200);
+  CHECK(t.take() == Input{});  // once
+  t.ended(1);
+  CHECK(count(t, 10, Input{.left = true}) == 0 && count(t, 10, Input{.right = true}) == 0);  // no step
+}
+
+void a_slow_drag_up_on_the_left_half_does_not_jump() {
+  TouchControls t;
+  t.began(1, 100, 300, kWidth);
+  for (int i = 0; i < 7; ++i) t.take();
+  t.moved(1, 100, 250);
+  CHECK(t.take() == Input{});
+  TouchControls u;  // short and quick is not enough
+  u.began(1, 100, 300, kWidth);
+  u.moved(1, 100, 280);
+  CHECK(u.take() == Input{});
+}
+
+void two_thumbs_jump_then_step_right_for_the_next_jump() {
+  TouchControls t;
+  t.began(1, 100, 300, kWidth);  // left thumb on the pair
+  t.began(2, 600, 300, kWidth);  // right thumb swipes up
+  t.moved(2, 600, 260);
+  CHECK((t.take() == Input{.a = true}));
+  t.ended(2);
+  t.ended(1);
+  for (int i = 0; i < 80; ++i) t.take();  // the pair has faded
+  t.began(3, 300, 300, kWidth);
+  t.moved(3, 340, 300);
+  CHECK((t.take() == Input{.right = true}));  // a press while airborne moves at once
+  t.began(4, 620, 300, kWidth);
+  t.moved(4, 620, 260);
+  CHECK((t.take() == Input{.right = true, .a = true}));
 }
 
 void the_pair_stays_a_second_after_release() {
@@ -84,7 +148,11 @@ void both_thumbs_work_together_and_clear_releases() {
 
 int main() {
   the_pair_appears_under_the_thumb();
-  tap_or_hold_either_side_of_the_pair();
+  a_tap_steps_and_a_hold_runs();
+  a_tap_away_from_the_pair_moves_it();
+  a_quick_flick_up_jumps_from_the_left_half();
+  a_slow_drag_up_on_the_left_half_does_not_jump();
+  two_thumbs_jump_then_step_right_for_the_next_jump();
   the_pair_stays_a_second_after_release();
   swipe_up_jumps_once_and_tap_attacks();
   both_thumbs_work_together_and_clear_releases();
