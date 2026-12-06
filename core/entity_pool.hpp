@@ -20,6 +20,7 @@ struct Entity {
   Fixed vx, vy;
   bool underfoot = false;  // the player bounced off it; harmless until the player is clear
   int drift = 0;          // ticks of sideways movement left in a hop off the player
+  int stunned = 0;        // ticks left standing still after a stomp; harmless meanwhile
   bool bouncing = false;  // hopped off the player; harmless until landed and clear
 
   friend bool operator==(const Entity&, const Entity&) = default;

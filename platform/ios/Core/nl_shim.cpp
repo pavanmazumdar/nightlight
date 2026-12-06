@@ -122,7 +122,8 @@ int nl_enemy_capacity(void) { return EntityPool::kCapacity; }
 
 NLEnemy nl_enemy(int index) {
   const Entity& e = g_state.entities.slots[static_cast<std::size_t>(index)];
-  return {e.active, rect(e.box), e.facing == Facing::Right};
+  const float stomp = static_cast<float>(e.stunned) / static_cast<float>(g_state.combat.stomp_pause_ticks);
+  return {e.active, rect(e.box), e.facing == Facing::Right, stomp};
 }
 
 int nl_coin_count(void) { return g_state.goals.coins.count; }

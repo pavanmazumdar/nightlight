@@ -7,7 +7,7 @@ A first level that teaches the whole game by its shape, with no text: a vertical
 
 ## Dino rules
 - Dinos are never killed. There is no direct attack.
-- Landing on a dino from above bounces the player and hurts neither. Swiping up as you land gives a double-height jump; otherwise it is a normal bounce.
+- Landing on a dino from above bounces the player high (5 tiles) and hurts neither. The dino stands still for half a second, squashed, then walks on.
 - Swipe up is always one jump from solid ground. There is no air jump.
 - Green dinos are harmless from every side.
 - Red dinos hurt on side contact, not from above. Level 1 has no block; the player jumps over them. Red dinos may be stationary or moving, and telegraph their lunge.
@@ -39,7 +39,6 @@ A first level that teaches the whole game by its shape, with no text: a vertical
 ## Open
 - Room 9.
 - Which of yellow and blue is the raptor, and the dino shapes (author's art).
-- The timing window of the double-height swipe.
 - Levels per world.
 - The gesture budget once dash is decided (max four on iOS).
 - Handheld controller position (below or at the sides) is undecided and depends on the available screen and printed grip tests.
@@ -47,7 +46,6 @@ A first level that teaches the whole game by its shape, with no text: a vertical
 
 ## Proposed stories (not yet filed as issues)
 1. **Dino bounce** (see [feature 004](004-enemies-and-combat.md)).
-2. **Double-height jump** from a bounce.
-3. **Red dino contact and lunge** (side hurts, top safe).
-4. **Artifact pieces and exit gate.**
-5. **Level 1 blockout** (rooms 1-8).
+2. **Red dino contact and lunge** (side hurts, top safe).
+3. **Artifact pieces and exit gate.**
+4. **Level 1 blockout** (rooms 1-8).
