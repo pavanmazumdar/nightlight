@@ -69,6 +69,23 @@ void swipe_up_jumps_once_and_tap_attacks() {
   CHECK(t.take() == Input{});
 }
 
+void the_easy_timing_swipes_shorter_and_survives_clear() {
+  TouchControls t;
+  t.moved(9, 0, 0);  // no touch yet: ignored
+  t.began(2, 600, 300, kWidth);
+  t.moved(2, 600, 285);  // 15 up: not enough for the current swipe
+  CHECK(t.take() == Input{});
+  t.ended(2);
+  t.set_swipe_up(TouchControls::kEasy.swipe_up);
+  t.clear();
+  t.began(3, 600, 300, kWidth);
+  t.moved(3, 600, 285);
+  CHECK((t.take() == Input{.a = true}));
+  t.moved(3, 600, 290);
+  CHECK(TouchControls::kEasy.bounce_before > TouchControls::kCurrent.bounce_before);
+  CHECK(TouchControls::kEasy.swipe_up < TouchControls::kCurrent.swipe_up);
+}
+
 void both_thumbs_work_together_and_clear_releases() {
   TouchControls t;
   t.began(1, 100, 200, kWidth);
@@ -87,5 +104,6 @@ int main() {
   tap_or_hold_either_side_of_the_pair();
   the_pair_stays_a_second_after_release();
   swipe_up_jumps_once_and_tap_attacks();
+  the_easy_timing_swipes_shorter_and_survives_clear();
   both_thumbs_work_together_and_clear_releases();
 }

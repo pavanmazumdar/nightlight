@@ -12,7 +12,8 @@ class TouchControls {
   static constexpr float kMoveDeadZone = 8;
   static constexpr float kPairReachX = 80, kPairReachY = 50;  // touches this close use the pair
   static constexpr int kPairTicks = 60;                       // how long it stays after release
-  static constexpr float kSwipeUp = 30;
+  static constexpr float kSwipeUp = 30;       // default; see Timing
+  static constexpr float kEasySwipeUp = 12;
   static constexpr float kTapSlop = 12;
 
   struct Mover {
@@ -20,6 +21,16 @@ class TouchControls {
     float x = 0, y = 0;  // middle of the pair
     int direction = 0;   // -1 left, 0 neither, 1 right
   };
+
+  // Jump swipe length and the dino double-bounce window (ticks before and after landing).
+  struct Timing {
+    float swipe_up;
+    int bounce_before, bounce_after;
+  };
+  static constexpr Timing kCurrent{kSwipeUp, 6, 6};
+  static constexpr Timing kEasy{kEasySwipeUp, 12, 12};
+
+  constexpr void set_swipe_up(float points) { swipe_up_ = points; }
 
   constexpr void began(int id, float x, float y, float screen_width) {
     if (x < screen_width / 2) {
@@ -47,7 +58,7 @@ class TouchControls {
     } else if (action_ && id == action_id_) {
       const float dx = x - start_x_, dy = y - start_y_;
       if (dx * dx + dy * dy > kTapSlop * kTapSlop) strayed_ = true;
-      if (!swiped_ && -dy >= kSwipeUp) swiped_ = jump_ = true;
+      if (!swiped_ && -dy >= swipe_up_) swiped_ = jump_ = true;
     }
   }
 
@@ -62,7 +73,11 @@ class TouchControls {
     }
   }
 
-  constexpr void clear() { *this = {}; }
+  constexpr void clear() {
+    const float swipe = swipe_up_;
+    *this = {};
+    swipe_up_ = swipe;
+  }
   constexpr const Mover& mover() const { return mover_; }
 
   // The input for the next tick. Jump, attack and a tap shorter than a tick last one tick.
@@ -86,6 +101,7 @@ class TouchControls {
   }
 
   Mover mover_;
+  float swipe_up_ = kSwipeUp;
   bool held_ = false;
   int linger_ = 0;
   int tapped_ = 0;

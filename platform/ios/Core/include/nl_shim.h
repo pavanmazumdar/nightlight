@@ -27,6 +27,9 @@ void nl_step(uint8_t bits);  // one 60 Hz tick
 // adding touch input.
 void nl_advance(double now, uint8_t held);
 
+// Spike #42: easier jump swipe and dino double-bounce window. Kept across nl_start.
+void nl_set_easy_jump(bool easy);
+
 // The game stays frozen until a new touch, key or button; that press does nothing else.
 void nl_pause(void);
 

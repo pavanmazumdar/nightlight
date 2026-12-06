@@ -23,11 +23,18 @@ std::uint64_t g_anim_tick = 0;  // stands still while the world is frozen
 AnimSpeed g_speed = AnimSpeed::Normal;
 Clock g_clock;
 TouchControls g_touch;
+TouchControls::Timing g_timing = TouchControls::kCurrent;
 uint8_t g_held = 0;     // keys and buttons held last frame
 uint8_t g_ignored = 0;  // held ones that only woke the game
 
 float tiles(Fixed f) { return static_cast<float>(f.raw()) / 65536.0f; }
 NLRect rect(const Box& b) { return {tiles(b.x), tiles(b.y), tiles(b.w), tiles(b.h)}; }
+
+void apply_timing() {
+  g_touch.set_swipe_up(g_timing.swipe_up);
+  g_state.combat.double_window_before = g_timing.bounce_before;
+  g_state.combat.double_window_after = g_timing.bounce_after;
+}
 
 }  // namespace
 
@@ -44,6 +51,7 @@ void nl_start(void) {
   g_anim_tick = 0;
   g_clock = {};
   g_touch = {};
+  apply_timing();
   g_held = g_ignored = 0;
 }
 
@@ -73,6 +81,11 @@ void nl_advance(double now, uint8_t held) {
     const int touch = t.left << 2 | t.right << 3 | t.a << 4 | t.b << 5;
     nl_step(static_cast<uint8_t>((held & ~g_ignored) | touch));
   }
+}
+
+void nl_set_easy_jump(bool easy) {
+  g_timing = easy ? TouchControls::kEasy : TouchControls::kCurrent;
+  apply_timing();
 }
 
 void nl_pause(void) {

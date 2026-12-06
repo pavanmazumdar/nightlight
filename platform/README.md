@@ -21,6 +21,8 @@ The project is generated from `ios/project.yml`: after adding or removing a sour
 | Attack (B) | tap, right half | X | right button |
 | X, Y | | A, S | left, top buttons |
 
+Debug builds (spike #42): three fingers down switch the jump timing between current (30 pt swipe, 6-tick bounce window) and easy (12 pt, 12 ticks); a heavy buzz means easy, a light one current.
+
 T switches between normal and calm animation speeds. The app name players see is `APP_DISPLAY_NAME` in `project.yml`. The icon is made by `tools/gen_app_icon.py`.
 
 ## spike-*

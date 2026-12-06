@@ -8,6 +8,15 @@ final class GameScene: SKScene {
     // Back to front, with the share of the camera's sideways speed each moves at.
     private static let layers: [(String, CGFloat)] = [("far", 0.2), ("near", 0.5), ("trees", 0.8)]
 
+    #if DEBUG
+    static var easyJump = UserDefaults.standard.bool(forKey: "easyJump") {
+        didSet {
+            UserDefaults.standard.set(easyJump, forKey: "easyJump")
+            nl_set_easy_jump(easyJump)
+        }
+    }
+    #endif
+
     private let screen = SKNode()  // the view's pixels, origin top left
     private let level = LevelNode()
     private let arrows = MoveArrows()
@@ -21,6 +30,9 @@ final class GameScene: SKScene {
         anchorPoint = CGPoint(x: 0, y: 1)
         backgroundColor = Self.sky
         addChild(screen)
+        #if DEBUG
+        nl_set_easy_jump(Self.easyJump)
+        #endif
         for (i, layer) in Self.layers.enumerated() {
             let texture = Art.required("world1_bg_\(layer.0)_01")
             backgrounds.append((0..<2).map { _ in
@@ -89,6 +101,14 @@ final class GameScene: SKScene {
 
     // Touches, in view points with y down.
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        #if DEBUG
+        // Spike #42: three fingers down switch the jump timing; a heavy tap means easy, a light one current.
+        if (event?.allTouches?.count ?? 0) >= 3 {
+            Self.easyJump.toggle()
+            UIImpactFeedbackGenerator(style: Self.easyJump ? .heavy : .light).impactOccurred()
+            return
+        }
+        #endif
         for touch in touches {
             let p = touch.location(in: view)
             nl_touch_began(id(touch), Float(p.x), Float(p.y), Float(size.width))
