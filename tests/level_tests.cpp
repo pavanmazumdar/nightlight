@@ -146,6 +146,8 @@ void spawn_limits_are_enforced() {
   CHECK(error_with('r', Level::kMaxEnemies + 1) == LevelError::TooManyEnemies);
   CHECK(error_with('c', Level::kMaxCoins) == LevelError::None);
   CHECK(error_with('c', Level::kMaxCoins + 1) == LevelError::TooManyCoins);
+  CHECK(error_with('a', Level::kMaxPieces) == LevelError::None);
+  CHECK(error_with('a', Level::kMaxPieces + 1) == LevelError::TooManyPieces);
   CHECK(error_with('K', Level::kMaxCheckpoints) == LevelError::None);
   CHECK(error_with('K', Level::kMaxCheckpoints + 1) == LevelError::TooManyCheckpoints);
 }

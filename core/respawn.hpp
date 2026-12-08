@@ -10,7 +10,7 @@ namespace nightlight {
 void return_to_ledge(GameState& state) noexcept;
 
 // Leaves game over: full hearts at the last checkpoint (or the level start), surviving
-// enemies back at their spawns. Coins and checkpoints are kept.
+// enemies back at their spawns. Coins, pieces and checkpoints are kept.
 void restart_at_checkpoint(GameState& state) noexcept;
 
 }  // namespace nightlight

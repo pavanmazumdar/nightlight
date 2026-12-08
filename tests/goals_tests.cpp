@@ -5,6 +5,7 @@
 
 #include "check.hpp"
 #include "replay.hpp"
+#include "respawn.hpp"
 
 using namespace nightlight;
 
@@ -21,6 +22,14 @@ constexpr std::array<RoomData, 1> kRooms = {{
             kFull, kFull, kFull}},
 }};
 
+// Technical fixture: four pieces in a row, then the exit.
+constexpr std::array<RoomData, 1> kPieceRooms = {{
+    {0, 0, {kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank, kBlank,
+            kBlank, kBlank,
+            ".P.a.a.a.a.X....",
+            kFull, kFull, kFull}},
+}};
+
 GameState started() {
   auto level = std::make_unique<Level>();  // too big for the stack
   CHECK(load_level({1, 1, kRooms}, *level) == LevelError::None);
@@ -31,6 +40,14 @@ GameState started() {
 
 constexpr Fixed raw(int v) { return Fixed::from_raw(v); }
 constexpr Fixed n(int v) { return Fixed::from_int(v); }
+
+GameState started_with_pieces() {
+  auto level = std::make_unique<Level>();
+  CHECK(load_level({1, 1, kPieceRooms}, *level) == LevelError::None);
+  GameState s(1);
+  start_level(s, *level);
+  return s;
+}
 
 std::vector<Input> run_right(int ticks) { return std::vector<Input>(static_cast<std::size_t>(ticks), {.right = true}); }
 
@@ -105,6 +122,42 @@ void reaching_the_exit_completes_and_freezes_everything() {
   CHECK(replay(done, more) == done);
 }
 
+void pieces_are_loaded_and_collected_once() {
+  const GameState s = started_with_pieces();
+  CHECK(s.goals.pieces.count == 4 && s.goals.pieces_held == 0);
+  Goals g = s.goals;
+  const Box on_piece = coin_box(g.pieces.items[0]);
+  step_goals(g, on_piece);
+  step_goals(g, on_piece);
+  CHECK(g.pieces_held == 1 && g.piece_held[0] && g.collected_count == 0);
+}
+
+void the_exit_stays_closed_at_three_of_four() {
+  Goals g = started_with_pieces().goals;
+  for (int i = 0; i < 3; ++i) step_goals(g, coin_box(g.pieces.items[static_cast<std::size_t>(i)]));
+  CHECK(g.pieces_held == 3);
+  step_goals(g, g.exit);
+  CHECK(!g.complete);
+  step_goals(g, coin_box(g.pieces.items[3]));
+  step_goals(g, g.exit);
+  CHECK(g.complete);
+}
+
+void running_through_collects_all_pieces_and_opens_the_exit() {
+  const GameState done = replay(started_with_pieces(), run_right(200));
+  CHECK(done.goals.pieces_held == 4 && done.goals.complete);
+}
+
+void held_pieces_survive_a_respawn() {
+  GameState s = replay(started_with_pieces(), run_right(40));
+  CHECK(s.goals.pieces_held > 0 && !s.goals.complete);
+  const Goals before = s.goals;
+  restart_at_checkpoint(s);
+  CHECK(s.goals == before);
+  return_to_ledge(s);
+  CHECK(s.goals == before);
+}
+
 void replays_are_deterministic() {
   CHECK(replay(started(), run_right(200)) == replay(started(), run_right(200)));
 }
@@ -119,5 +172,9 @@ int main() {
   collected_coins_survive_a_player_reset();
   restarting_the_level_resets_goals();
   reaching_the_exit_completes_and_freezes_everything();
+  pieces_are_loaded_and_collected_once();
+  the_exit_stays_closed_at_three_of_four();
+  running_through_collects_all_pieces_and_opens_the_exit();
+  held_pieces_survive_a_respawn();
   replays_are_deterministic();
 }

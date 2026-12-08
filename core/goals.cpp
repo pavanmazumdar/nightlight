@@ -11,6 +11,7 @@ Box coin_box(TilePos cell) noexcept {
 Goals make_goals(const Level& level) noexcept {
   Goals goals;
   goals.coins = level.coins;
+  goals.pieces = level.pieces;
   goals.exit = {Fixed::from_int(level.exit.x), Fixed::from_int(level.exit.y - 1), Fixed::from_int(1),
                 Fixed::from_int(2)};
   return goals;
@@ -23,7 +24,13 @@ void step_goals(Goals& goals, const Box& player) noexcept {
     goals.collected[slot] = true;
     ++goals.collected_count;
   }
-  if (overlaps(player, goals.exit)) goals.complete = true;
+  for (int i = 0; i < goals.pieces.count; ++i) {
+    const auto slot = static_cast<std::size_t>(i);
+    if (goals.piece_held[slot] || !overlaps(player, coin_box(goals.pieces.items[slot]))) continue;
+    goals.piece_held[slot] = true;
+    ++goals.pieces_held;
+  }
+  if (goals.pieces_held == goals.pieces.count && overlaps(player, goals.exit)) goals.complete = true;
 }
 
 }  // namespace nightlight
