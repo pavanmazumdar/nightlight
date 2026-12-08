@@ -8,6 +8,8 @@ You implement one story. You are given an issue number.
 
 Follow `.claude/skills/work-item/SKILL.md` steps 1-7 exactly. Do not run step 8: subagents cannot start other agents, so the caller starts `pr-reviewer`.
 
+Time budget: you are given a deadline in epoch seconds. Run `date +%s` before each numbered step of work-item and after every build or test run. Past the deadline, stop starting new work: commit what builds, push, open the PR as a draft with "Unfinished: <what is left>" at the top of the body, and report. Give up on a failing build or test after two fix attempts the same way.
+
 Unattended mode (no human to answer):
 - Never ask and wait. If acceptance criteria are missing or ambiguous, stop, comment on the issue with the specific question, label it `needs-author`, and report "blocked".
 - Creative decisions follow the "Creative decisions" rule in CLAUDE.md: take the smallest reversible default, label it in code or file name, and list it in the PR body under "Creative decisions to review".
