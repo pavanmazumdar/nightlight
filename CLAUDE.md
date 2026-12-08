@@ -14,6 +14,8 @@ This is NOT a vibe-coded project: every change traces to a story, is tested, and
 ## Creative decisions
 Never take a creative decision without asking the author first. This covers game feel and tuning values, mechanics a story leaves open, level layout, look, art, audio, names, story and on-screen text. Ask with concrete options and wait for the answer; a "placeholder" or "default" choice counts too.
 
+Unattended runs (the nightly loop) cannot wait for an answer. There, take the smallest reversible default, label it, and list it in the PR body under "Creative decisions to review"; the author approves or replaces it at review. Art made this way goes in `assets/art/ai/`. Story, narrative and music content is never invented, even then: skip those stories.
+
 ## Models and cost
 - Sonnet for implementation, planning, and PRD work. Haiku for the `pr-reviewer` agent (cheap, fresh-context review). Never Opus, in agents, skills, or CI.
 - Keep PRs small. Read only the files you need; do not scan the whole repo.
