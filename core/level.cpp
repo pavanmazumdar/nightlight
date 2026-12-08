@@ -47,6 +47,8 @@ LevelError place(char c, TilePos pos, Level& level, Markers& seen) {
       return level.checkpoints.add(pos) ? LevelError::None : LevelError::TooManyCheckpoints;
     case 'c':
       return level.coins.add(pos) ? LevelError::None : LevelError::TooManyCoins;
+    case 'a':
+      return level.pieces.add(pos) ? LevelError::None : LevelError::TooManyPieces;
     case 'g':
       return level.enemies.add({EnemyKind::GreenDino, pos}) ? LevelError::None : LevelError::TooManyEnemies;
     case 'r':
@@ -72,6 +74,7 @@ LevelError load_level(const LevelData& data, Level& out) noexcept {
   out.enemies = {};
   out.coins = {};
   out.checkpoints = {};
+  out.pieces = {};
 
   std::array<bool, TileMap::kMaxRoomsX * TileMap::kMaxRoomsY> filled{};
   Markers seen;

@@ -46,6 +46,7 @@ struct Level {
   static constexpr int kMaxEnemies = 64;
   static constexpr int kMaxCoins = 256;
   static constexpr int kMaxCheckpoints = 16;
+  static constexpr int kMaxPieces = 4;
 
   TileMap map;
   TilePos start;
@@ -53,6 +54,7 @@ struct Level {
   SpawnList<EnemySpawn, kMaxEnemies> enemies;
   SpawnList<TilePos, kMaxCoins> coins;
   SpawnList<TilePos, kMaxCheckpoints> checkpoints;
+  SpawnList<TilePos, kMaxPieces> pieces;
 
   friend bool operator==(const Level&, const Level&) = default;
 };
@@ -60,7 +62,8 @@ struct Level {
 // Static source data. Each row is 16 characters:
 //   .  empty        #  solid        -  one-way platform
 //   P  player start X  exit         K  checkpoint
-//   c  coin         g  green dino (harmless)
+//   c  coin         a  artifact piece
+//   g  green dino (harmless)
 //   r  red dino (hurts from the side)
 //   ^  floor spikes v  pit spikes
 struct RoomData {
@@ -88,6 +91,7 @@ enum class LevelError : std::uint8_t {
   TooManyEnemies,
   TooManyCoins,
   TooManyCheckpoints,
+  TooManyPieces,
 };
 
 // Builds `out` from `data`. On any error other than None, `out` must not be used.
