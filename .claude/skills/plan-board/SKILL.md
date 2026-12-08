@@ -8,8 +8,8 @@ Pick at most one story for the implementer. Use `gh` only; do not edit files.
 2. Skip any story that already has an open PR (branch `story/<n>-*` or `Closes #<n>`), is labelled `needs-author`, or depends on an unfinished story.
 3. Mark as `needs-author` (create the label if missing, add a one-line comment saying why) any story that:
    - has missing or ambiguous acceptance criteria, or
-   - needs story, narrative, music or level-layout content from the author.
-   Game feel, tuning, look and placeholder art do not block: the implementer flags them.
+   - needs story, narrative or music content from the author.
+   Game feel, tuning, level layout, look and placeholder art do not block: the implementer flags them.
 4. Also skip, and label `needs-author` or `needs-mac` with a one-line comment:
    - the story needs a file the author must supply (check that the path exists on `main`; for example, an `assets/art/original/` file),
    - the story names a "Depends on" story that is still open,
