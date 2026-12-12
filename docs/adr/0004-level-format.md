@@ -1,6 +1,7 @@
 # ADR-0004: Level format
 Status: accepted
 Date: 2026-11-29
+Amended: 2026-12-12, a level may have no exit, so it can be built room by room; it cannot be completed until it has one (#72).
 
 ## Context
 The author approves and edits layouts. The core takes static level data, allocates nothing and runs on a handheld.

@@ -15,6 +15,8 @@ constexpr Input kRight{.right = true};
 constexpr Input kJumpLeft{.left = true, .a = true};
 constexpr Input kJumpRight{.right = true, .a = true};
 
+constexpr int kRoom3RightEdge = 3 * TileMap::kRoomSize;  // in tiles; the seam to room 4
+
 struct Run {
   Input input;
   int ticks;
@@ -62,9 +64,8 @@ void level_1_loads_with_coins_checkpoints_and_dinos_only_after_room_1() {
   }
 }
 
-// The right edge stands in for room 4: past it, the level is solid for now.
 bool at_the_seam(const GameState& s) {
-  return s.player.box.x + s.player.box.w == Fixed::from_int(s.map.width());
+  return s.player.box.x + s.player.box.w >= Fixed::from_int(kRoom3RightEdge);
 }
 
 void the_recorded_run_takes_every_coin_and_piece_and_reaches_the_seam() {
@@ -125,7 +126,7 @@ std::int32_t straight_up_rise(int col, int row) {
 // The opening is the four rows above the floor on top of room 3's wall, and nothing higher.
 void room_3_opens_on_the_right_at_the_top_of_the_wall() {
   const auto level = level_1();
-  const int edge = level->map.width() - 1;
+  const int edge = kRoom3RightEdge - 1;
   for (int row = 0; row < TileMap::kRoomSize; ++row) {
     CHECK((level->map.at(edge, row) == Tile::Empty) == (row >= 4 && row <= 8));
   }
