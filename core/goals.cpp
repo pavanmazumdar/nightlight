@@ -12,8 +12,10 @@ Goals make_goals(const Level& level) noexcept {
   Goals goals;
   goals.coins = level.coins;
   goals.pieces = level.pieces;
-  goals.exit = {Fixed::from_int(level.exit.x), Fixed::from_int(level.exit.y - 1), Fixed::from_int(1),
-                Fixed::from_int(2)};
+  if (level.exit) {
+    goals.exit = {Fixed::from_int(level.exit->x), Fixed::from_int(level.exit->y - 1), Fixed::from_int(1),
+                  Fixed::from_int(2)};
+  }
   return goals;
 }
 

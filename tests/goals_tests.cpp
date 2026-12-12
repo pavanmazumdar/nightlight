@@ -83,6 +83,14 @@ void the_exit_is_its_cell_and_the_one_above() {
   CHECK(!touched(n(11), n(12)).complete);
 }
 
+void a_level_without_an_exit_cannot_be_completed() {
+  auto level = std::make_unique<Level>();  // too big for the stack
+  level->start = {0, 0};
+  Goals g = make_goals(*level);
+  step_goals(g, {n(0), n(0), n(1), n(1)});
+  CHECK(!g.complete);
+}
+
 void running_over_a_coin_collects_it_once() {
   const GameState s = started();
   Goals g = s.goals;
@@ -168,6 +176,7 @@ int main() {
   a_level_starts_with_nothing_collected();
   the_coin_box_is_12_px_centred_in_its_cell();
   the_exit_is_its_cell_and_the_one_above();
+  a_level_without_an_exit_cannot_be_completed();
   running_over_a_coin_collects_it_once();
   collected_coins_survive_a_player_reset();
   restarting_the_level_resets_goals();

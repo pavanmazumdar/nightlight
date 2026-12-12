@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <string_view>
 
@@ -50,7 +51,7 @@ struct Level {
 
   TileMap map;
   TilePos start;
-  TilePos exit;
+  std::optional<TilePos> exit;  // none: the level cannot be completed
   SpawnList<EnemySpawn, kMaxEnemies> enemies;
   SpawnList<TilePos, kMaxCoins> coins;
   SpawnList<TilePos, kMaxCheckpoints> checkpoints;
@@ -86,7 +87,6 @@ enum class LevelError : std::uint8_t {
   UnknownTile,
   MissingStart,
   DuplicateStart,
-  MissingExit,
   DuplicateExit,
   TooManyEnemies,
   TooManyCoins,

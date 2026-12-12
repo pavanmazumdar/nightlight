@@ -63,7 +63,7 @@ void fixture_loads_tiles_and_spawns() {
   CHECK(l->enemies.count == 1 && (l->enemies.items[0] == EnemySpawn{EnemyKind::RedDino, {20, 12}}));
   CHECK(l->map.at(15, 10) == Tile::OneWay && l->map.at(16, 10) == Tile::OneWay);
   CHECK(l->map.at(0, 13) == Tile::Solid && l->map.at(31, 13) == Tile::Solid);
-  for (const TilePos p : {l->start, l->exit, l->coins.items[0], l->enemies.items[0].pos}) {
+  for (const TilePos p : {l->start, *l->exit, l->coins.items[0], l->enemies.items[0].pos}) {
     CHECK(l->map.at(p.x, p.y) == Tile::Empty);
   }
 }
@@ -120,9 +120,9 @@ void dino_kinds_load_and_unknown_is_rejected() {
   CHECK(error_of_row("PXe.............") == LevelError::UnknownTile);
 }
 
-void start_and_exit_must_appear_exactly_once() {
+void one_start_is_required_and_one_exit_is_optional() {
   CHECK(error_of_row("X...............") == LevelError::MissingStart);
-  CHECK(error_of_row("P...............") == LevelError::MissingExit);
+  CHECK(error_of_row("P...............") == LevelError::None);
   CHECK(error_of_row("PPX.............") == LevelError::DuplicateStart);
   CHECK(error_of_row("PXX.............") == LevelError::DuplicateExit);
   CHECK(error_of({1, 1, {}}) == LevelError::MissingStart);
@@ -266,7 +266,7 @@ int main() {
   largest_level_loads();
   out_of_range_and_duplicate_rooms_are_rejected();
   bad_rows_are_rejected();
-  start_and_exit_must_appear_exactly_once();
+  one_start_is_required_and_one_exit_is_optional();
   dino_kinds_load_and_unknown_is_rejected();
   spawn_limits_are_enforced();
   slots_without_a_room_are_solid();

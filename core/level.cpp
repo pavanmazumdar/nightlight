@@ -7,7 +7,7 @@ namespace {
 constexpr int kRoom = TileMap::kRoomSize;
 
 struct Markers {
-  bool start = false, exit = false;
+  bool start = false;
 };
 
 LevelError place(char c, TilePos pos, Level& level, Markers& seen) {
@@ -39,8 +39,7 @@ LevelError place(char c, TilePos pos, Level& level, Markers& seen) {
       level.start = pos;
       return LevelError::None;
     case 'X':
-      if (seen.exit) return LevelError::DuplicateExit;
-      seen.exit = true;
+      if (level.exit) return LevelError::DuplicateExit;
       level.exit = pos;
       return LevelError::None;
     case 'K':
@@ -97,7 +96,6 @@ LevelError load_level(const LevelData& data, Level& out) noexcept {
     }
   }
   if (!seen.start) return LevelError::MissingStart;
-  if (!seen.exit) return LevelError::MissingExit;
   return LevelError::None;
 }
 

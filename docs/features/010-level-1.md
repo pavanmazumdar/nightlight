@@ -15,6 +15,7 @@ A first level that teaches the whole game by its shape, with no text: a vertical
 
 ## Level rules
 - The level holds 4 artifact pieces. Collected together they open the exit.
+- The level has no exit, and cannot be completed, until room 8 is built (#74).
 - Coins give stars. They are never required.
 - Verticality is part of the terrain (ledges, trunks, stairs, shelves). No platform floats in mid-air.
 - The phone is landscape, so the camera scrolls vertically and looks ahead upward.
