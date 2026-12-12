@@ -1,4 +1,5 @@
 // Level 1 (docs/features/010-level-1.md), rooms 1-3 so far, side by side. Legend: level.hpp.
+// The positions of the two pieces are placeholders for the author to approve.
 #pragma once
 
 #include <array>
@@ -19,7 +20,7 @@ inline constexpr std::array<RoomData, 3> kLevel1Rooms = {{
         "######....ccc###",
         "#####....#######",
         "###..........###",
-        "###ccc.......###",
+        "###ccca......###",
         "#######......###",
         "#######......###",
         "#######..P...###",
@@ -49,11 +50,11 @@ inline constexpr std::array<RoomData, 3> kLevel1Rooms = {{
         "##............##",
         "##............##",
         "##............##",
-        "##............##",
-        "##............##",
-        "##............##",
-        "##............##",
-        "##........cccX##",
+        "##..............",
+        "##..............",
+        "##..............",
+        "##..............",
+        "##........ccca..",
         "##.........#####",
         "##.........#####",
         "...........#####",

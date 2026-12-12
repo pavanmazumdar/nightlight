@@ -15,7 +15,7 @@ struct Goals {
   SpawnList<TilePos, Level::kMaxPieces> pieces;  // pieces.count is the total
   std::array<bool, Level::kMaxPieces> piece_held{};  // by index into pieces
   int pieces_held = 0;
-  Box exit;  // empty until a level starts
+  Box exit;  // empty if the level has none
   bool complete = false;
 
   friend bool operator==(const Goals&, const Goals&) = default;
@@ -24,7 +24,7 @@ struct Goals {
 // 12x12 px at 16 px per tile, centred in the coin's cell.
 Box coin_box(TilePos cell) noexcept;
 
-// Nothing collected, with the exit a 16x32 px doorway: its cell and the one above.
+// Nothing collected. The exit, if any, is a 16x32 px doorway: its cell and the one above.
 Goals make_goals(const Level& level) noexcept;
 
 // Collects the coins and pieces `player` overlaps. Completes the level if it overlaps the exit
