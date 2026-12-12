@@ -122,8 +122,7 @@ std::int32_t straight_up_rise(int col, int row) {
   return floor_y - top;
 }
 
-// The takeoffs of the three climbs in room 1 have room for a full jump (3.2 tiles).
-// The opening is the four rows above the floor on top of room 3's wall, and nothing higher.
+// Rows 4-8, from the floor on top of room 3's wall up, are open; every other row is solid.
 void room_3_opens_on_the_right_at_the_top_of_the_wall() {
   const auto level = level_1();
   const int edge = kRoom3RightEdge - 1;
@@ -132,6 +131,7 @@ void room_3_opens_on_the_right_at_the_top_of_the_wall() {
   }
 }
 
+// The takeoffs of the three climbs in room 1 have room for a full jump (3.2 tiles).
 void room_1_climbs_have_headroom_for_a_straight_up_jump() {
   constexpr std::int32_t kFullJump = 3 * 65536 + 13107;
   for (int col = 7; col <= 11; ++col) CHECK(straight_up_rise(col, 13) >= kFullJump);  // bottom pocket
